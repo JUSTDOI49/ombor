@@ -17,6 +17,7 @@ button.g{background:#16a34a}button:disabled{opacity:.5}
 <div id="t"></div>
 <button id="c">📷 Rasmga olish</button>
 <button id="s" class="g" disabled>Saqlash</button>
+<button id="b" style="display:none">↩ Ilovaga qaytish</button>
 <script>
 var EXEC='https://script.google.com/macros/s/AKfycbxe96NGxREuIuv5od0tkhrEzf001AyP9mEeyuI5_X4wiVc_ozGwriBr5UiG_EBuN9rlxw/exec';
 var tk=location.hash.slice(1), shots=[], busy=false;
@@ -65,7 +66,7 @@ $('s').onclick=function(){
   (function next(){
     if(n>=list.length){
       busy=false;shots=[];draw();
-      msg('\u2705 Rasmlar saqlandi. Telegramga qayting va ilovani yangilang.');
+      msg('\u2705 Rasmlar saqlandi.');$('b').style.display='';
       return;
     }
     msg('Saqlanmoqda... '+(n+1)+'/'+list.length);
@@ -78,6 +79,9 @@ $('s').onclick=function(){
       .catch(function(){busy=false;draw();msg('Internet xatosi. Qayta urinib ko\u2018ring.')});
   })();
 };
+$('b').onclick=function(){
+  location.href='tg://resolve?domain=dominant_ombor_bot';
+  setTimeout(function(){location.href='https://t.me/dominant_ombor_bot'},1500);
+};
 draw();
 </script></body></html>
-
