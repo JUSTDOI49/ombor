@@ -5,83 +5,59 @@
 <style>
 body{margin:0;padding:16px;background:#111827;color:#fff;font-family:system-ui,sans-serif}
 h1{font-size:20px;margin:0 0 12px}
-button{width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;font-size:18px;font-weight:600;background:#2563eb;color:#fff}
-button.g{background:#16a34a}button:disabled{opacity:.5}
-#t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-.s{position:relative}.s img{width:100%;border-radius:8px;display:block}
-.s b{position:absolute;top:4px;right:4px;background:#dc2626;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px}
-#m{margin:12px 0;font-size:16px}
+label,button{display:block;box-sizing:border-box;width:100%;padding:26px 16px;margin:10px 0;border:0;border-radius:14px;font-size:20px;font-weight:600;background:#2563eb;color:#fff;text-align:center}
+button.g{background:#16a34a;padding:16px}
+.off{opacity:.5;pointer-events:none}
+#m{margin:12px 0;font-size:17px;min-height:24px}
+#f{display:none}
 </style></head><body>
 <h1>📷 Rasm olish</h1>
 <div id="m"></div>
-<div id="t"></div>
-<button id="c">📷 Rasmga olish</button>
-<button id="s" class="g" disabled>Saqlash</button>
-<button id="b">↩ Ilovaga qaytish</button>
+<label id="l" for="f">📷 Rasmga olish</label>
+<input id="f" type="file" accept="image/*" capture="environment">
+<button id="b" class="g" style="display:none">↩ Ilovaga qaytish</button>
 <script>
 var EXEC='https://script.google.com/macros/s/AKfycbxe96NGxREuIuv5od0tkhrEzf001AyP9mEeyuI5_X4wiVc_ozGwriBr5UiG_EBuN9rlxw/exec';
-var tk=location.hash.slice(1), shots=[], busy=false;
+var tk=location.hash.slice(1);
 var $=function(i){return document.getElementById(i)};
 function msg(x){$('m').textContent=x}
-if(!tk){msg('Havola noto\u2018g\u2018ri. Ilovadan qayta oching.');$('c').disabled=true}
-function draw(){
-  var t=$('t');t.textContent='';
-  shots.forEach(function(d,i){
-    var w=document.createElement('div');w.className='s';
-    var im=document.createElement('img');im.src=d;
-    var x=document.createElement('b');x.textContent='\u2715';
-    x.onclick=function(){shots.splice(i,1);draw()};
-    w.appendChild(im);w.appendChild(x);t.appendChild(w);
-  });
-  $('s').disabled=busy||!shots.length;
-  $('c').disabled=busy||shots.length>=5||!tk;
+function lock(on){$('l').className=on?'off':''}
+if(!tk){msg('Havola noto\u2018g\u2018ri. Ilovadan qayta oching.');lock(true)}
+function back(){
+  location.href='tg://';
+  setTimeout(function(){if(!document.hidden)location.href='https://t.me/dominant_ombor_bot'},1500);
 }
 function small(file,cb){
   var r=new FileReader();
   r.onload=function(){
     var im=new Image();
     im.onload=function(){
-      var k=Math.min(1,1280/Math.max(im.width,im.height));
+      var k=Math.min(1,1100/Math.max(im.width,im.height));
       var cv=document.createElement('canvas');
       cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
       cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-      cb(cv.toDataURL('image/jpeg',0.8));
+      cb(cv.toDataURL('image/jpeg',0.75));
     };
     im.src=r.result;
   };
   r.readAsDataURL(file);
 }
-$('c').onclick=function(){
-  var i=document.createElement('input');
-  i.type='file';i.accept='image/*';i.setAttribute('capture','environment');
-  i.onchange=function(){
-    if(!i.files[0])return;
-    small(i.files[0],function(d){shots.push(d);draw();msg('')});
-  };
-  i.click();
-};
-$('s').onclick=function(){
-  busy=true;draw();
-  var list=shots.slice(),n=0;
-  (function next(){
-    if(n>=list.length){
-      busy=false;shots=[];draw();
-      msg('\u2705 Rasmlar saqlandi.');$('b').style.display='';
-      return;
-    }
-    msg('Saqlanmoqda... '+(n+1)+'/'+list.length);
-    fetch(EXEC+'?cam=1',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t:tk,img:list[n]})})
+$('f').onchange=function(){
+  var file=$('f').files[0];
+  if(!file)return;
+  lock(true);msg('Saqlanmoqda...');
+  small(file,function(d){
+    fetch(EXEC+'?cam=1',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t:tk,img:d})})
       .then(function(r){return r.json()})
       .then(function(j){
-        if(!j.ok){busy=false;draw();msg('Xato: '+j.err);return}
-        n++;next();
+        $('f').value='';lock(false);
+        if(!j.ok){msg('Xato: '+j.err);return}
+        msg('\u2705 Rasm tayyor. Ilovaga qaytilmoqda...');
+        $('b').style.display='';
+        setTimeout(back,700);
       })
-      .catch(function(){busy=false;draw();msg('Internet xatosi. Qayta urinib ko\u2018ring.')});
-  })();
+      .catch(function(){$('f').value='';lock(false);msg('Internet xatosi. Qayta urinib ko\u2018ring.')});
+  });
 };
-$('b').onclick=function(){
-  location.href='tg://resolve?domain=dominant_ombor_bot';
-  setTimeout(function(){location.href='https://t.me/dominant_ombor_bot'},1500);
-};
-draw();
+$('b').onclick=back;
 </script></body></html>
