@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasm olish</title>
+<style>
+body{margin:0;padding:16px;background:#111827;color:#fff;font-family:system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 12px}
+button{width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;font-size:18px;font-weight:600;background:#2563eb;color:#fff}
+button.g{background:#16a34a}button:disabled{opacity:.5}
+#t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.s{position:relative}.s img{width:100%;border-radius:8px;display:block}
+.s b{position:absolute;top:4px;right:4px;background:#dc2626;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px}
+#m{margin:12px 0;font-size:16px}
+</style></head><body>
+<h1>📷 Rasm olish</h1>
+<div id="m"></div>
+<div id="t"></div>
+<button id="c">📷 Rasmga olish</button>
+<button id="s" class="g" disabled>Saqlash</button>
+<script>
+var EXEC='https://script.google.com/macros/s/AKfycbxe96NGxREuIuv5od0tkhrEzf001AyP9mEeyuI5_X4wiVc_ozGwriBr5UiG_EBuN9rlxw/exec';
+var tk=location.hash.slice(1), shots=[], busy=false;
+var $=function(i){return document.getElementById(i)};
+function msg(x){$('m').textContent=x}
+if(!tk){msg('Havola noto\u2018g\u2018ri. Ilovadan qayta oching.');$('c').disabled=true}
+function draw(){
+  var t=$('t');t.textContent='';
+  shots.forEach(function(d,i){
+    var w=document.createElement('div');w.className='s';
+    var im=document.createElement('img');im.src=d;
+    var x=document.createElement('b');x.textContent='\u2715';
+    x.onclick=function(){shots.splice(i,1);draw()};
+    w.appendChild(im);w.appendChild(x);t.appendChild(w);
+  });
+  $('s').disabled=busy||!shots.length;
+  $('c').disabled=busy||shots.length>=5||!tk;
+}
+function small(file,cb){
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var k=Math.min(1,1280/Math.max(im.width,im.height));
+      var cv=document.createElement('canvas');
+      cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      cb(cv.toDataURL('image/jpeg',0.8));
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+$('c').onclick=function(){
+  var i=document.createElement('input');
+  i.type='file';i.accept='image/*';i.setAttribute('capture','environment');
+  i.onchange=function(){
+    if(!i.files[0])return;
+    small(i.files[0],function(d){shots.push(d);draw();msg('')});
+  };
+  i.click();
+};
+$('s').onclick=function(){
+  busy=true;draw();
+  var list=shots.slice(),n=0;
+  (function next(){
+    if(n>=list.length){
+      busy=false;shots=[];draw();
+      msg('\u2705 Rasmlar saqlandi. Telegramga qayting va ilovani yangilang.');
+      return;
+    }
+    msg('Saqlanmoqda... '+(n+1)+'/'+list.length);
+    fetch(EXEC+'?cam=1',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t:tk,img:list[n]})})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(!j.ok){busy=false;draw();msg('Xato: '+j.err);return}
+        n++;next();
+      })
+      .catch(function(){busy=false;draw();msg('Internet xatosi. Qayta urinib ko\u2018ring.')});
+  })();
+};
+draw();
+</script></body></html>
+
