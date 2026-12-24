@@ -1,6 +1,71 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dominant Ombor</title><style>html,body{margin:0;height:100%;background:#111827}iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0}</style></head><body><iframe src="https://script.google.com/macros/s/AKfycbxe96NGxREuIuv5od0tkhrEzf001AyP9mEeyuI5_X4wiVc_ozGwriBr5UiG_EBuN9rlxw/exec" allow="camera *; microphone *; clipboard-write *; autoplay *"></iframe><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dominant Ombor</title><style>html,body{margin:0;height:100%;background:#111827}iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0}
+#cam{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9;display:flex;flex-direction:column;background:#000;color:#fff;font-family:system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#cam button{border:0;border-radius:14px;font:600 20px system-ui,sans-serif;color:#fff;background:#374151;min-height:52px;padding:0 16px}
+#cam .t{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:20px;font-weight:700}#cam .t span{flex:1}
+#cam .v{position:relative;flex:1;min-height:0}#cam video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+#cam .m{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);text-align:center;font-size:20px;line-height:1.4}#cam .m button{margin-top:16px}
+#cam .p{display:flex;gap:6px;padding:8px 12px 0;min-height:60px}#cam .p div{position:relative;flex:0 1 60px;height:60px}#cam .p img{width:100%;height:60px;object-fit:cover;border-radius:8px;display:block}
+#cam .p button{position:absolute;right:0;top:0;min-height:30px;width:30px;padding:0;border-radius:0 8px 0 10px;background:#b91c1c;font-size:16px}
+#cam .b{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 14px}#cam .b>*{flex:1}
+#cam .s{flex:none;width:76px;height:76px;min-height:76px;padding:0;border-radius:50%;background:#fff;border:6px solid #9ca3af;background-clip:padding-box}
+#cam .b .d{background:#15803d;margin-left:14px}#cam .f{margin-right:14px}#cam .b button{padding:0 6px}#cam .f.on{background:#fbbf24;color:#111}#cam button:disabled{opacity:.4}#cam .hide{visibility:hidden}
+</style></head><body><iframe src="https://script.google.com/macros/s/AKfycbxe96NGxREuIuv5od0tkhrEzf001AyP9mEeyuI5_X4wiVc_ozGwriBr5UiG_EBuN9rlxw/exec" allow="camera *; microphone *; clipboard-write *; autoplay *"></iframe><script>
 // Ask "are you sure?" on closing only while a sale is being saved
 var busy=false;
 function tg(on){var t='web_app_setup_closing_behavior',d={need_confirmation:on};try{if(window.TelegramWebviewProxy)window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d));else if(window.external&&'notify' in window.external)window.external.notify(JSON.stringify({eventType:t,eventData:d}));else if(window.parent!==window)window.parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'https://web.telegram.org')}catch(e){}}
-window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!e.data||e.data.ombor!=='busy')return;var on=e.data.on===true;if(on!==busy){busy=on;tg(on)}});
+window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!e.data||e.data.ombor!=='busy')return;var on=e.data.on===true;if(on!==busy){busy=on;ask()}});
+// Camera on top of the app: the app itself (a Google frame) is not allowed to open it. The app sends {ombor:'cam',id,no,max}.
+// Answers: s:'on' opened, s:'no' this phone cannot (the app then opens cam.html), s:'off' photos (save: "Tayyor" was pressed)
+var C=null,asked=false,fr=document.querySelector('iframe');
+function ask(){var on=busy||!!(C&&C.ph.length);if(on!==asked){asked=on;tg(on)}}
+function mine(w){try{for(var i=0;w&&i<8;i++){if(w===fr.contentWindow)return true;if(w===w.parent)return false;w=w.parent}}catch(e){}return false}
+window.addEventListener('message',function(e){
+  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||!mine(e.source))return;
+  if(d.ombor==='cam'&&d.id){if(C)shut();cam(String(d.id),e.source,e.origin,Number(d.no)||0,Math.min(5,Math.max(1,Number(d.max)||5)))}
+  else if(C&&d.id===C.id&&(d.ombor==='camOk'||d.ombor==='camX'))shut();
+});
+function E(tag,cls,text,box){var x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;if(box)box.appendChild(x);return x}
+function stop(){if(C&&C.st){C.st.getTracks().forEach(function(t){t.onended=null;t.stop()});C.st=null}}
+function shut(){stop();clearTimeout(C.wt);clearTimeout(C.at);C.el.remove();C=null;ask()}
+function cam(id,w,org,no,max){
+  var c=C={id:id,ph:[],st:null,n:0},el=c.el=E('div','','',document.body);el.id='cam';
+  var t=E('div','t','',el),cnt=E('span','','',t),x=E('button','x','\u2715',t);x.setAttribute('aria-label','Yopish');
+  var v=E('div','v','',el),vd=E('video','','',v),m=E('div','m','',v),p=E('div','p','',el),b=E('div','b','',el);
+  var fl=E('button','f hide','Chiroq',b),sh=E('button','s','',b),dn=E('button','d','Tayyor',b);sh.setAttribute('aria-label','Suratga olish');
+  vd.muted=true;vd.autoplay=true;vd.setAttribute('playsinline','');vd.setAttribute('muted','');
+  function say(o){o.ombor='cam';o.id=id;w.postMessage(o,org)}
+  function text(s,bt,f){m.textContent=s;if(bt){E('br','','',m);E('button','',bt,m).onclick=f}}
+  function draw(){
+    cnt.textContent=(no?'#'+no+'  \u00b7  ':'')+'Rasm: '+c.ph.length+' / '+max;p.textContent='';
+    c.ph.forEach(function(s,k){var q=E('div','','',p);E('img','','',q).src=s;var r=E('button','','\u2715',q);r.setAttribute('aria-label','Rasmni o\u2018chirish');r.onclick=function(){if(c.at)return;c.ph.splice(k,1);draw()}});
+    sh.disabled=!c.st||!vd.videoWidth||vd.readyState<2||!!c.at||c.ph.length>=max;dn.disabled=!!c.at||!c.ph.length;ask();
+  }
+  function open(){
+    if(C!==c||c.st||document.hidden)return;var n=++c.n;text('Kamera ochilmoqda...');draw();clearTimeout(c.wt);
+    c.wt=setTimeout(function(){if(C===c&&n===c.n&&!c.st)text('Kamera ochilmoqda...','Boshqa usul',function(){c.n++;fail()})},4000);
+    var md=navigator.mediaDevices;if(!md||!md.getUserMedia)return fail();
+    md.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}).then(function(s){
+      if(C!==c||n!==c.n||c.st){s.getTracks().forEach(function(q){q.stop()});return}
+      clearTimeout(c.wt);c.st=s;text('');vd.srcObject=s;var pl=vd.play();if(pl&&pl.catch)pl.catch(function(){});
+      var k=s.getVideoTracks()[0];k.onended=function(){stop();draw();open()};
+      var cp={};try{cp=k.getCapabilities?k.getCapabilities():{}}catch(e){}c.lt=false;fl.className=cp.torch?'f':'f hide';
+      draw();
+    }).catch(function(){if(C===c&&n===c.n)fail()});
+  }
+  function fail(){clearTimeout(c.wt);if(c.ph.length)return text('Kamera ochilmadi','Qayta urinish',open);say({s:'no'});shut()}
+  function off(save){c.at=setTimeout(function(){c.at=0;c.bad=true;dn.textContent='Tayyor';text('Ilova javob bermadi. Yana bir marta bosing.');draw()},4000);dn.textContent='Kuting...';draw();say({s:'off',ph:c.ph,save:save})}
+  fl.onclick=function(){if(!c.st)return;var on=!c.lt;c.st.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]}).then(function(){c.lt=on;fl.className=on?'f on':'f'}).catch(function(){})};
+  sh.onclick=function(){
+    var W=vd.videoWidth,H=vd.videoHeight;if(sh.disabled||!W||c.at||c.ph.length>=max)return;
+    var k=Math.min(1,1280/Math.max(W,H)),cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.getContext('2d').drawImage(vd,0,0,cv.width,cv.height);
+    c.ph.push(cv.toDataURL('image/jpeg',0.75));text('');draw();try{navigator.vibrate(30)}catch(e){}
+    vd.style.opacity='.2';setTimeout(function(){vd.style.opacity=''},120);
+  };
+  dn.onclick=function(){if(c.ph.length&&!c.at)off(true)};
+  x.onclick=function(){if(c.at)return;if(c.ph.length&&!c.bad)return off(false);say({s:'off',ph:[]});shut()};
+  vd.onloadeddata=vd.onplaying=function(){if(C===c)draw()};
+  c.vis=function(){if(document.hidden){c.n++;stop()}else open()};
+  say({s:'on'});draw();open();
+}
+document.addEventListener('visibilitychange',function(){if(C)C.vis()});
 </script></body></html>
