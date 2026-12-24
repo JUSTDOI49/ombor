@@ -38,21 +38,22 @@ function cam(id,w,org,no,max){
   function draw(){
     cnt.textContent=(no?'#'+no+'  \u00b7  ':'')+'Rasm: '+c.ph.length+' / '+max;p.textContent='';
     c.ph.forEach(function(s,k){var q=E('div','','',p);E('img','','',q).src=s;var r=E('button','','\u2715',q);r.setAttribute('aria-label','Rasmni o\u2018chirish');r.onclick=function(){if(c.at)return;c.ph.splice(k,1);draw()}});
-    sh.disabled=!c.st||!vd.videoWidth||vd.readyState<2||!!c.at||c.ph.length>=max;dn.disabled=!!c.at||!c.ph.length;ask();
+    sh.disabled=!live()||!!c.at||c.ph.length>=max;dn.disabled=!!c.at||!c.ph.length;ask();
   }
+  function live(){return !!c.st&&vd.videoWidth>0&&vd.readyState>1}
   function open(){
     if(C!==c||c.st||document.hidden)return;var n=++c.n;text('Kamera ochilmoqda...');draw();clearTimeout(c.wt);
-    c.wt=setTimeout(function(){if(C===c&&n===c.n&&!c.st)text('Kamera ochilmoqda...','Boshqa usul',function(){c.n++;fail()})},4000);
+    c.wt=setTimeout(function(){if(C===c&&n===c.n&&!live())text('Kamera ochilmoqda...','Boshqa usul',function(){c.n++;fail()})},4000);
     var md=navigator.mediaDevices;if(!md||!md.getUserMedia)return fail();
     md.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}).then(function(s){
       if(C!==c||n!==c.n||c.st){s.getTracks().forEach(function(q){q.stop()});return}
-      clearTimeout(c.wt);c.st=s;text('');vd.srcObject=s;var pl=vd.play();if(pl&&pl.catch)pl.catch(function(){});
+      c.st=s;vd.srcObject=s;var pl=vd.play();if(pl&&pl.catch)pl.catch(function(){});
       var k=s.getVideoTracks()[0];k.onended=function(){stop();draw();open()};
       var cp={};try{cp=k.getCapabilities?k.getCapabilities():{}}catch(e){}c.lt=false;fl.className=cp.torch?'f':'f hide';
       draw();
     }).catch(function(){if(C===c&&n===c.n)fail()});
   }
-  function fail(){clearTimeout(c.wt);if(c.ph.length)return text('Kamera ochilmadi','Qayta urinish',open);say({s:'no'});shut()}
+  function fail(){clearTimeout(c.wt);stop();if(c.ph.length)return draw(), text('Kamera ochilmadi','Qayta urinish',open);say({s:'no'});shut()}
   function off(save){c.at=setTimeout(function(){c.at=0;c.bad=true;dn.textContent='Tayyor';text('Ilova javob bermadi. Yana bir marta bosing.');draw()},4000);dn.textContent='Kuting...';draw();say({s:'off',ph:c.ph,save:save})}
   fl.onclick=function(){if(!c.st)return;var on=!c.lt;c.st.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]}).then(function(){c.lt=on;fl.className=on?'f on':'f'}).catch(function(){})};
   sh.onclick=function(){
@@ -63,7 +64,7 @@ function cam(id,w,org,no,max){
   };
   dn.onclick=function(){if(c.ph.length&&!c.at)off(true)};
   x.onclick=function(){if(c.at)return;if(c.ph.length&&!c.bad)return off(false);say({s:'off',ph:[]});shut()};
-  vd.onloadeddata=vd.onplaying=function(){if(C===c)draw()};
+  vd.onloadeddata=vd.onplaying=function(){if(C!==c||!live())return;clearTimeout(c.wt);text('');draw()};
   c.vis=function(){if(document.hidden){c.n++;stop()}else open()};
   say({s:'on'});draw();open();
 }
