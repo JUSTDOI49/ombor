@@ -23,10 +23,13 @@ var $=function(i){return document.getElementById(i)};
 function msg(x){$('m').textContent=x}
 function lock(on){$('l').className=on?'off':''}
 if(!tk){msg('Havola noto\u2018g\u2018ri. Ilovadan qayta oching.');lock(true)}
+// The app was replaced by this page (icon, new windows are blocked): the photo could not get back to it, so say it before
+var ic='';try{ic=!window.opener&&sessionStorage.getItem('omIco')}catch(e){}
+if(ic){lock(true);$('l').style.display='none';$('b').style.display='';msg('Kamera ilova ichida ochilmadi. Telefon kamerasida suratga oling, keyin ilovada \u00abGalereya\u00bb tugmasi bilan tanlang.')}
 function back(){
   // Opened by the app in the same browser (icon): close this window, the app is behind it
   if(window.opener){try{window.close()}catch(e){}setTimeout(function(){msg('\u2705 Rasm tayyor. Bu oynani yoping va ilovaga qayting.')},600);return}
-  var ic='';try{ic=sessionStorage.getItem('omIco')}catch(e){}if(ic){location.href='./';return}
+  if(ic){location.href='./';return}
   location.href='tg://';
   setTimeout(function(){if(!document.hidden)location.href='https://t.me/dominant_ombor_bot'},1500);
 }
