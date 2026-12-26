@@ -93,22 +93,38 @@ function state(end){
   if(A){var x={};try{x=JSON.parse(A.state())}catch(e){x={s:'no'}}return say({s:x.s,er:x.er,dev:x.t?{d:did(),k:'a',t:x.t}:null},end)}
   if(!ios)return say({s:'no'},end);
   var p=Notification.permission;if(p!=='granted')return say({s:p==='denied'?'den':'ask'},end);
-  sub().then(function(q){say(q?{s:'on',dev:{d:did(),k:'w',t:q.endpoint}}:{s:'ask'},end)}).catch(function(){say({s:'ask'},end)});
+  lim(sub(),5000).catch(function(){return null}).then(function(q){
+    var v=q||end||tried?'':vkey();if(!v)return say(q?dev(q):{s:'ask'},end);
+    tried=true;sign(v).then(function(z){say(dev(z))}).catch(function(){say({s:'ask'})}); // allowed before, but the phone did not finish: once more by itself
+  });
+}
+var tried=false;
+function dev(q){return{s:'on',dev:{d:did(),k:'w',t:q.endpoint}}}
+function vkey(v){try{if(v===undefined)return localStorage.getItem('pnV')||'';if(v)localStorage.setItem('pnV',v);else localStorage.removeItem('pnV')}catch(e){}return ''}
+// An iPhone sometimes does the work but never answers (26 December 2026: the window stayed on "Kuting..." although the phone was switched on). So nothing here waits without an end
+function lim(p,ms){return new Promise(function(o,x){setTimeout(function(){x('t')},ms);Promise.resolve(p).then(o,x)})}
+function until(f,ms){return new Promise(function(o,x){var t0=Date.now(),v=setInterval(function(){if(Date.now()-t0>ms){clearInterval(v);return x('t')}Promise.resolve().then(f).then(function(r){if(r){clearInterval(v);o(r)}}).catch(function(){})},400)})}
+function sign(key){
+  var S=navigator.serviceWorker,r,old='';vkey(key);
+  return lim(S.register('sw.js',{scope:'./'}),10000).then(function(x){r=x;return Promise.race([S.ready,until(function(){return r.active},10000)])}).then(function(){return lim(r.pushManager.getSubscription(),4000).catch(function(){return null})}).then(function(q){
+    if(!q)return;old=q.endpoint;return lim(q.unsubscribe(),4000).catch(function(){})}).then(function(){
+    return Promise.race([r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw(key)}),until(function(){return r.pushManager.getSubscription().then(function(q){return q&&q.endpoint!==old?q:null})},20000)])});
 }
 window.domPush=function(){state(true)}; // the Android app has an answer
 window.domGo=function(p){go=String(p||'');goS()};
 function goS(){if(!go||!W)return;try{W[0].postMessage({ombor:'go',p:go},W[1]);go=''}catch(e){}}
 // iPhone allows the question only after a tap on this page itself
 function askI(key){
-  var el=E('div','','',document.body),b=E('div','','',el);el.id='pn';E('b','','Bildirishnomalar',b);E('p','','Yangi xabar kelganda telefon ovoz beradi. Keyingi savolda \u201cAllow\u201d (Ruxsat berish) ni bosing.',b);
+  var was=document.getElementById('pn');if(was)was.remove();var gone=false,el=E('div','','',document.body),b=E('div','','',el);el.id='pn';E('b','','Bildirishnomalar',b);E('p','','Yangi xabar kelganda telefon ovoz beradi. Keyingi savolda \u201cAllow\u201d (Ruxsat berish) ni bosing.',b);
   var y=E('button','','Yoqish',b),n=E('button','n','Keyin',b);
-  n.onclick=function(){el.remove();state(true)};
-  y.onclick=function(){y.disabled=true;y.textContent='Kuting...';
-    Notification.requestPermission().then(function(p){
-      if(p!=='granted')return null;
-      return navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){
-        return r.pushManager.getSubscription().then(function(q){return q?q.unsubscribe():0}).then(function(){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw(key)})})});
-    }).then(function(){el.remove();state(true)}).catch(function(){el.remove();say({s:'ask',er:'Yoqib bo\u2018lmadi. Internetni tekshirib, qayta urining.'},true)})};
+  n.onclick=function(){gone=true;el.remove();state(true)};
+  y.onclick=turn;
+  function turn(){y.disabled=true;y.textContent='Kuting...';
+    Promise.race([Notification.requestPermission(),until(function(){return Notification.permission!=='default'},180000)]).then(function(){
+      return Notification.permission==='granted'?sign(key):null;
+    }).then(function(q){if(gone)return q&&say(dev(q));el.remove();if(q)say(dev(q),true);else state(true)}).catch(function(e){if(gone)return;var ok=e==='t'&&Notification.permission==='granted';
+      b.querySelector('p').textContent=ok?'Telefon javob bermadi. Ilovani qayta oching: bildirishnoma o\u2018zi ulanadi.':'Yoqib bo\u2018lmadi. Internetni tekshirib, qayta urining.';
+      y.disabled=false;y.textContent=ok?'Ilovani qayta ochish':'Qayta urinish';y.onclick=ok?function(){location.reload()}:turn})}
 }
 function raw(s){s=atob(s.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
 window.addEventListener('message',function(e){
@@ -116,7 +132,7 @@ window.addEventListener('message',function(e){
   if(d.q==='st'){state();goS()}
   else if(d.q==='dk'){dkey(String(d.dk||''));keep();state()}
   else if(d.q==='on'){if(A){try{A.on(JSON.stringify(d.f||{}))}catch(x){say({s:'no'},true)}}else if(ios)askI(String(d.key||''));else state(true)}
-  else if(d.q==='off'){dkey('');if(A){try{A.off()}catch(x){}}else if(ios){keep();sub().then(function(q){if(q)q.unsubscribe()}).catch(function(){})}}
+  else if(d.q==='off'){dkey('');vkey('');if(A){try{A.off()}catch(x){}}else if(ios){keep();sub().then(function(q){if(q)q.unsubscribe()}).catch(function(){})}}
 });
 if(ios)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.go!==undefined)window.domGo(e.data.go)});
 (function(){var m=/^#go=(\w{0,12})$/.exec(location.hash);if(m){go=m[1];try{history.replaceState(null,'',location.pathname)}catch(e){}}else if(A&&A.go)try{go=A.go()||''}catch(e){}})();
