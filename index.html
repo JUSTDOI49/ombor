@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dominant Ombor</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#111827"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ombor"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dominant</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#111827"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dominant"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>html,body{margin:0;height:100%;background:#111827;overscroll-behavior:none}iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0}
 #cam{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9;display:flex;flex-direction:column;background:#000;color:#fff;font-family:system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #cam button{border:0;border-radius:14px;font:600 20px system-ui,sans-serif;color:#fff;background:#374151;min-height:52px;padding:0 16px}
@@ -11,6 +11,10 @@
 #cam .b{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 14px}#cam .b>*{flex:1}
 #cam .s{flex:none;width:76px;height:76px;min-height:76px;padding:0;border-radius:50%;background:#fff;border:6px solid #9ca3af;background-clip:padding-box}
 #cam .b .d{background:#15803d;margin-left:14px}#cam .f{margin-right:14px}#cam .b button{padding:0 6px}#cam .f.on{background:#fbbf24;color:#111}#cam button:disabled{opacity:.4}#cam .hide{visibility:hidden}
+#pn{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,11,20,.7);font-family:system-ui,sans-serif;font-size:18px;line-height:1.4;color:#17202B}#pn>div{background:#fff;border-radius:18px;padding:20px;max-width:360px}#pn b{font-size:21px}#pn p{margin:8px 0 16px}#pn button{display:block;width:100%;min-height:54px;border:0;border-radius:12px;background:#1B5FCC;color:#fff;font:700 19px system-ui,sans-serif}#pn button.n{background:none;color:#1B5FCC;margin-top:6px}
+#up{position:fixed;left:0;top:0;right:0;bottom:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,11,20,.7);font-family:system-ui,sans-serif;font-size:18px;line-height:1.4;color:#17202B}#up>div{box-sizing:border-box;width:100%;max-width:380px;max-height:100%;overflow:auto;background:#fff;border-radius:18px;padding:20px}
+#up .h{display:flex;align-items:center;gap:12px}#up img{width:56px;height:56px;border-radius:14px}#up b{display:block;font-size:21px;line-height:1.25}#up small{font-size:15px;color:#566375}#up p{margin:12px 0 0}#up .e{color:#b42318}#up button{display:block;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:12px;background:#1B5FCC;color:#fff;font:700 19px system-ui,sans-serif}#up button.n{background:none;color:#1B5FCC;margin-top:6px}#up button:disabled{background:#dfe5ee;color:#566375}
+#up.must{padding:0;background:#f3f5f9}#up.must>div{position:relative;display:flex;flex-direction:column;max-width:none;height:100%;border-radius:0;padding:0 20px 20px;background:none}#up.must>div>*{flex:none}#up.must>div:before{content:"";position:absolute;left:0;right:0;top:0;height:calc(min(300px,40vh) + 16px);background:#c8141f;clip-path:polygon(0 0,100% 0,100% 74%,0 100%)}#up.must .h{position:relative;flex-direction:column;justify-content:center;gap:10px;height:min(300px,40vh);margin:0 -20px 14px;padding-bottom:30px;box-sizing:border-box;background:#111827;clip-path:polygon(0 0,100% 0,100% 74%,0 100%);color:#fff;text-align:center}#up.must .h small{color:#c3cad6}#up.must img{width:min(92px,14vh);height:min(92px,14vh);border-radius:22%}#up.must .bt{flex:1 0 16px}#up.must button{position:sticky;bottom:0;margin-top:0;box-shadow:0 22px 0 #f3f5f9}
 </style></head><body><iframe src="https://script.google.com/macros/s/AKfycbxe96NGxREuIuv5od0tkhrEzf001AyP9mEeyuI5_X4wiVc_ozGwriBr5UiG_EBuN9rlxw/exec" allow="camera *; microphone *; clipboard-write *; autoplay *"></iframe><script>
 // Ask "are you sure?" on closing only while a sale is being saved
 var busy=false;
@@ -74,4 +78,84 @@ function cam(id,w,org,no,max){
   say({s:'on'});draw();open();
 }
 document.addEventListener('visibilitychange',function(){if(C)C.vis()});
+// Notifications. Android app: its bridge Dom. iPhone: only from the icon on the home screen (sw.js). Inside Telegram and in browsers: 'no'
+var A=window.Dom,W=null,go='',ios=!A&&!tgm&&navigator.standalone===true&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function did(){var v='';try{v=localStorage.getItem('pnD')||'';if(!v){var a=new Uint8Array(12);crypto.getRandomValues(a);v=[].map.call(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('');localStorage.setItem('pnD',v)}}catch(e){}return v}
+function dkey(v){try{if(v===undefined)return localStorage.getItem('pnK')||'';if(v)localStorage.setItem('pnK',v);else localStorage.removeItem('pnK')}catch(e){}return ''}
+function keep(){return ios?caches.open('pn').then(function(c){var k=dkey();return k?c.put('k',new Response(k)):(c.delete('m'),c.delete('k'))}).catch(function(){}):0} // the worker cannot read localStorage
+function say(o,end){if(!W)return;o.ombor='push';o.k=A?'a':'w';o.dk=dkey();if(end)o.end=1;try{W[0].postMessage(o,W[1])}catch(e){}}
+function sub(){return navigator.serviceWorker.getRegistration('./').then(function(r){return r?r.pushManager.getSubscription():null})}
+function state(end){
+  if(A){var x={};try{x=JSON.parse(A.state())}catch(e){x={s:'no'}}return say({s:x.s,er:x.er,dev:x.t?{d:did(),k:'a',t:x.t}:null},end)}
+  if(!ios)return say({s:'no'},end);
+  var p=Notification.permission;if(p!=='granted')return say({s:p==='denied'?'den':'ask'},end);
+  sub().then(function(q){say(q?{s:'on',dev:{d:did(),k:'w',t:q.endpoint}}:{s:'ask'},end)}).catch(function(){say({s:'ask'},end)});
+}
+window.domPush=function(){state(true)}; // the Android app has an answer
+window.domGo=function(p){go=String(p||'');goS()};
+function goS(){if(!go||!W)return;try{W[0].postMessage({ombor:'go',p:go},W[1]);go=''}catch(e){}}
+// iPhone allows the question only after a tap on this page itself
+function askI(key){
+  var el=E('div','','',document.body),b=E('div','','',el);el.id='pn';E('b','','Bildirishnomalar',b);E('p','','Yangi xabar kelganda telefon ovoz beradi. Keyingi savolda \u201cAllow\u201d (Ruxsat berish) ni bosing.',b);
+  var y=E('button','','Yoqish',b),n=E('button','n','Keyin',b);
+  n.onclick=function(){el.remove();state(true)};
+  y.onclick=function(){y.disabled=true;y.textContent='Kuting...';
+    Notification.requestPermission().then(function(p){
+      if(p!=='granted')return null;
+      return navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){
+        return r.pushManager.getSubscription().then(function(q){return q?q.unsubscribe():0}).then(function(){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw(key)})})});
+    }).then(function(){el.remove();state(true)}).catch(function(){el.remove();say({s:'ask',er:'Yoqib bo\u2018lmadi. Internetni tekshirib, qayta urining.'},true)})};
+}
+function raw(s){s=atob(s.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+window.addEventListener('message',function(e){
+  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.ombor!=='push'||!mine(e.source))return;W=[e.source,e.origin];
+  if(d.q==='st'){state();goS()}
+  else if(d.q==='dk'){dkey(String(d.dk||''));keep();state()}
+  else if(d.q==='on'){if(A){try{A.on(JSON.stringify(d.f||{}))}catch(x){say({s:'no'},true)}}else if(ios)askI(String(d.key||''));else state(true)}
+  else if(d.q==='off'){dkey('');if(A){try{A.off()}catch(x){}}else if(ios){keep();sub().then(function(q){if(q)q.unsubscribe()}).catch(function(){})}}
+});
+if(ios)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.go!==undefined)window.domGo(e.data.go)});
+(function(){var m=/^#go=(\w{0,12})$/.exec(location.hash);if(m){go=m[1];try{history.replaceState(null,'',location.pathname)}catch(e){}}else if(A&&A.go)try{go=A.go()||''}catch(e){}})();
+// New version of the Android app itself. app.json: code = newest, min = the oldest that may still work (an older one is closed until it is updated), ver. No list of changes in the window (owner, 25 December 2026)
+var upW=null,upD=0,upT=0,upQ=null,up0=Date.now();
+function upChk(){
+  if(!A||!A.ver||Date.now()-upD<36e5)return;upD=Date.now();
+  fetch('app.json?t='+upD,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var v=Number(A.ver())||0,must=v<Number(j.min||0),k='';if(!v||v>=Number(j.code||0)){if(upW){upW.remove();upW=null}return}
+    try{k=localStorage.getItem('upL')||''}catch(e){}
+    if(!must&&(C||k===j.code+'/'+new Date().toDateString()))return; // "Keyin": asks again the next day
+    if(Date.now()-up0<15e3)upDraw(j,must);else{upQ=[j,must];upAsk()}
+  }).catch(function(){upD=0}); // no internet: nothing is closed
+}
+// Not at the start: the window would cover a basket or an open form, and the update loses them. So it comes only when the app says that nothing is typed (or at the next start)
+function upAsk(){if(upQ&&W&&!C&&!busy&&!document.hidden)W[0].postMessage({ombor:'free'},W[1])}
+setInterval(upAsk,30000);
+window.addEventListener('message',function(e){
+  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.ombor!=='free'||d.ok!==true||!mine(e.source)||!upQ||C||busy)return;
+  var q=upQ;upQ=null;upDraw(q[0],q[1]);
+});
+function upDraw(j,must){
+  if(upW&&upW.className===(must?'must':''))return;
+  if(upW)upW.remove();clearInterval(upT);var el=upW=E('div',must?'must':'','',document.body);el.id='up';var b=E('div','','',el),h=E('div','h','',b),im=E('img','','',h),t=E('div','','',h);im.src='icon-192.png';im.alt='';
+  E('b','',must?'Ilovani yangilash kerak':'Yangi versiya bor',t);E('small','','Dominant '+String(j.ver||''),t);
+  if(must)E('p','','Eski versiya endi ishlamaydi. Saqlangan ma\u2019lumotlar o\u2018chmaydi.',b);
+  var m=E('p','','',b);if(must)E('div','bt','',b);var y=E('button','','Yangilash',b),n=null;m.style.display='none';
+  if(!must){n=E('button','n','Keyin',b);n.onclick=function(){try{localStorage.setItem('upL',j.code+'/'+new Date().toDateString())}catch(e){}clearInterval(upT);el.remove();upW=null}}
+  function msg(s,bad){m.style.display=s?'':'none';m.className=bad?'e':'';m.textContent=s}
+  var T={'e:net':'Yuklab bo\u2018lmadi. Internetni tekshirib, qayta urining.','e:bad':'Fayl to\u2018g\u2018ri kelmadi. Qayta urining.','e:inst':'Bu telefonda o\u2018rnatib bo\u2018lmadi. Adminga ayting.','e:perm':'Ruxsat berilmadi. \u201cYangilash\u201d ni bosing va ruxsatni yoqing.','e:no':'O\u2018rnatilmadi. Qayta urinish uchun \u201cYangilash\u201d ni bosing.'};
+  function look(){var s='';try{s=String(A.up())}catch(e){}
+    var run=/^[0-9]+$/.test(s);y.disabled=run;y.textContent=run?'Yuklanmoqda: '+s+'%':'Yangilash';if(n)n.style.display=run?'none':'';
+    if(T[s])msg(T[s],true);else if(s==='perm')msg('Ochilgan oynada ruxsatni yoqing va orqaga qayting.');else if(s==='ask')msg('Telefon so\u2018raganda \u201cO\u2018rnatish\u201d ni bosing.');else msg('');
+    if(!run&&s!=='perm'&&s!=='ask')clearInterval(upT)}
+  y.onclick=function(){y.disabled=true;msg('');try{A.upd()}catch(e){return msg(T['e:inst'],true)}clearInterval(upT);upT=setInterval(look,400)};
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){upChk();upAsk()}});upChk();
+// The app says that the server has a newer version than this open page: open it again (it asks only when nothing is typed), at most twice for one version
+var reV={};
+window.addEventListener('message',function(e){
+  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.ombor!=='re'||!mine(e.source)||C||busy)return;
+  var v=String(d.v),n=reV[v]||[0,0];if(n[0]>1||Date.now()-n[1]<6e5)return;
+  if(!d.go)return e.source.postMessage({ombor:'re'},e.origin); // the app first closes its old page, then says "go"
+  reV[v]=[n[0]+1,Date.now()];W=null;fr.src=fr.src;
+});
 </script></body></html>
