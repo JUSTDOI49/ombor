@@ -22,7 +22,7 @@ self.addEventListener('push',function(e){
 self.addEventListener('notificationclick',function(e){
   var go=e.notification.data&&e.notification.data.go||'';e.notification.close();
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){
-    for(var i=0;i<l.length;i++)if('focus' in l[i]&&l[i].url.indexOf('cam.html')<0){l[i].postMessage({go:go});return l[i].focus()}
+    for(var i=0;i<l.length;i++)if('focus' in l[i]&&!/(cam|app)\.html/.test(l[i].url)){l[i].postMessage({go:go});return l[i].focus()}
     return self.clients.openWindow('./#go='+go);
   }));
 });
