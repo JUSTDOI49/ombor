@@ -15,21 +15,24 @@
 #up{position:fixed;left:0;top:0;right:0;bottom:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,11,20,.7);font-family:system-ui,sans-serif;font-size:18px;line-height:1.4;color:#17202B}#up>div{box-sizing:border-box;width:100%;max-width:380px;max-height:100%;overflow:auto;background:#fff;border-radius:18px;padding:20px}
 #up .h{display:flex;align-items:center;gap:12px}#up img{width:56px;height:56px;border-radius:14px}#up b{display:block;font-size:21px;line-height:1.25}#up small{font-size:15px;color:#566375}#up p{margin:12px 0 0}#up .e{color:#b42318}#up button{display:block;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:12px;background:#1B5FCC;color:#fff;font:700 19px system-ui,sans-serif}#up button.n{background:none;color:#1B5FCC;margin-top:6px}#up button:disabled{background:#dfe5ee;color:#566375}
 #up.must{padding:0;background:#f3f5f9}#up.must>div{position:relative;display:flex;flex-direction:column;max-width:none;height:100%;border-radius:0;padding:0 20px 20px;background:none}#up.must>div>*{flex:none}#up.must>div:before{content:"";position:absolute;left:0;right:0;top:0;height:calc(min(300px,40vh) + 16px);background:#c8141f;clip-path:polygon(0 0,100% 0,100% 74%,0 100%)}#up.must .h{position:relative;flex-direction:column;justify-content:center;gap:10px;height:min(300px,40vh);margin:0 -20px 14px;padding-bottom:30px;box-sizing:border-box;background:#111827;clip-path:polygon(0 0,100% 0,100% 74%,0 100%);color:#fff;text-align:center}#up.must .h small{color:#c3cad6}#up.must img{width:min(92px,14vh);height:min(92px,14vh);border-radius:22%}#up.must .bt{flex:1 0 16px}#up.must button{position:sticky;bottom:0;margin-top:0;box-shadow:0 22px 0 #f3f5f9}
-</style></head><body><iframe src="https://script.google.com/macros/s/AKfycbxe96NGxREuIuv5od0tkhrEzf001AyP9mEeyuI5_X4wiVc_ozGwriBr5UiG_EBuN9rlxw/exec" allow="camera *; microphone *; clipboard-write *; autoplay *"></iframe><script>
+</style></head><body><iframe src="app.html" allow="camera *; microphone *; clipboard-write *; autoplay *"></iframe><script>
+// app.html is made from Index.html (tools/build-app.js) and talks to Google through a hidden frame. The old way back: src of the iframe = the exec address (in sw.js)
 // Ask "are you sure?" on closing only while a sale is being saved
 var busy=false;
+// Messages come from the app: app.html of this address, or (the old way) the page inside Google
+function own(e){return e.origin===location.origin||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)}
 // Opened from the icon or a browser, not inside Telegram: cam.html then comes back here and not to Telegram
 var tgm=!!window.TelegramWebviewProxy||!!(window.external&&'notify' in window.external)||window.parent!==window||/tgWebApp/.test(location.hash);
 try{if(tgm)sessionStorage.removeItem('omIco');else sessionStorage.setItem('omIco','1')}catch(e){}
 function tg(on){var t='web_app_setup_closing_behavior',d={need_confirmation:on};try{if(window.TelegramWebviewProxy)window.TelegramWebviewProxy.postEvent(t,JSON.stringify(d));else if(window.external&&'notify' in window.external)window.external.notify(JSON.stringify({eventType:t,eventData:d}));else if(window.parent!==window)window.parent.postMessage(JSON.stringify({eventType:t,eventData:d}),'https://web.telegram.org')}catch(e){}}
-window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!e.data||e.data.ombor!=='busy')return;var on=e.data.on===true;if(on!==busy){busy=on;ask()}});
+window.addEventListener('message',function(e){if(!own(e)||!e.data||e.data.ombor!=='busy'||!mine(e.source))return;var on=e.data.on===true;if(on!==busy){busy=on;ask()}});
 // Camera on top of the app: the app itself (a Google frame) is not allowed to open it. The app sends {ombor:'cam',id,no,max}.
 // Answers: s:'on' opened, s:'no' this phone cannot (the app then opens cam.html), s:'off' photos (save: "Tayyor" was pressed)
 var C=null,asked=false,fr=document.querySelector('iframe');
 function ask(){var on=busy||!!(C&&C.ph.length);if(on!==asked){asked=on;tg(on)}}
 function mine(w){try{for(var i=0;w&&i<8;i++){if(w===fr.contentWindow)return true;if(w===w.parent)return false;w=w.parent}}catch(e){}return false}
 window.addEventListener('message',function(e){
-  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||!mine(e.source))return;
+  var d=e.data;if(!own(e)||!d||!mine(e.source))return;
   if(d.ombor==='cam'&&d.id){if(C)shut();cam(String(d.id),e.source,e.origin,Number(d.no)||0,Math.min(5,Math.max(1,Number(d.max)||5)))}
   else if(C&&d.id===C.id&&(d.ombor==='camOk'||d.ombor==='camX'))shut();
 });
@@ -109,7 +112,7 @@ function askI(key){
 }
 function raw(s){s=atob(s.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
 window.addEventListener('message',function(e){
-  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.ombor!=='push'||!mine(e.source))return;W=[e.source,e.origin];
+  var d=e.data;if(!own(e)||!d||d.ombor!=='push'||!mine(e.source))return;W=[e.source,e.origin];
   if(d.q==='st'){state();goS()}
   else if(d.q==='dk'){dkey(String(d.dk||''));keep();state()}
   else if(d.q==='on'){if(A){try{A.on(JSON.stringify(d.f||{}))}catch(x){say({s:'no'},true)}}else if(ios)askI(String(d.key||''));else state(true)}
@@ -132,7 +135,7 @@ function upChk(){
 function upAsk(){if(upQ&&W&&!C&&!busy&&!document.hidden)W[0].postMessage({ombor:'free'},W[1])}
 setInterval(upAsk,30000);
 window.addEventListener('message',function(e){
-  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.ombor!=='free'||d.ok!==true||!mine(e.source)||!upQ||C||busy)return;
+  var d=e.data;if(!own(e)||!d||d.ombor!=='free'||d.ok!==true||!mine(e.source)||!upQ||C||busy)return;
   var q=upQ;upQ=null;upDraw(q[0],q[1]);
 });
 function upDraw(j,must){
@@ -151,12 +154,18 @@ function upDraw(j,must){
   y.onclick=function(){y.disabled=true;msg('');try{A.upd()}catch(e){return msg(T['e:inst'],true)}clearInterval(upT);upT=setInterval(look,400)};
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden){upChk();upAsk()}});upChk();
+// The app page did not come (no internet): not an empty dark screen, but a button. Every message of the app takes it away
+var noT=0,noB=null;
+function noW(){clearTimeout(noT);noT=setTimeout(function(){if(document.hidden)return noW();if(noB)return;noB=E('div','','',document.body);noB.id='up';var b=E('div','','',noB);E('b','','Ilova ochilmadi',b);E('p','','Internetni tekshirib, qayta urining.',b);E('button','','Qayta urinish',b).onclick=function(){noB.remove();noB=null;fr.src=fr.src;noW()}},15000)}
+window.addEventListener('message',function(e){if(!own(e)||!mine(e.source))return;clearTimeout(noT);if(noB){noB.remove();noB=null}});noW();
 // The app says that the server has a newer version than this open page: open it again (it asks only when nothing is typed), at most twice for one version
 var reV={};
 window.addEventListener('message',function(e){
-  var d=e.data;if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.ombor!=='re'||!mine(e.source)||C||busy)return;
+  var d=e.data;if(!own(e)||!d||d.ombor!=='re'||!mine(e.source)||C||busy)return;
   var v=String(d.v),n=reV[v]||[0,0];if(n[0]>1||Date.now()-n[1]<6e5)return;
-  if(!d.go)return e.source.postMessage({ombor:'re'},e.origin); // the app first closes its old page, then says "go"
-  reV[v]=[n[0]+1,Date.now()];W=null;fr.src=fr.src;
+  // The app first closes its old page, then says "go". app.html: only when the new page is really there (the browser and GitHub may keep the old one for 10 minutes)
+  if(!d.go){var s=e.source,yes=function(){s.postMessage({ombor:'re'},e.origin)};if(!/app\.html/.test(fr.src))return yes();
+    fetch('app.html?v='+encodeURIComponent(v),{cache:'reload'}).then(function(r){return r.text()}).then(function(t){if(t.indexOf("VER = '"+v+"'")>0)yes()}).catch(function(){});return}
+  reV[v]=[n[0]+1,Date.now()];W=null;fr.src=/app\.html/.test(fr.src)?'app.html?v='+encodeURIComponent(v):fr.src;
 });
 </script></body></html>
