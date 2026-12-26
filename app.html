@@ -447,7 +447,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.78</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.79</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -579,7 +579,7 @@ setInterval(autoRef, 60000); document.addEventListener('visibilitychange', autoR
 function snapPut(d){ if (!d.maint) dayMark = dayNow(); try { if (d.admin || d.maint || d.acc || d.two) localStorage.removeItem('snap'); else localStorage.setItem('snap', JSON.stringify({ c: code, t: Date.now(), d: d })); } catch (e) { snapDel(); } }
 function snapDay(s){ var y = s.d && s.d.sv && s.d.sv.sday; if (y && Date.now() - s.t >= (y.left || 0)) { if (y.win) y.dn = ''; y.win = y.open = false; } return s.d; }
 function snapDel(){ try { localStorage.removeItem('snap'); } catch (e) {} }
-var VER = '2.78', verN = '', verT = 0, verC = 0;
+var VER = '2.79', verN = '', verT = 0, verC = 0;
 function verNum(v){ return String(v || '').split('.').reduce(function(a, x){ return a * 1000 + (parseInt(x, 10) || 0); }, 0); }
 function verIdle(){
   if (!data || !code || $('login').className !== 'hide') return !$('code').value && !dayTyping() && !document.querySelector('.alOv');
@@ -4262,11 +4262,22 @@ function toast_(t){ pnNote = t; pnRow(); setTimeout(function(){ if (pnNote === t
 var pnNote = '';
 function pnAble(){ return pnIn() && pnS && pnS.s !== 'no' && (pnS.k !== 'a' || data.pd.f); }
 function pnRow(pre){
-  var on = !pre && pnIn(), tx = !pre && !on && pnTex(); $('setPn').style.display = on || tx ? '' : 'none'; if (tx) { $('pnT').textContent = 'Texnik login bilan ishlamaydi'; $('pnT').style.color = 'var(--muted)'; } if (!on) return;
+  var on = !pre && pnIn(), tx = !pre && !on && pnTex(); $('setPn').style.display = on || tx ? '' : 'none'; if (tx) { $('pnT').textContent = 'Texnik login: faqat ko‘rish'; $('pnT').style.color = 'var(--muted)'; } if (!on) return;
   $('pnT').textContent = pnNote || 'Ilova: ' + (!pnAble() ? 'bu yerda ishlamaydi' : pnS.s === 'on' ? (pnF ? 'ulanmadi' : 'yoqilgan') : 'o‘chirilgan') + (data.pd.to ? ' · Telegram: o‘chirilgan' : ''); $('pnT').style.color = pnNote || pnAble() && pnS.s === 'on' && !pnF ? 'var(--grn-t)' : pnAble() ? 'var(--org-t)' : 'var(--muted)';
 }
 function pnTex(){ return !!(data && data.two && !data.acc && !data.ck && data.shop !== 'Klient'); }
-function pnTap(){ if (!pnIn()) return alert('Siz texnik login bilan kirgansiz. Bildirishnomalar faqat asosiy login bilan ishlaydi: Chiqish ni bosing va asosiy login bilan kiring.'); closeSettings(); openPn(); }
+function pnTap(){ closeSettings(); if (pnIn()) openPn(); else if (pnTex()) pnLook(); }
+function pnLook(){
+  var s = sheet('Bildirishnomalar', true), c0 = cId(), box = el('div'), i = el('div', 'muted', data.name + ': hozirgi holat. Texnik login bilan faqat ko‘rish mumkin, o‘zgartirish uchun asosiy login bilan kiring.'); i.style.margin = '0 2px 8px'; s.body.appendChild(i); s.body.appendChild(box); ldg(box);
+  google.script.run.withSuccessHandler(function(d){
+    if (c0 !== cId() || !box.isConnected) return; box.textContent = '';
+    box.appendChild(ntCard(0, 'ntA', 'Ilova', !d.ph ? 'Telefon ulanmagan' : d.ap ? 'Ishlayapti' : 'Yoqilgan, telefon hali tasdiqlamagan', d.ap ? 'grn-t' : d.ph ? 'org-t' : 'muted', !!d.ph, true));
+    box.appendChild(ntCard(1, 'ntT', 'Telegram bot', !d.l ? 'Ulanmagan' : d.off ? 'O‘chirilgan' : 'Yoqilgan', d.l && !d.off ? 'grn-t' : 'org-t', !!d.l && !d.off, true));
+  }).withFailureHandler(function(e){ if (c0 !== cId() || !box.isConnected) return; box.textContent = errT(e); if (PWN.test(errT(e))) errA(e); }).pushTg(code);
+}
+function ntCard(i, id, name, st, col, on, no){
+  var c = el('div', 'card crd'), b = el('button', 'alt ntS' + (on ? ' on' : '') + (no ? ' no' : '')), t = el('div'), m = el('small', '', st); b.id = id; b.innerHTML = PN_I[i]; m.style.color = 'var(--' + col + ')'; t.appendChild(el('b', '', name)); t.appendChild(m); b.appendChild(t); b.appendChild(el('i', 'tg')); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', !!on); b.disabled = true; c.appendChild(b); return c;
+}
 function pnOn(done){
   if (pnS && pnS.s === 'den') return alert('Bildirishnoma telefonda o‘chirib qo‘yilgan. Telefon sozlamalari > Ilovalar > Dominant > Bildirishnomalar: yoqing. Keyin ilovani qayta oching.');
   try { if (pnUser()) localStorage.removeItem('pnNo'); } catch (e) {}
@@ -4296,7 +4307,7 @@ var PN_I = ['<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke=
 function openPn(){
   var s = sheet('Bildirishnomalar', true), c0 = cId(), top = el('div'), box = el('div'), N = null, bad = '', busy = '', tries = 0; s.body.appendChild(top); s.body.appendChild(box);
   function sw(i, id, name, st, col, on, no, fn){
-    var c = el('div', 'card crd'), b = el('button', 'alt ntS' + (on ? ' on' : '') + (no ? ' no' : '')), t = el('div'), m = el('small', '', st); b.id = id; b.innerHTML = PN_I[i]; m.style.color = 'var(--' + col + ')'; t.appendChild(el('b', '', name)); t.appendChild(m); b.appendChild(t); b.appendChild(el('i', 'tg')); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', !!on); b.disabled = !!busy || !fn; b.onclick = fn; c.appendChild(b); top.appendChild(c); return c;
+    var c = ntCard(i, id, name, st, col, on, no), b = c.firstChild; b.disabled = !!busy || !fn; b.onclick = fn; top.appendChild(c); return c;
   }
   function appOk(){ return pnAble() && pnS.s === 'on' && !pnF; }
   function tgOk(){ return N && N.l && !N.off && N.ok !== 0; }
