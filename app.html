@@ -366,6 +366,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
   });
   window.addEventListener('online', function(){ if (!W) load(); });
   load();
+  try { navigator.storage.persist().catch(function(){}); } catch (e) {}
 })();
 </script>
 <div id="login">
@@ -378,7 +379,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
   <button class="wide" id="enterBtn" onclick="enter()">Davom etish</button>
   <button id="codeX" onclick="lgBack()">Loginni o‘zgartirish</button>
   </div>
-  <div id="lgW" role="status"><div class="spin"></div><b>Ochilmoqda...</b><span></span></div></div>
+  <div id="lgW" role="status"><div class="spin"></div><b>Ochilmoqda...</b><button class="wide hide" id="lgA" onclick="if(lgR)lgR()">Qayta urinish</button><span></span></div></div>
 </div>
 <script>try { if (localStorage.getItem('code')) document.querySelector('.lgB').classList.add('ld'); } catch (e) {}</script>
 
@@ -446,7 +447,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.76</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.77</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -514,11 +515,17 @@ function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.cla
 function rawC(){ return String(code).split('~')[0]; }
 var PWN = /^(Admin paroli|Parol) kerak/;
 function cId(){ return rawC(); }
-function store(v){ try { if (v === undefined) return localStorage.getItem('code'); localStorage.setItem('code', v); } catch (e) {} return ''; }
+function store(v){ try { if (v === undefined) return localStorage.getItem('code'); localStorage.setItem('code', v); } catch (e) { if (v) try { localStorage.removeItem('snap'); localStorage.setItem('code', v); } catch (e2) {} } return ''; }
 function fail(e){ lgFree(); $('refreshBtn').disabled = false; errA(e); }
 function lgFree(){ $('code').disabled = $('enterBtn').disabled = false; $('enterBtn').textContent = 'Davom etish'; $('lgP').textContent = ''; lgLd(false); document.querySelector('.lgB').classList.remove('s2'); }
 var lgT = 0;
-function lgLd(on){ clearTimeout(lgT); $('lgW').lastChild.textContent = ''; document.querySelector('.lgB').classList.toggle('ld', on); if (on) lgT = setTimeout(function(){ $('lgW').lastChild.textContent = 'Internet sekin. Yana biroz kuting.'; }, 9000); }
+var lgR = null, lgRT = 0;
+function lgWait(go, n){
+  lgLd(true); clearTimeout(lgT); $('lgW').lastChild.textContent = 'Internet yoki server javob bermadi. Loginingiz saqlangan.'; $('lgA').className = 'wide';
+  lgR = function(){ if (!lgR) return; lgR = null; clearTimeout(lgRT); go(); }; clearTimeout(lgRT); lgRT = setTimeout(function(){ if (!document.hidden && lgR) lgR(); }, n < 2 ? 3000 : 15000);
+}
+window.addEventListener('online', function(){ if (lgR) lgR(); }); document.addEventListener('visibilitychange', function(){ if (!document.hidden && lgR) lgR(); });
+function lgLd(on){ clearTimeout(lgT); clearTimeout(lgRT); lgR = null; $('lgA').className = 'wide hide'; $('lgW').lastChild.textContent = ''; document.querySelector('.lgB').classList.toggle('ld', on); if (on) lgT = setTimeout(function(){ $('lgW').lastChild.textContent = 'Internet sekin. Yana biroz kuting.'; }, 9000); }
 var tgO = false;
 function tgNo(d){ return tgO && !(d && d.shop === 'Klient') && !svqAll().length; }
 function tgOut(){
@@ -530,7 +537,7 @@ window.addEventListener('message', function(e){
   if ($('login').className === 'hide' ? tgNo(data) : $('lgP').querySelector('input') && tgNo()) tgOut();
 });
 function lgErr(t){ $('codeEr').textContent = t; }
-function lgBad(){ lgErr('Login noto\u2018g\u2018ri. Tekshirib, qayta yozing.'); $('code').classList.remove('lk'); $('code').focus(); }
+function lgBad(was){ lgErr(was ? 'Loginingiz o\u2018zgargan. Yangi loginni admindan so\u2018rang.' : 'Login noto\u2018g\u2018ri. Tekshirib, qayta yozing.'); $('code').classList.remove('lk'); $('code').focus(); }
 function lgBack(){ pnOff(); store(''); code = ''; snapDel(); lgFree(); lgErr(''); $('code').value = ''; $('code').classList.remove('lk'); $('code').focus(); }
 function call(ok){ var c0 = cId(); return google.script.run.withSuccessHandler(function(d){ wGen++; try { ok(d); } catch (e) { var p = document.createElement('pre'); p.style.cssText = 'color:red;background:#fff;position:fixed;top:0;left:0;z-index:99;font-size:calc(13px*var(--fs,1))'; p.textContent = 'ERR ' + e.message + ' | ' + String(e.stack).slice(0, 300); document.body.appendChild(p); } }).withFailureHandler(function(e){ if (c0 !== cId()) return; $('refreshBtn').disabled = false; errA(e); }); }
 var wGen = 0;
@@ -572,7 +579,7 @@ setInterval(autoRef, 60000); document.addEventListener('visibilitychange', autoR
 function snapPut(d){ if (!d.maint) dayMark = dayNow(); try { if (d.admin || d.maint || d.acc || d.two) localStorage.removeItem('snap'); else localStorage.setItem('snap', JSON.stringify({ c: code, t: Date.now(), d: d })); } catch (e) { snapDel(); } }
 function snapDay(s){ var y = s.d && s.d.sv && s.d.sv.sday; if (y && Date.now() - s.t >= (y.left || 0)) { if (y.win) y.dn = ''; y.win = y.open = false; } return s.d; }
 function snapDel(){ try { localStorage.removeItem('snap'); } catch (e) {} }
-var VER = '2.76', verN = '', verT = 0, verC = 0;
+var VER = '2.77', verN = '', verT = 0, verC = 0;
 function verNum(v){ return String(v || '').split('.').reduce(function(a, x){ return a * 1000 + (parseInt(x, 10) || 0); }, 0); }
 function verIdle(){
   if (!data || !code || $('login').className !== 'hide') return !$('code').value && !dayTyping() && !document.querySelector('.alOv');
@@ -593,11 +600,11 @@ function verCov(w){
 }
 setInterval(verGo, 60000); document.addEventListener('visibilitychange', verGo);
 function bootRun(ok, bad){
-  var c0 = code, done = false, n = 0;
+  var c0 = code, done = false, n = 0, k = 0;
   (function go(){
     n++;
     google.script.run.withSuccessHandler(function(d){ if (done || c0 !== code) return; done = true; autoAt = Date.now(); verN = d && verNum(d.v) > verNum(VER) ? d.v : ''; ok(d); })
-      .withFailureHandler(function(e){ if (done || c0 !== code) return; done = true; bad(e); }).boot(c0);
+      .withFailureHandler(function(e){ if (done || c0 !== code) return; if (!k && c0 === store() && /Kod noto/.test(errT(e))) { k = 1; return setTimeout(function(){ if (!done && c0 === code) go(); }, 3000); } done = true; bad(e); }).boot(c0);
     setTimeout(function(){ if (done || c0 !== code) return; if (n < 3) go(); else { done = true; bad(new Error('timeout')); } }, n < 3 ? 12000 : 30000);
   })();
 }
@@ -627,7 +634,7 @@ function enter(c){
   if (sn) {
     try { openApp(sn); dayMark = sn.today || dayNow(); free(); updPill('Yangilanmoqda...'); quiet(true); return; } catch (e) { snapDel(); updPill(''); }
   }
-  bootIn(!!c);
+  bootIn(!!c); var tryN = 0;
   function bootIn(ld){ lgLd(ld); $('enterBtn').disabled = true; $('enterBtn').textContent = 'Kirilmoqda...'; $('code').blur(); $('code').disabled = true;
   bootRun(function(d){
     free();
@@ -635,7 +642,7 @@ function enter(c){
     if (tgNo(d)) return tgOut();
     if (d.gate) return adminGate(function(){ bootIn(true); });
     snapPut(d); openApp(d);
-  }, function(e){ if (!/Kod noto/.test(errT(e))) return fail(e); free(); lgBad(); }); }
+  }, function(e){ if (/Kod noto/.test(errT(e))) { free(); return lgBad(!!c); } if (ld) { var c1 = code; return lgWait(function(){ if (code === c1 && !data) bootIn(true); }, ++tryN); } fail(e); }); }
 }
 function reGate(){ if (data) return gateOver(); enter(rawC()); }
 var gateOv = null;
@@ -667,7 +674,7 @@ function adminGate(go){
   fg.onclick = function(){ fg.style.display = 'none'; ms.textContent = 'Adminga ayting: u parolni tiklaydi. Keyin siz shu login bilan yangi parol yaratasiz.'; };
   function wait(f){ var end = false, t = setTimeout(function(){ if (end || !ov.isConnected) return; end = true; f(); }, 30000); return function(g, late){ return function(x){ if (!ov.isConnected || (end && !(late && x))) return; end = true; clearTimeout(t); g(x); }; }; }
   function fail(e){ bt.disabled = false; bt.textContent = lb; errA(e); }
-  function ok(t){ var em = document.getElementById('errMsg'); if (em) em.remove(); code = rawC() + '~' + t; if (ov.parentNode) ov.parentNode.removeChild(ov); go(); }
+  function ok(t){ var em = document.getElementById('errMsg'); if (em) em.remove(); code = rawC() + '~' + t; store(code); if (ov.parentNode) ov.parentNode.removeChild(ov); go(); }
   function st(){ ms.textContent = 'Yuklanmoqda...'; bt.disabled = true;
   function again(e){ errA(e); bt.disabled = false; bt.textContent = 'Qayta urinish'; bt.onclick = function(){ bt.textContent = lb; bt.onclick = press; st(); }; }
   var w = wait(function(){ again(new Error('timeout')); });
@@ -1677,7 +1684,7 @@ function quiet(first){
     updPill(''); quietSet(d);
   }, function(e){
     if (!first) return;
-    if (/Kod noto/.test(errT(e))) { updPill(''); logout(); return lgBad(); }
+    if (/Kod noto/.test(errT(e))) { updPill(''); logout(); return lgBad(true); }
     updPill('Yangilanmadi. Yangilash tugmasini bosing'); setTimeout(function(){ updPill(''); }, 6000);
   });
 }
