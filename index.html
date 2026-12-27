@@ -136,6 +136,14 @@ window.addEventListener('message',function(e){
 });
 if(ios)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.go!==undefined)window.domGo(e.data.go)});
 (function(){var m=/^#go=(\w{0,12})$/.exec(location.hash);if(m){go=m[1];try{history.replaceState(null,'',location.pathname)}catch(e){}}else if(A&&A.go)try{go=A.go()||''}catch(e){}})();
+// The Back button of the Android app (26 December 2026): close what is open on this page, else ask the app (backGo in app.html). true = done here, anything else = the Android app goes to the background
+window.domBack=function(){
+  if(noB)return false;
+  if(upW){var n=upW.querySelector('button.n');if(upW.className==='must'||!n)return false;if(n.style.display!=='none')n.click();return true}
+  if(C){C.el.querySelector('.x').click();return true}
+  var p=document.querySelector('#pn button.n');if(p){p.click();return true}
+  try{return fr.contentWindow.backGo()===true}catch(e){return false}
+};
 // New version of the Android app itself. app.json: code = newest, min = the oldest that may still work (an older one is closed until it is updated), ver. No list of changes in the window (owner, 25 December 2026)
 var upW=null,upD=0,upT=0,upQ=null,up0=Date.now();
 function upChk(){
