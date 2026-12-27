@@ -465,7 +465,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.91</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.92</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -597,7 +597,7 @@ setInterval(autoRef, 60000); document.addEventListener('visibilitychange', autoR
 function snapPut(d){ if (!d.maint) dayMark = dayNow(); try { if (d.admin || d.maint || d.acc || d.two) localStorage.removeItem('snap'); else localStorage.setItem('snap', JSON.stringify({ c: code, t: Date.now(), d: d })); } catch (e) { snapDel(); } }
 function snapDay(s){ var y = s.d && s.d.sv && s.d.sv.sday; if (y && Date.now() - s.t >= (y.left || 0)) { if (y.win) y.dn = ''; y.win = y.open = false; } return s.d; }
 function snapDel(){ try { localStorage.removeItem('snap'); } catch (e) {} }
-var VER = '2.91', verN = '', verT = 0, verC = 0;
+var VER = '2.92', verN = '', verT = 0, verC = 0;
 function verNum(v){ return String(v || '').split('.').reduce(function(a, x){ return a * 1000 + (parseInt(x, 10) || 0); }, 0); }
 function verIdle(){
   if (!data || !code || $('login').className !== 'hide') return !$('code').value && !dayTyping() && !document.querySelector('.alOv');
@@ -4474,7 +4474,7 @@ function pnLook(){
   google.script.run.withSuccessHandler(function(d){
     if (c0 !== cId() || !box.isConnected) return; box.textContent = '';
     box.appendChild(ntCard(0, 'ntA', 'Ilova', !d.ph ? 'Telefon ulanmagan' : d.ap ? 'Ishlayapti' : 'Yoqilgan, telefon hali tasdiqlamagan', d.ap ? 'grn-t' : d.ph ? 'org-t' : 'muted', !!d.ph, true));
-    box.appendChild(ntCard(1, 'ntT', 'Telegram bot', !d.l ? 'Ulanmagan' : d.off ? 'O‘chirilgan' : 'Yoqilgan', d.l && !d.off ? 'grn-t' : 'org-t', !!d.l && !d.off, true));
+    if (data.admin || data.keeper) box.appendChild(ntCard(1, 'ntT', 'Telegram bot', !d.l ? 'Ulanmagan' : d.off ? 'O‘chirilgan' : 'Yoqilgan', d.l && !d.off ? 'grn-t' : 'org-t', !!d.l && !d.off, true));
   }).withFailureHandler(function(e){ if (c0 !== cId() || !box.isConnected) return; box.textContent = errT(e); if (PWN.test(errT(e))) errA(e); }).pushTg(code);
 }
 function ntCard(i, id, name, st, col, on, no){
@@ -4522,9 +4522,10 @@ function openPn(){
       if (tgOk()) off(); else ask('Telegram xabarlari ham ishlamayapti. O‘chirsangiz, sizga hech qanday xabar kelmaydi.', 'Ha, o‘chirish', off, true); });
     if (on) { var tb = el('button', 'wide alt', 'Sinov xabari yuborish'); tb.style.margin = '8px 0 0'; tb.onclick = function(){ pnSync(true); tb.disabled = true; tb.textContent = 'Yuborildi'; tries = 0; setTimeout(look, 4000); setTimeout(function(){ tb.disabled = false; tb.textContent = 'Sinov xabari yuborish'; }, 6000); }; c.appendChild(tb); }
     else if (!able && !(pnS && pnS.k === 'a')) c.appendChild(el('div', 'muted', 'Dominant ilovasidan kiring. iPhoneda: ekrandagi Dominant belgisidan.'));
+    if (!data.admin && !data.keeper) return;
     var l = N && N.l, link = l && (N.off || N.ok !== 0) ? 0 : 1;
     c = sw(1, 'ntT', 'Telegram bot', busy === 't' ? 'Kuting...' : !N ? bad || 'Yuklanmoqda...' : !l ? 'Ulanmagan' : N.off ? 'O‘chirilgan' : N.ok === 0 ? 'Ishlamayapti: bot to‘xtatilgan' : N.ok ? 'Ishlayapti' : 'Yoqilgan', N && l && !N.off && N.ok ? 'grn-t' : N ? 'org-t' : 'muted', l && !N.off, N && !l, l && function(){
-      if (N.off) return set(true); var t = (appOk() ? '' : 'Ilova xabarlari ham ishlamayapti. O‘chirsangiz, sizga hech qanday xabar kelmaydi. ') + (data.admin || data.keeper ? '' : 'Yetkazilgan buyurtma rasmlari faqat Telegramga keladi, ular ham kelmaydi.');
+      if (N.off) return set(true); var t = (appOk() ? '' : 'Ilova xabarlari ham ishlamayapti. O‘chirsangiz, sizga hech qanday xabar kelmaydi. ');
       if (t) ask(t, 'Ha, o‘chirish', function(){ set(false); }, true); else set(false); });
     if (N && link) { c.appendChild(el('div', 'muted', l ? 'Botni oching va START ni bosing.' : data.admin ? 'Botni bir marta ulang.' : 'Botni oching va unga o‘z loginingizni yozib yuboring.')); if (data.admin && !l) { var lb = el('button', 'wide', 'Telegram botga ulash'); lb.style.margin = '8px 0 0'; lb.onclick = function(){ tgLinkUi(lb); }; c.appendChild(lb); } else { var la = el('a', 'btn', 'Botni ochish'); la.href = 'https://t.me/dominant_ombor_bot'; la.target = '_blank'; la.style.marginTop = '8px'; c.appendChild(la); } }
     if (l && data.admin && N.off) c.appendChild(el('div', 'muted', 'Xato parollar haqidagi ogohlantirish baribir keladi.'));
