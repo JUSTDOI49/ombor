@@ -152,17 +152,20 @@ window.domBack=function(){
 // New version of the Android app itself. app.json: code = newest, min = the oldest that may still work (an older one is closed until it is updated), ver. No list of changes in the window (owner, 25 December 2026)
 var upW=null,upD=0,upT=0,upQ=null,up0=Date.now();
 function upChk(){
-  if(!A||!A.ver||Date.now()-upD<36e5)return;upD=Date.now();
+  if(!A||!A.ver||Date.now()-upD<55e3)return;upD=Date.now();
   fetch('app.json?t='+upD,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
     var v=Number(A.ver())||0,must=v<Number(j.min||0),k='';if(!v||v>=Number(j.code||0)){if(upW){upW.remove();upW=null}return}
     try{k=localStorage.getItem('upL')||''}catch(e){}
     if(!must&&(C||k===j.code+'/'+new Date().toDateString()))return; // "Keyin": asks again the next day
+    if(upW&&upW.className===(must?'must':''))return;
     if(Date.now()-up0<15e3)upDraw(j,must);else{upQ=[j,must];upAsk()}
   }).catch(function(){upD=0}); // no internet: nothing is closed
 }
 // Not at the start: the window would cover a basket or an open form, and the update loses them. So it comes only when the app says that nothing is typed (or at the next start)
 function upAsk(){if(upQ&&W&&!C&&!busy&&!document.hidden)W[0].postMessage({ombor:'free'},W[1])}
 setInterval(upAsk,30000);
+// An open app looks for a new version every minute too, not only when it is opened (owner, 27 December 2026)
+setInterval(function(){if(!document.hidden)upChk()},60000);
 window.addEventListener('message',function(e){
   var d=e.data;if(!own(e)||!d||d.ombor!=='free'||d.ok!==true||!mine(e.source)||!upQ||C||busy)return;
   var q=upQ;upQ=null;upDraw(q[0],q[1]);
@@ -173,7 +176,7 @@ function upDraw(j,must){
   E('b','',must?'Ilovani yangilash kerak':'Yangi versiya bor',t);E('small','','Dominant '+String(j.ver||''),t);
   if(must)E('p','','Eski versiya endi ishlamaydi. Saqlangan ma\u2019lumotlar o\u2018chmaydi.',b);
   var m=E('p','','',b);if(must)E('div','bt','',b);var y=E('button','','Yangilash',b),n=null;m.style.display='none';
-  if(!must){n=E('button','n','Keyin',b);n.onclick=function(){try{localStorage.setItem('upL',j.code+'/'+new Date().toDateString())}catch(e){}clearInterval(upT);el.remove();upW=null}}
+  if(!must){n=E('button','n','Keyin',b);n.onclick=function(){try{localStorage.setItem('upL',j.code+'/'+new Date().toDateString())}catch(e){}clearInterval(upT);el.remove();upW=upQ=null}}
   function msg(s,bad){m.style.display=s?'':'none';m.className=bad?'e':'';m.textContent=s}
   var T={'e:net':'Yuklab bo\u2018lmadi. Internetni tekshirib, qayta urining.','e:bad':'Fayl to\u2018g\u2018ri kelmadi. Qayta urining.','e:inst':'Bu telefonda o\u2018rnatib bo\u2018lmadi. Adminga ayting.','e:perm':'Ruxsat berilmadi. \u201cYangilash\u201d ni bosing va ruxsatni yoqing.','e:no':'O\u2018rnatilmadi. Qayta urinish uchun \u201cYangilash\u201d ni bosing.'};
   function look(){var s='';try{s=String(A.up())}catch(e){}
