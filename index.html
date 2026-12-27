@@ -36,6 +36,8 @@ function mine(w){try{for(var i=0;w&&i<8;i++){if(w===fr.contentWindow)return true
 window.addEventListener('message',function(e){
   var d=e.data;if(!own(e)||!d||!mine(e.source))return;
   if(d.ombor==='hi'&&who)e.source.postMessage({ombor:'who',d:who},e.origin);
+  // Inside Telegram: the app then opens only for client accounts, everybody else uses the Dominant app. To switch this rule off, delete the next line
+  if(d.ombor==='hi'){if(tgm)e.source.postMessage({ombor:'tg'},e.origin);return}
   if(d.ombor==='cam'&&d.id){if(C)shut();cam(String(d.id),e.source,e.origin,Number(d.no)||0,Math.min(5,Math.max(1,Number(d.max)||5)))}
   else if(C&&d.id===C.id&&(d.ombor==='camOk'||d.ombor==='camX'))shut();
 });
