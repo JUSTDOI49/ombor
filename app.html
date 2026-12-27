@@ -465,7 +465,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.93</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.94</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -510,6 +510,8 @@ function okT(m){
 window.onerror = function(msg, u, l){ var d = document.createElement('pre'); d.style.cssText='color:red;background:#fff;position:fixed;top:0;left:0;z-index:99;font-size:calc(13px*var(--fs,1))'; d.textContent = 'ERR ' + msg + ' line ' + l; document.body.appendChild(d); };
 var ret = false, code = '', data = null, cart = {}, orderId = '', busy = false, tab = 'shop', brand = '', sub = '';
 var retWho = 'Dokon';
+function isSk(s){ return String(s || '').trim().toLowerCase() === 'sklad'; }
+function dkW(){ return data && isSk(data.shop) ? 'Sklad' : 'Dokon'; }
 function mx(p){ return ret ? (data.remOn ? Math.max(0, ((data.rem || {})[retWho] || {})[p.name] || 0) : 100000) : p.max; }
 function setRet(x){ oPr = null; oShut = ''; favEdit = false; aksOn = false; oAcc = {}; oPaid = ''; if (!x) document.body.classList.remove('ret'); ret = x; cart = {}; orderId = ''; count(); }
 function $(id){ return document.getElementById(id); }
@@ -597,7 +599,7 @@ setInterval(autoRef, 60000); document.addEventListener('visibilitychange', autoR
 function snapPut(d){ if (!d.maint) dayMark = dayNow(); try { if (d.admin || d.maint || d.acc || d.two) localStorage.removeItem('snap'); else localStorage.setItem('snap', JSON.stringify({ c: code, t: Date.now(), d: d })); } catch (e) { snapDel(); } }
 function snapDay(s){ var y = s.d && s.d.sv && s.d.sv.sday; if (y && Date.now() - s.t >= (y.left || 0)) { if (y.win) y.dn = ''; y.win = y.open = false; } return s.d; }
 function snapDel(){ try { localStorage.removeItem('snap'); } catch (e) {} }
-var VER = '2.93', verN = '', verT = 0, verC = 0;
+var VER = '2.94', verN = '', verT = 0, verC = 0;
 function verNum(v){ return String(v || '').split('.').reduce(function(a, x){ return a * 1000 + (parseInt(x, 10) || 0); }, 0); }
 function verIdle(){
   if (!data || !code || $('login').className !== 'hide') return !$('code').value && !dayTyping() && !document.querySelector('.alOv');
@@ -810,7 +812,7 @@ function openPw(){
     if (c0 !== cId()) return; box.textContent = '';
     if (D.main) {
       var c = el('div', 'card crd'), p = [el('input', 'wide'), el('input', 'wide')], b = el('button', 'wide', 'Saqlash'), op = el('button', 'wide alt', 'Almashtirish'); c.id = 'pwMt'; box.appendChild(c);
-      c.appendChild(el('div', 'dName', 'Texnik parol')); c.appendChild(el('div', 'muted', (D.mt ? 'Qo\u2018yilgan. Yangisini yozsangiz, eskisi ishlamaydi.' : 'Hali qo\u2018yilmagan: ikkinchi login bilan hech kim kira olmaydi.') + (D.mf ? ' Hozir ikkinchi login (Code 2) parolsiz kiradi. 2027-yil 1-yanvardan shu parol yana so\u2018raladi.' : ' Ikkinchi login (Code 2) bilan kirganda hammadan shu parol so\u2018raladi.') + ' Uni faqat siz biling.'));
+      c.appendChild(el('div', 'dName', 'Texnik parol')); c.appendChild(el('div', 'muted', (D.mt ? 'Qo\u2018yilgan. Yangisini yozsangiz, eskisi ishlamaydi.' : 'Hali qo\u2018yilmagan: ikkinchi login bilan hech kim kira olmaydi.') + (D.mf ? ' Hozir ikkinchi login (Code 2) parolsiz kiradi. 31-dekabrdan shu parol yana so\u2018raladi.' : ' Ikkinchi login (Code 2) bilan kirganda hammadan shu parol so\u2018raladi.') + ' Uni faqat siz biling.'));
       p.forEach(function(x, i){ x.type = 'password'; x.autocomplete = 'new-password'; x.placeholder = i ? 'Parolni takrorlang' : 'Yangi texnik parol (kamida 6 ta belgi)'; x.style.margin = '8px 0 0'; c.appendChild(x); }); b.style.margin = op.style.margin = '8px 0 0'; c.appendChild(b);
       if (D.mt) { [p[0], p[1], b].forEach(function(x){ x.style.display = 'none'; }); c.appendChild(op); op.onclick = function(){ op.remove(); [p[0], p[1], b].forEach(function(x){ x.style.display = ''; }); p[0].focus(); }; }
       b.onclick = function(){
@@ -1241,7 +1243,7 @@ function drawProducts(){
     if (!(data.rem || {})[retWho]) retWho = (data.rem || {}).Dokon ? 'Dokon' : (rk[0] || '');
     if (!rk.length) { box.appendChild(el('div', 'muted', "Sizda qaytariladigan qoldiq yo'q")); count(); return; }
     var rs = document.createElement('select'); rs.style.cssText = 'width:100%;padding:10px;margin:0 0 8px;font-size:calc(16px*var(--fs,1))';
-    rk.forEach(function(c){ var op = document.createElement('option'); op.value = c; op.textContent = c === 'Dokon' ? 'Dokon (sklad)' : c; if (c === retWho) op.selected = true; rs.appendChild(op); });
+    rk.forEach(function(c){ var op = document.createElement('option'); op.value = c; op.textContent = c === 'Dokon' ? (dkW() === 'Sklad' ? 'Sklad' : 'Dokon (sklad)') : c; if (c === retWho) op.selected = true; rs.appendChild(op); });
     rs.onchange = function(){ retWho = rs.value; cart = {}; drawProducts(); };
   }
   var plist = data.products, lst = el('div', 'lst'), hbl = el('div', 'lst'), hbn = 0, hbd = [], own = !ret && data.shop !== 'Klient', own0 = !ret && data.shop === 'Klient' && !!q && !favOnly, noL = [], akM = {}; if (own) aksL().forEach(function(x){ akM[x.p.name] = x; });
@@ -1311,11 +1313,11 @@ function drawWho(){
   drawReview();
   if (ret || data.shop === 'Klient') return;
   var set = who && who !== '#', chg = function(){ whoOpen = !whoOpen; drawWho(); };
-  function line(){ var wp = el('div', 'whoP'), wc = el('button', 'alt', whoOpen ? 'Yopish' : 'O\u2018zgartirish'); wp.appendChild(el('div', 'ic ' + (who === 'Dokon' ? 'i-store' : 'i-user'), who === 'Dokon' ? 'Dokon uchun' : who)); wc.onclick = chg; wp.appendChild(wc); box.appendChild(wp); }
+  function line(){ var wp = el('div', 'whoP'), wc = el('button', 'alt', whoOpen ? 'Yopish' : 'O\u2018zgartirish'); wp.appendChild(el('div', 'ic ' + (who === 'Dokon' ? 'i-store' : 'i-user'), who === 'Dokon' ? dkW() + ' uchun' : who)); wc.onclick = chg; wp.appendChild(wc); box.appendChild(wp); }
   if (!set || whoOpen) {
     var kq = el('div', 'q', 'Kim uchun? '); kq.appendChild(el('span', 'muted', '(majburiy)')); box.appendChild(kq);
     var row = el('div', 'rvK');
-    var bd = el('button', (who === 'Dokon' ? '' : 'alt') + ' ic i-store', 'Dokon');
+    var bd = el('button', (who === 'Dokon' ? '' : 'alt') + ' ic i-store', dkW());
     var bk = el('button', (who && who !== 'Dokon' ? '' : 'alt') + ' ic i-user', 'Klient');
     bd.onclick = function(){ who = 'Dokon'; whoOpen = false; drawWho(); };
     bk.onclick = function(){ if (!who || who === 'Dokon') { who = '#'; drawWho(); } else if (who !== '#') chg(); };
@@ -1323,7 +1325,7 @@ function drawWho(){
   }
   if (set) line();
   if (aksL().some(function(x){ return x.R.some(function(r){ return aksIn(x.p, r); }); })) {
-    if (who === 'Dokon') box.appendChild(el('div', 'dNote dOrg ic i-warn', 'Dokon uchun aksiya hisoblanmaydi.')); else if (!set) box.appendChild(el('div', 'muted', 'Aksiya klient tanlangach hisoblanadi.'));
+    if (who === 'Dokon') box.appendChild(el('div', 'dNote dOrg ic i-warn', dkW() + ' uchun aksiya hisoblanmaydi.')); else if (!set) box.appendChild(el('div', 'muted', 'Aksiya klient tanlangach hisoblanadi.'));
   }
   if (who && who !== 'Dokon'){
     var dr = ((svData && svData.debts) || debtsData || []).filter(function(r){ return r.c === who; })[0];
@@ -1665,7 +1667,7 @@ function confirmOrder(){
   var items = Object.keys(cart).map(function(k){ return { name: k, qty: cart[k], price: forCl && oPrice[k] > 0 ? oPrice[k] : klPr(k), np: 0 }; });
   if (forCl && oPx && items.length) { var oC = oPx.calc(); items = oC.items().map(function(i){ return { name: i.name, qty: i.qty, price: oPrice[i.name] > 0 ? oPrice[i.name] : null, np: i.np, lp: Number((findProduct(i.name) || {}).price) || undefined, ln: lnOf(oC, i.name) }; }); }
   if (!items.length) return alert('Avval mahsulot tanlang');
-  if (!ret && data.shop !== 'Klient' && (!who || who === '#')) { $('rvS').scrollTop = 0; whoHint(); return alert('Kim uchun buyurtma berilayotganini tanlang: Dokon yoki Klient'); }
+  if (!ret && data.shop !== 'Klient' && (!who || who === '#')) { $('rvS').scrollTop = 0; whoHint(); return alert('Kim uchun buyurtma berilayotganini tanlang: ' + dkW() + ' yoki Klient'); }
   var paid = forCl ? Number(oPaid) || 0 : 0, sm = forCl && oPx ? oPx.calc().sum : klA ? items.reduce(function(a, i){ return a + i.qty * (i.price || 0); }, 0) : 0; if (paid < 0) return alert('Berilgan pul noto\u2018g\u2018ri');
   var lowO = forCl && oC ? oLow(oC.items()) : [], shutO = forCl && (oShutC() || lowO.length > 0), prU = shutO && oPrOk(items, sm, lowO) ? oPr : null, oLock = function(on){ busy = on; $('back').disabled = on; ['rlist', 'whoBox', 'note', 'advBox'].forEach(function(i){ $(i).classList.toggle('frz', on); }); if (on && document.activeElement) document.activeElement.blur(); };
   if (shutO && !prU) { var offL = items.filter(function(i){ var z = findProduct(i.name); return !z || mx(z) === 0; }); if (offL.length) return alert(offL.map(function(i){ return i.name; }).join(', ') + ': omborda yo‘q. Avval ✕ bilan olib tashlang');
@@ -1674,7 +1676,7 @@ function confirmOrder(){
     cb._sm = sm; cb._ok = false;
     var again = function(){ cb._ok = true; try { confirmOrder(); } finally { cb._ok = false; } };
     if (ret) return ask(sureBox('Omborga QAYTARISH', [['Mahsulot', cntT(items)]], 'Yuborilgandan keyin o\u2018zgartirib bo\u2018lmaydi.'), 'Ha, qaytarish', again, true);
-    return ask(sureBox(data.shop === 'Klient' ? 'Buyurtma yuborilsinmi?' : who === 'Dokon' ? 'Dokon uchun' : who, [['Mahsulot', cntT(items)], forCl && oPx && ['Jami', svFmt(sm) + ' $'], paid > 0 && ['Oldindan pul berdi', svFmt(paid) + ' $', 'grn'], paid > 0 && (paid > sm ? ['Eski qarziga', svFmt(paid - sm) + ' $', 'grn'] : ['Qoladi', svFmt(sm - paid) + ' $']), klA && ['Jami', svFmt(sm) + ' $']], '', '', paid > 0 ? 'Pul hozir yoziladi. ' + NOFIX : ''), 'Ha, yuborish', again);
+    return ask(sureBox(data.shop === 'Klient' ? 'Buyurtma yuborilsinmi?' : who === 'Dokon' ? dkW() + ' uchun' : who, [['Mahsulot', cntT(items)], forCl && oPx && ['Jami', svFmt(sm) + ' $'], paid > 0 && ['Oldindan pul berdi', svFmt(paid) + ' $', 'grn'], paid > 0 && (paid > sm ? ['Eski qarziga', svFmt(paid - sm) + ' $', 'grn'] : ['Qoladi', svFmt(sm - paid) + ' $']), klA && ['Jami', svFmt(sm) + ' $']], '', '', paid > 0 ? 'Pul hozir yoziladi. ' + NOFIX : ''), 'Ha, yuborish', again);
   }
   orderId = orderId || 'b' + Date.now() + Math.random().toString(36).slice(2);
   var id = orderId, note = $('note').value, forWho = ret && data.remOn ? retWho : who;
@@ -1996,10 +1998,10 @@ function drawOrders(){
     tb.style.color = isRet ? 'var(--red-t)' : (SC[o.status] || ''); oh.appendChild(tb); card.appendChild(oh);
     var stf = data.keeper || data.admin; card.dataset.hl = 'o' + o.no;
     if (stf && !oKlAcc(o)) oh.appendChild(el('div', 'oW', o.name));
-    oh.appendChild(el('div', 'muted', o.date + (data.shop !== 'Klient' && o.shop && o.shop !== 'Dokon' && !oKlAcc(o) ? ' · ' + o.shop : '')));
+    oh.appendChild(el('div', 'muted', o.date + (data.shop !== 'Klient' && o.shop && o.shop !== 'Dokon' && !(isSk(o.shop) && !data.admin) && !oKlAcc(o) ? ' · ' + o.shop : '')));
     var kln = oKlAcc(o) ? (data.shop === 'Klient' ? '' : o.name) : (o.client && o.client !== 'Dokon' ? o.client : '');
     if (kln) card.appendChild(el('div', 'oKl ic i-user', 'Klient: ' + kln));
-    else if (o.client === 'Dokon' && !isRet && !oKlAcc(o)) card.appendChild(el('div', 'muted ic i-store', 'Dokon uchun'));
+    else if (o.client === 'Dokon' && !isRet && !oKlAcc(o)) card.appendChild(el('div', 'muted ic i-store', dkW() + ' uchun'));
     if (o.pa) card.appendChild(el('div', 'gr ic i-check', o.pa + ' ruxsat bergan'));
     if (isRet) {
       var itEl = el('div', 'items', ''), rl = [];
@@ -2921,14 +2923,14 @@ function stNdT(){
   var n = stNeed(), h = $('stNdH'), b = $('stNdB'); if (h) { h.style.display = n ? '' : 'none'; h.lastChild.textContent = n || ''; } if (b) { b.textContent = n || ''; b.style.display = n && !(tab === 'stat' && stTab === 'td') ? '' : 'none'; }
 }
 function stTools(box){
-  var P = data.pr && data.pr.l || [], C = data.ck && data.ck.l || [], Q = data.qs && data.qs.l || [], op = Q.filter(function(q){ return q.op; }), t = stTd && stTd.d >= data.today ? stTd : null, n = t ? t.end.length + (t.none || []).length : 0, all = t ? n + t.no.length : 0, l;
+  var P = data.pr && data.pr.l || [], C = ckHn(), Q = data.qs && data.qs.l || [], op = Q.filter(function(q){ return q.op; }), t = stTd && stTd.d >= data.today ? stTd : null, n = t ? t.end.length + (t.none || []).length : 0, all = t ? n + t.no.length : 0, l;
   function grp(x){ stHead(box, x); l = el('div', 'card hL hT'); box.appendChild(l); }
   function row(id, k, x, s, f){ stRow(l, k, x, s, '', f).id = id; }
   grp('Sotuvchilar'); if (data.qs) row('qsNewB', 'q', 'Savol yoki e‘lon', op.length > 1 ? op.length + ' tasi ochiq' : op.length ? 'Ochiq: ' + op[0].a.length + ' / ' + op[0].n + (op[0].t === 'e' ? ' o‘qidi' : ' javob berdi') : 'Ochiq savol yo‘q', openQs);
   row('dxBtn', 'r', 'Kun hisobotlari', all ? (t.win ? 'Bugun yakunladi: ' : 'Oxirgi kun yakunlandi: ') + n + ' / ' + all : 'Oxirgi 7 kun', openDx);
-  grp('Pul'); row('accOpenBtn', 'm', 'Sotuvchilar qarzi', ' ', openKq); if (!data.nrs) row('moAdm', 'c', 'Oylik to‘lovlar', 'Ijara va oyliklar', function(){ openMo(''); }); kqBtnT();
-  if (!P.length && !C.length && !Q.length) return; grp('Oldingi yozuvlar');
-  if (Q.length) stRow(l, 'q', 'Oldingi savollar', '', '', qsHist); if (P.length) stRow(l, 'k', 'Oldingi ruxsatlar', '', '', prHist); if (C.length) stRow(l, 'b', 'Oldingi tekshiruvlar', '', '', function(){ ckHist(data.ck.l); });
+  if (!data.nrs) { grp('Pul'); row('accOpenBtn', 'm', 'Sotuvchilar qarzi', ' ', openKq); row('moAdm', 'c', 'Oylik to‘lovlar', 'Ijara va oyliklar', function(){ openMo(''); }); kqBtnT(); }
+  if (!P.length && !C && !Q.length) return; grp('Oldingi yozuvlar');
+  if (Q.length) stRow(l, 'q', 'Oldingi savollar', '', '', qsHist); if (P.length) stRow(l, 'k', 'Oldingi ruxsatlar', '', '', prHist); if (C) stRow(l, 'b', 'Oldingi tekshiruvlar', '', '', ckHistA);
 }
 function drawStat(){
   var box = $('stat'), now = String(data.today || '').slice(0, 7), hh = box.offsetHeight; box.textContent = ''; box.style.minHeight = ''; if (!data.admin) return;
@@ -4013,11 +4015,13 @@ function ckBadP(x){
   CK_B.forEach(function(k){ if (!r && ckGet(x, k[0]) && !ckCmt(x, k[0])) r = k[1] + ': izoh yozilmagan'; }); return r;
 }
 function ckPut(n, p, v){
-  var x = ckSt.on[n], q = ckQ(n), t; if (!x || !ckHas(x)) { if (v === null) return x; x = ckSt.on[n] = [q, 0, 0, q ? 0 : 1, 0, 0, (x && x[6]) || '', (x && x[7]) || {}, {}]; } ckMs(x);
+  var x = ckSt.on[n], q = ckQ(n), t; if (!x || !ckHas(x)) { if (v === null) return x; x = ckSt.on[n] = [q, 0, 0, q ? 0 : 1, data.mx, data.nw, (x && x[6]) || '', (x && x[7]) || {}, {}, 0, Date.now()]; } ckMs(x);
   if (/\d/.test(p)) { if (v === null) delete x[8][p]; else x[8][p] = v; } else if (x[7][p]) x[7][p][0] = v || null; else if (v) x[7][p] = [v, ''];
   if (!ckHas(x)) { if (x[3] && !q) x[1] = null; else delete ckSt.on[n]; return ckSt.on[n]; }
   x[1] = ckR2(Object.keys(x[8]).reduce(function(a, k){ return a + x[8][k]; }, 0)); t = ckTot(x);
-  if (q === x[0] || (t === q && !ckGet(x, 'b'))) { x[0] = q; x[2] = Date.now(); x[4] = data.mx; x[5] = data.nw; x[9] = 0; } else x[9] = 1; return x;
+  if (!x[11] && q === x[0]) { x[2] = Date.now(); x[9] = 0; return x; }
+  if (x[11]) { x[0] = x[11][0]; x[2] = x[11][1]; x[4] = x[11][2]; x[5] = x[11][3]; } else x[11] = [x[0], x[2], x[4], x[5]];
+  if (t === q && !ckGet(x, 'b')) { x[0] = q; x[2] = Date.now(); x[4] = data.mx; x[5] = data.nw; x[9] = 0; } else x[9] = 1; return x;
 }
 function ckItem(n){
   var x = ckSt.on[n], s, d; if (ckSk()) return [n, x[0], x[1], ckDf(x) ? (x[6] || '').trim() : '', null];
@@ -4118,16 +4122,20 @@ function ckEnd(gb, all){
   }
   var it = all.filter(function(n){ return ckSt.on[n] && (ckSk() || ckHas(ckSt.on[n])); }).map(ckItem), f = it.filter(function(x){ return x[1] !== x[2]; }).map(function(x){ return x[4] ? x : x.slice(0, 4); }), lf = all.length - it.length, dj = ckSk() ? all.filter(function(n){ return ckSt.on[n] || ckDnD(n); }).length : 0, s = ckSt.s, b = el('div', 'acCl'); if (!it.length) return;
   ckRowsD(b, f); var q = sureBox(s + ': tekshiruv yakunlansinmi?', [[dj ? 'Bugun sanaldi' : 'Sanaldi', it.length + (dj ? '' : ' / ' + all.length) + ' xil'], dj > it.length && ['Oldingi kunlar bilan', dj + ' / ' + all.length + ' xil'], ['Farq', f.length ? f.length + ' ta' : 'yo‘q', f.length ? 'red' : '']], 'Natija “Ostatka sverka” va ' + ckGr(s) + 'ga yuboriladi.' + (f.length ? ' Qoldiqni admin tuzatadi.' : ''), '', dj ? (dj < all.length ? all.length - dj + ' xil qoldi: keyingi kuni davom etasiz' : '') : lf ? lf + ' xil mahsulot sanalmagan' : ''); if (f.length) q.insertBefore(b, q.querySelector('.muted:not(.ckD *)'));
-  ask(q, 'Ha, yakunlash', function(){ if (!ckSt.id) ckSave(newId('ck')); ckPost(gb, ckSt.id, it.map(function(y){ var x = ckSt.on[y[0]]; return [y[0], y[1], y[2], x[2], x[4], x[5], y[3], y[4]]; })); }); if (f.length) accMore(b);
+  ask(q, 'Ha, yakunlash', function(){ if (!ckSt.id) ckSave(newId('ck')); ckPost(gb, ckSt.id, it.map(function(y){ var x = ckSt.on[y[0]]; return [y[0], y[1], y[2], x[2], x[4], x[5], y[3], y[4], x[10] || x[5] || x[2]]; })); }); if (f.length) accMore(b);
 }
 function ckPost(b, id, items){
   var s = ckSt.s, g, lk = [$('acc'), $('ckAdd')]; safeSend({ b: b, t: 'Yuborilmoqda...', lock: function(on){ lk.forEach(function(x){ if (x) x.classList.toggle('frz', on); }); }, edit: function(){}, ok: function(d){
     if (items.length) { try { localStorage.removeItem(ckKey(s)); } catch (e) {} if (ckSt.s === s) { ckSt = ckNil(s); window.scrollTo(0, 0); } } accGot(d, g); var r = d.l.filter(function(x){ return x.id === id; })[0]; if (r && r.go.indexOf('G') >= 0 && r.go.indexOf('S') >= 0) okT('Natija yuborildi'); else alert('Tekshiruv saqlandi, lekin natija hamma guruhga bormadi. Adminlarga xabar berildi');
-  }, run: function(ok, bad){ g = accN; google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ var m = errT(e), k = m.indexOf('qayta sanang:'); if (k >= 0 && ckSt.s === s) { m.slice(k + 13).split('\n').forEach(function(n){ delete ckSt.on[n.trim()]; }); ckSave(); accNext = 0; drawCk(); setTimeout(function(){ accCheck(false, true); }, 0); } accErr(bad)(e); }).ckSend(code, s, items.map(function(x){ return [x[0], x[1], x[2], Math.max(0, Date.now() - x[3]), x[4], x[5], x[6], x[7]]; }), id); } });
+  }, run: function(ok, bad){ g = accN; google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ var m = errT(e), k = m.indexOf('qayta sanang:'); if (k >= 0 && ckSt.s === s) { m.slice(k + 13).split('\n').forEach(function(n){ delete ckSt.on[n.trim()]; }); ckSave(); accNext = 0; drawCk(); setTimeout(function(){ accCheck(false, true); }, 0); } accErr(bad)(e); }).ckSend(code, s, items.map(function(x){ return [x[0], x[1], x[2], Math.max(0, Date.now() - x[3]), x[4], x[5], x[6], x[7], Math.max(0, Date.now() - x[8])]; }), id); } });
 }
 var CK_S = { wait: ['Admin javobi kutilmoqda', 'orgT'], ok: ['✓ Qoldiq tuzatildi', 'gr'], no: ['O‘zgartirilmadi', 'muted'], same: ['✓ Farq yo‘q', 'gr'], 'new': ['Qayta sanalgan', 'muted'] };
 function ckHist(l){
   var s = sheet('Oldingi tekshiruvlar', true); if (!l.length) return s.body.appendChild(el('div', 'muted', 'Hali yo‘q')); ckHistL(s.body, l);
+}
+function ckHn(){ var d = data && data.ck; return d ? (d.l || []).length || d.hn || 0 : 0; }
+function ckHistA(){
+  var s = sheet('Oldingi tekshiruvlar', true), b = s.body; function go(){ b.textContent = ''; b.appendChild(el('div', 'muted', 'Yuklanmoqda...')); google.script.run.withSuccessHandler(function(d){ if (!b.isConnected) return; ckSet(d); if (d.l.length) ckHistL(b, d.l); else b.textContent = 'Hali yo‘q'; }).withFailureHandler(function(e){ if (!b.isConnected) return; b.textContent = ''; b.appendChild(el('div', 'muted', errT(e))); var r = el('button', 'wide alt', 'Qayta urinish'); r.onclick = go; b.appendChild(r); }).ckList(code); } go();
 }
 function ckHistL(bd, l){
   bd.textContent = ''; l.forEach(function(r){
@@ -4161,7 +4169,7 @@ function ckInfo(){
 }
 function openCk(){
   var s = sheet('Qoldiq tekshiruvi', true), b = el('div', 'ckWin'), W = ckWait(), h, i = el('button', 'sq alt', 'i'); i.setAttribute('aria-label', 'Tugmalar nima qiladi?'); i.style.cssText = 'margin:0 0 0 auto;font-weight:700'; i.onclick = ckInfo; s.title.parentNode.insertBefore(i, s.title.nextSibling); b._x = s.close; ckOpA = W.length === 1 ? W[0].id : ''; s.body.appendChild(b); ckWinF(b);
-  if ((data.ck.l || []).length) { h = el('button', 'wide alt', 'Oldingi tekshiruvlar'); h.style.cssText = 'margin:14px 0 4px;flex:none'; h.onclick = function(){ ckHist(data.ck.l); }; s.body.appendChild(h); }
+  if (ckHn()) { h = el('button', 'wide alt', 'Oldingi tekshiruvlar'); h.style.cssText = 'margin:14px 0 4px;flex:none'; h.onclick = ckHistA; s.body.appendChild(h); }
 }
 function ckWinF(b){
   var W = ckWait(), by = {}, o = []; if (!W.length) return b._x(); b.textContent = ''; W.forEach(function(r){ if (!by['#' + r.s]) { by['#' + r.s] = []; o.push(r.s); } by['#' + r.s].push(r); });
@@ -4388,7 +4396,7 @@ function drawRem(anim){
   function sum(l){ return l.reduce(function(a, n){ return a + cur[n]; }, 0); }
   if (ks.length > 1) {
     var rs = document.createElement('select'); rs.style.cssText = 'width:100%;padding:10px;margin:0 0 8px;font-size:calc(16px*var(--fs,1))';
-    ks.forEach(function(c){ var op = document.createElement('option'); op.value = c; op.textContent = c === 'Dokon' ? 'Dokon (sklad)' : c; if (c === remWho) op.selected = true; rs.appendChild(op); });
+    ks.forEach(function(c){ var op = document.createElement('option'); op.value = c; op.textContent = c === 'Dokon' ? (dkW() === 'Sklad' ? 'Sklad' : 'Dokon (sklad)') : c; if (c === remWho) op.selected = true; rs.appendChild(op); });
     rs.onchange = function(){ remWho = rs.value; remBrand = ''; remSub = ''; remQ = ''; drawRem(true); };
     box.appendChild(rs);
   }
