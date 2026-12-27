@@ -459,7 +459,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.88</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 2.89</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -591,7 +591,7 @@ setInterval(autoRef, 60000); document.addEventListener('visibilitychange', autoR
 function snapPut(d){ if (!d.maint) dayMark = dayNow(); try { if (d.admin || d.maint || d.acc || d.two) localStorage.removeItem('snap'); else localStorage.setItem('snap', JSON.stringify({ c: code, t: Date.now(), d: d })); } catch (e) { snapDel(); } }
 function snapDay(s){ var y = s.d && s.d.sv && s.d.sv.sday; if (y && Date.now() - s.t >= (y.left || 0)) { if (y.win) y.dn = ''; y.win = y.open = false; } return s.d; }
 function snapDel(){ try { localStorage.removeItem('snap'); } catch (e) {} }
-var VER = '2.88', verN = '', verT = 0, verC = 0;
+var VER = '2.89', verN = '', verT = 0, verC = 0;
 function verNum(v){ return String(v || '').split('.').reduce(function(a, x){ return a * 1000 + (parseInt(x, 10) || 0); }, 0); }
 function verIdle(){
   if (!data || !code || $('login').className !== 'hide') return !$('code').value && !dayTyping() && !document.querySelector('.alOv');
@@ -626,7 +626,7 @@ function openApp(d){
   var go = function(){ store(code);
     $('login').className = 'hide'; $('app').className = '';
     if (d.acc) { pnSync(); return openAcc(d); }
-    $('who').textContent = d.shop === 'Klient' ? '' : d.keeper ? d.name + ' · ' + d.shop : d.name; whoFit();
+    whoSet(d);
     if (d.sv) svSet(d.sv, true);
     fillCats(); drawProducts(); drawOrders(); sgDot();
     $('tabStat').style.display = d.admin ? '' : 'none';
@@ -646,14 +646,15 @@ function enter(c){
   if (sn) {
     try { openApp(sn); dayMark = sn.today || dayNow(); free(); updPill('Yangilanmoqda...'); quiet(true); return; } catch (e) { snapDel(); updPill(''); }
   }
-  bootIn(!!c); var tryN = 0;
+  var fpN = 0; bootIn(!!c); var tryN = 0;
   function bootIn(ld){ lgLd(ld); $('enterBtn').disabled = true; $('enterBtn').textContent = 'Kirilmoqda...'; $('code').blur(); $('code').disabled = true;
   bootRun(function(d){
     free();
     if (d.maint) return showMaint(d.maint);
     if (tgNo(d)) return tgOut();
+    if (d.gate && d.fp && !fpN++) { code = rawC() + '~' + d.fp; store(code); return bootIn(true); }
     if (d.gate) return adminGate(function(){ bootIn(true); });
-    snapPut(d); openApp(d);
+    snapPut(d); openApp(d); if (fpN && d.two && !d.mt) okT('Texnik ishlar yo‘q: hamma yozuv haqiqiy');
   }, function(e){ if (/Kod noto/.test(errT(e))) { free(); return lgBad(!!c); } if (ld) { var c1 = code; return lgWait(function(){ if (code === c1 && $('login').className !== 'hide') bootIn(true); }, ++tryN); } fail(e); }); }
 }
 function reGate(){ if (data) return gateOver(); enter(rawC()); }
@@ -678,7 +679,7 @@ function adminGate(go){
   [tt, ms, w1, w2, er, bt, fg, ex].forEach(function(x){ bx.appendChild(x); }); ov.appendChild(bx);
   if (over) document.body.appendChild(ov); else { ex.style.display = 'none'; $('lgP').textContent = ''; $('lgP').appendChild(ov); $('code').disabled = true; document.querySelector('.lgB').classList.add('s2'); }
   var mi, mtW = over && data && data.mtA;
-  var isNew = false, fgNo = true, fgT = 0;
+  var isNew = false, fgNo = true, fgT = 0, free = 0;
   function shut(t){ wrong(t); var m = /(\d+) daqiqa/.exec(t); if (fgNo || !m) return; clearTimeout(fgT); if (!ms.textContent || over) fg.style.display = ''; fgT = setTimeout(function(){ fg.style.display = 'none'; if (er.textContent === t) er.textContent = ''; }, m[1] * 60000); }
   ex.onclick = function(){
     var n = svqMine().length, t = n ? n + ' ta sotuv hali yuborilmagan. Chiqsangiz, u faqat shu telefonda, siz qayta kirganingizda yuboriladi.' : Object.keys(cart).length ? 'Savatdagi mahsulotlar o\u2018chadi.' : document.querySelector('.phOv') ? 'Ochiq oynada yozilganlar o\u2018chadi.' : '';
@@ -692,8 +693,8 @@ function adminGate(go){
   function again(e){ errA(e); bt.disabled = false; bt.textContent = 'Qayta urinish'; bt.onclick = function(){ bt.textContent = lb; bt.onclick = press; st(); }; }
   var w = wait(function(){ again(new Error('timeout')); });
   google.script.run.withSuccessHandler(w(function(s){
-    mi = s.mi || ''; if (s.mt) mtW = 1; isNew = !s.set; bt.textContent = lb = isNew ? 'Parolni saqlash va kirish' : 'Kirish'; bt.onclick = press; bt.disabled = false;
-    tt.textContent = s.two ? 'Texnik parol' : s.adm ? 'Admin paroli' : 'Parol'; if (s.two && !s.set) { ms.textContent = 'Texnik parol hali qo\u2018yilmagan. Asosiy loginingiz bilan kiring.'; w1.style.display = 'none'; bt.style.display = 'none'; return; }
+    mi = s.mi || ''; free = s.free; if (s.mt) mtW = 1; isNew = !s.set && !free; bt.textContent = lb = isNew ? 'Parolni saqlash va kirish' : 'Kirish'; bt.onclick = press; bt.disabled = false;
+    tt.textContent = free ? 'Texnik login' : s.two ? 'Texnik parol' : s.adm ? 'Admin paroli' : 'Parol'; w1.style.display = free ? 'none' : ''; if (free) bt.textContent = lb = 'Davom etish'; if (s.two && !s.set && !free) { ms.textContent = 'Texnik parol hali qo\u2018yilmagan. Asosiy loginingiz bilan kiring.'; w1.style.display = 'none'; bt.style.display = 'none'; return; }
     ms.textContent = isNew ? 'Birinchi kirish: o\u2018zingiz uchun parol yarating (kamida 4 ta belgi).' + (s.adm ? '' : ' Uni eslab qoling va hech kimga aytmang.') + (s.mt ? ' Diqqat: texnik ishlar ketmoqda, hozir yozilganlar tugagach o‘chadi.' : '') : s.mt ? 'Diqqat: texnik ishlar ketmoqda. Hozir yozilganlar tugagach o‘chadi.' : mtW ? 'Diqqat: texnik ishlar tugadi. Endi hamma yozuv haqiqiy bo‘ladi.' : s.real ? 'Diqqat: texnik ishlar yo‘q. Hamma yozuv haqiqiy bo‘ladi.' : over ? 'Parolni kiriting. Ochiq sahifangiz joyida turibdi.' : '';
     fg.style.display = 'none'; fgNo = !!(isNew || s.two || s.adm); w2.style.display = isNew ? '' : 'none'; p1.focus();
   })).withFailureHandler(w(again)).adminPwState(rawC()); }
@@ -707,7 +708,7 @@ function adminGate(go){
       bt.disabled = true; bt.textContent = 'Saqlanmoqda...'; w = wait(function(){ fail(new Error('timeout')); });
       google.script.run.withSuccessHandler(w(ok, true)).withFailureHandler(w(function(e){ fail(e); if (/allaqachon/.test(errT(e))) { p1.value = ''; st(); } })).adminPwSet(rawC(), a);
     } else {
-      if (!a) return p1.focus();
+      if (!a && !free) return p1.focus();
       er.textContent = ''; bt.disabled = true; bt.textContent = 'Tekshirilmoqda...'; w = wait(function(){ fail(new Error('timeout')); });
       google.script.run.withSuccessHandler(w(function(r){ if (r) ok(r); else wrong('Parol noto\u2018g\u2018ri'); }, true)).withFailureHandler(w(function(e){ var t = errT(e); if (/marta xato/.test(t)) shut(t); else if (/ishlar holati/.test(t)) { wrong(t); st(); } else fail(e); })).adminPwCheck(rawC(), a, mi);
     }
@@ -803,7 +804,7 @@ function openPw(){
     if (c0 !== cId()) return; box.textContent = '';
     if (D.main) {
       var c = el('div', 'card crd'), p = [el('input', 'wide'), el('input', 'wide')], b = el('button', 'wide', 'Saqlash'), op = el('button', 'wide alt', 'Almashtirish'); c.id = 'pwMt'; box.appendChild(c);
-      c.appendChild(el('div', 'dName', 'Texnik parol')); c.appendChild(el('div', 'muted', (D.mt ? 'Qo\u2018yilgan. Yangisini yozsangiz, eskisi ishlamaydi.' : 'Hali qo\u2018yilmagan: ikkinchi login bilan hech kim kira olmaydi.') + ' Ikkinchi login (Code 2) bilan kirganda hammadan shu parol so\u2018raladi. Uni faqat siz biling.'));
+      c.appendChild(el('div', 'dName', 'Texnik parol')); c.appendChild(el('div', 'muted', (D.mt ? 'Qo\u2018yilgan. Yangisini yozsangiz, eskisi ishlamaydi.' : 'Hali qo\u2018yilmagan: ikkinchi login bilan hech kim kira olmaydi.') + (D.mf ? ' Hozir ikkinchi login (Code 2) parolsiz kiradi. 2027-yil 1-yanvardan shu parol yana so\u2018raladi.' : ' Ikkinchi login (Code 2) bilan kirganda hammadan shu parol so\u2018raladi.') + ' Uni faqat siz biling.'));
       p.forEach(function(x, i){ x.type = 'password'; x.autocomplete = 'new-password'; x.placeholder = i ? 'Parolni takrorlang' : 'Yangi texnik parol (kamida 6 ta belgi)'; x.style.margin = '8px 0 0'; c.appendChild(x); }); b.style.margin = op.style.margin = '8px 0 0'; c.appendChild(b);
       if (D.mt) { [p[0], p[1], b].forEach(function(x){ x.style.display = 'none'; }); c.appendChild(op); op.onclick = function(){ op.remove(); [p[0], p[1], b].forEach(function(x){ x.style.display = ''; }); p[0].focus(); }; }
       b.onclick = function(){
@@ -1080,6 +1081,7 @@ function applyTheme(){
 }
 var FS = [['Kichik', .9, 1], ['Oddiy', 1, 1], ['Katta', 1.15, 1], ['Juda katta', 1.3, 1.15]];
 function fsGet(){ var v = ''; try { v = localStorage.getItem('fsz') || ''; } catch (e) {} return /^[0-3]$/.test(v) ? Number(v) : 1; }
+function whoSet(d){ $('who').textContent = d.shop === 'Klient' ? '' : d.keeper ? d.name + ' · ' + d.shop : d.name; whoFit(); }
 function whoFit(){
   var w = $('who'), bn = $('bnBtn'); if (!w) return; bn.classList.remove('up'); if (!w.clientWidth) return; w.className = ''; w.style.fontSize = ''; var z = parseFloat(getComputedStyle(w).fontSize), min = z * .7;
   if (bn.offsetWidth) { w.style.fontSize = min + 'px'; if (w.scrollWidth > w.clientWidth) bn.classList.add('up'); w.style.fontSize = ''; }
@@ -1103,7 +1105,7 @@ function toggleTheme(){
 function split(cat){ var x = cat.split(' - '); return { brand: x[0], sub: x.slice(1).join(' - ') }; }
 var favs = {}, favOnly = false, favEdit = false, favKeyLoaded = null;
 function favKey(){ return 'fav_' + ((window.data && data.name) || ''); }
-function favLoad(){ try { favs = JSON.parse(localStorage.getItem(favKey()) || '{}') || {}; } catch (e) { favs = {}; } }
+function favLoad(){ try { favs = JSON.parse(localStorage.getItem(favKey()) || data && data.was && localStorage.getItem('fav_' + data.was) || '{}') || {}; } catch (e) { favs = {}; } }
 function favSave(){ try { localStorage.setItem(favKey(), JSON.stringify(favs)); } catch (e) {} }
 function openFavSheet(){
   if (favKeyLoaded !== favKey()) { favLoad(); favKeyLoaded = favKey(); }
@@ -1150,7 +1152,7 @@ function chips(box, values, current, pick){
 }
 var CAT_ORD = ['Pioneer','Kenwood','Sony/JVC','Focal','Signalizatsiya','Xitoy','Tonirovka','Rul','Android','Radar','Aksessuar','Polik','Demeite','Nakamichi','Fara','DVR'];
 function catKey(){ return 'catord_' + ((data && data.name) || ''); }
-function catMine(){ try { return JSON.parse(localStorage.getItem(catKey()) || '[]') || []; } catch (e) { return []; } }
+function catMine(){ try { return JSON.parse(localStorage.getItem(catKey()) || data && data.was && localStorage.getItem('catord_' + data.was) || '[]') || []; } catch (e) { return []; } }
 function catSort(list){
   var my = catMine();
   function rank(x){ var i = my.indexOf(x); if (i >= 0) return i; i = CAT_ORD.indexOf(x); return 1000 + (i < 0 ? 99 : i); }
@@ -1201,7 +1203,7 @@ function openCatOrder(){
       r.appendChild(g); r.appendChild(el('b', '', n)); list.appendChild(r);
     });
   }
-  rs.onclick = function(){ try { localStorage.removeItem(catKey()); } catch (e) {} draw(); };
+  rs.onclick = function(){ try { localStorage.removeItem(catKey()); if (data.was) localStorage.removeItem('catord_' + data.was); } catch (e) {} draw(); };
   draw();
 }
 function fillCats(){ var sl1 = $('brands').scrollLeft, sl2 = $('subs').scrollLeft;
@@ -1714,13 +1716,13 @@ function refresh(){
   bootRun(function(d){
     if (g0 !== wGen && data) return refresh();
     $('refreshBtn').disabled = false; updPill(''); if (d.gate) return reGate(); if (d.maint) return showMaint(d.maint);
-    snapPut(d); data = d; sgDot(); stD = null; if (d.sv) svSet(d.sv, true);
+    snapPut(d); if (data && data.name !== d.name) whoSet(d); data = d; sgDot(); stD = null; if (d.sv) svSet(d.sv, true);
     var a = document.activeElement; if (tab === 'orders' && a && a.tagName !== 'BUTTON' && $('list').contains(a)) { drawProducts(); return drawLater('orders'); }
     redraw();
   }, function(e){ updPill(''); fail(e); });
 }
 function quietSet(d){
-  snapPut(d); var pr0 = JSON.stringify(data && data.pr), ck0 = JSON.stringify(data && data.ck); data = d; mtBar(); sgDot(); pnSync(); if (d.sv) svSet(d.sv, true); dots(); if (JSON.stringify(d.pr) !== pr0) prDraw(); if (JSON.stringify(d.ck) !== ck0) ckDraw();
+  snapPut(d); var pr0 = JSON.stringify(data && data.pr), ck0 = JSON.stringify(data && data.ck); if (data && data.name !== d.name) whoSet(d); data = d; mtBar(); sgDot(); pnSync(); if (d.sv) svSet(d.sv, true); dots(); if (JSON.stringify(d.pr) !== pr0) prDraw(); if (JSON.stringify(d.ck) !== ck0) ckDraw();
   ordDraw(); if (!Object.keys(cart).length) drawProducts(); if (tab === 'rem') remDraw(); if (d.two) svqRun();
 }
 function quiet(first){
@@ -2659,7 +2661,7 @@ var svqFly = '', svqTm = 0, svqN = 0, svqOld = {}, svqOkT = 0;
 var SVQ_BAD = /Sotuv belgisi|Kimga sotilganini|Klient topilmadi|Chiqarish manfiy|Berilgan pul|Mahsulot yoki miqdor|ko'pi bilan|Narx yozilmagan|Mahsulot tanlanmagan|Ruxsat yo'q|aksiya yo'q/;
 function svqAll(){ try { return JSON.parse(localStorage.getItem('svq') || '[]') || []; } catch (e) { return []; } }
 function svqPut(l){ try { var s = JSON.stringify(l); localStorage.setItem('svq', s); return localStorage.getItem('svq') === s; } catch (e) { return false; } }
-function svqMine(){ return !data || data.admin ? [] : svqAll().filter(function(x){ return x.u === data.name && !x.two === !data.two; }); }
+function svqMine(){ return !data || data.admin ? [] : svqAll().filter(function(x){ return (x.u === data.name || data.was && x.u === data.was) && !x.two === !data.two; }); }
 function svqWait(){ return svqMine().filter(function(x){ return !x.err; }); }
 function svqDrop(id){ svqPut(svqAll().filter(function(x){ return x.id !== id; })); if (svqH) svqH(); }
 var svqH = null;
