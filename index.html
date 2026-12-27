@@ -28,11 +28,14 @@ function tg(on){var t='web_app_setup_closing_behavior',d={need_confirmation:on};
 window.addEventListener('message',function(e){if(!own(e)||!e.data||e.data.ombor!=='busy'||!mine(e.source))return;var on=e.data.on===true;if(on!==busy){busy=on;ask()}});
 // Camera on top of the app: the app itself (a Google frame) is not allowed to open it. The app sends {ombor:'cam',id,no,max}.
 // Answers: s:'on' opened, s:'no' this phone cannot (the app then opens cam.html), s:'off' photos (save: "Tayyor" was pressed)
+// Opened inside Telegram: its signed text (who opened it) goes to the app once, the server checks the signature
+var who='';try{who=decodeURIComponent((/[#&]tgWebAppData=([^&]+)/.exec(location.hash)||[])[1]||'')}catch(e){}
 var C=null,asked=false,fr=document.querySelector('iframe');
 function ask(){var on=busy||!!(C&&C.ph.length);if(on!==asked){asked=on;tg(on)}}
 function mine(w){try{for(var i=0;w&&i<8;i++){if(w===fr.contentWindow)return true;if(w===w.parent)return false;w=w.parent}}catch(e){}return false}
 window.addEventListener('message',function(e){
   var d=e.data;if(!own(e)||!d||!mine(e.source))return;
+  if(d.ombor==='hi'&&who)e.source.postMessage({ombor:'who',d:who},e.origin);
   if(d.ombor==='cam'&&d.id){if(C)shut();cam(String(d.id),e.source,e.origin,Number(d.no)||0,Math.min(5,Math.max(1,Number(d.max)||5)))}
   else if(C&&d.id===C.id&&(d.ombor==='camOk'||d.ombor==='camX'))shut();
 });
