@@ -49,6 +49,8 @@
   #confirm{flex:1 0 auto;margin:0;min-height:52px;padding:0 16px;font-size:calc(17px*var(--fs,1));font-weight:700}#confirm.dim{background:var(--sunk);border-color:var(--sunk);color:var(--muted)}#rvB+.sndBox{margin:0;border-radius:0;padding:10px 12px calc(10px + var(--sb,0px))}
   .step{display:flex;gap:6px;align-items:center}
   .step button{min-width:42px}
+  .card.brC{display:block;margin:0 0 10px;padding:10px 12px}.brT{display:flex;align-items:flex-start;gap:8px}.brT .acN{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}.brT .acN small{display:block;font-weight:500}.brT>b{flex:none;font-size:calc(20px*var(--fs,1))}.brC .ckC{margin:4px 0 0}.brC .b2{margin-top:10px;flex-wrap:wrap}.brC .b2 button{flex:1 1 auto;font-size:calc(15px*var(--fs,1));padding:6px 10px}.brX{color:var(--red-t)!important}.brQ{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;flex:none}.phSheet .brC{border:1px solid var(--line);flex:none}.ckBw{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}.ckBw .ckI{width:84px;flex:none;margin:0;text-align:center}
+  .brE{margin:4px 0 8px;padding:8px 12px;border-radius:10px;background:var(--org-b)}.brE>b{color:var(--org-t)}.brE .acR{min-height:40px}
   .edR .edN{flex:1;min-width:0;overflow-wrap:anywhere}.edR .step{gap:0;flex:none}.edR .step button{width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;font-size:24px;line-height:1;border-radius:10px 0 0 10px}.edR .step .qty+button{border-radius:0 10px 10px 0}.edR .step .qty{width:calc(30px + 18px*var(--fs,1));height:44px;min-height:44px;margin:0;padding:2px;border-radius:0;border-left:0;border-right:0;text-align:center;font-weight:700}
   .edR .edX{flex:none;margin:0;padding:0;border:0;background:none;color:var(--muted);min-width:0;min-height:0;line-height:1}
   .card.edR{gap:4px}.card.edR .edX{width:34px;height:44px;font-size:17px}
@@ -149,7 +151,8 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
   .dc{cursor:pointer}.dRow .dAmt{font-size:calc(16px*var(--fs,1))}.dRow{align-items:center;padding:8px 10px;}.phSheet .dWht{background:var(--sunk);color:var(--text)}.dChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
   .dChip{border-radius:12px;padding:3px 9px;font-size:calc(13px*var(--fs,1));border:1px solid rgba(127,127,127,.35)}.dChip small{opacity:.75;font-size:calc(13px*var(--fs,1))}
   .alOv,.alGo{position:fixed;inset:0;z-index:100010;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:max(16vh,60px) 20px 20px;overscroll-behavior:contain}.alOv:not(#errMsg){animation:fadeIn .16s}.alOv:not(#errMsg) .alB{animation:boxIn .16s ease-out}@keyframes boxIn{from{transform:scale(.97);opacity:0}}.alB{width:100%;max-width:360px;max-height:64vh;overflow:auto;background:var(--surf);color:var(--text);border-radius:16px;padding:18px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.4)}.alT{white-space:pre-line;font-size:calc(18px*var(--fs,1));line-height:1.4;font-weight:600;overflow-wrap:anywhere;margin:0 0 14px}.alT::before{color:var(--org-t)}#errMsg .alT::before{color:var(--red-t)}.alB button{min-height:52px;margin:0;font-size:calc(18px*var(--fs,1))}
-  body:has(>.alOv),body:has(>.phOv),body:has(#settings:not(.hide)),body:has(#review:not(.hide)){overflow:hidden}
+  body:has(>.alOv),body:has(>.phOv),body:has(>#verOv),body:has(#settings:not(.hide)),body:has(#review:not(.hide)){overflow:hidden}
+  #verOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100006;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .16s}#verOv p{margin:10px 0 14px;font-size:calc(16px*var(--fs,1))}#verOv button+button{margin-top:8px}
   .phOv,.phGo{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .16s}
   .phSheet{background:var(--surf);color:var(--text);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px;max-height:85vh;overflow:auto;box-sizing:border-box;animation:slideUp .22s ease-out}
 
@@ -175,7 +178,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
   .oI{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:3px 0;border-top:1px solid var(--line);white-space:normal;font-size:calc(17px*var(--fs,1))}.oI:first-child{border-top:0}.oI .n{min-width:0;overflow-wrap:anywhere}.oI .c{flex:none;font-weight:700;font-size:calc(22px*var(--fs,1));line-height:1.2;font-variant-numeric:tabular-nums}.oI .c small{font-weight:500;font-size:calc(14px*var(--fs,1));color:var(--muted);margin-left:4px}.oT{white-space:normal}
   body.kp #orders .oI{min-height:48px;font-size:calc(20px*var(--fk,1));line-height:calc(26px*var(--fk,1))}body.kp #orders .oI .c{font-size:calc(26px*var(--fk,1))}body.kp #orders .oI .c small{font-size:calc(16px*var(--fk,1))}
   .oW{font-size:calc(20px*var(--fs,1));line-height:1.25;font-weight:700;overflow-wrap:anywhere;margin-top:2px}body.kp #orders .oW{font-size:calc(22px*var(--fk,1))}
-  .pT{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-variant-numeric:tabular-nums}.pT i{font-style:normal;background:var(--teal-b);color:var(--teal-t);font-weight:700;padding:1px 7px;border-radius:6px;overflow-wrap:anywhere}
+  .pT{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-variant-numeric:tabular-nums}.pT i.soT{background:var(--org-b);color:var(--org-t)}.pT i{font-style:normal;background:var(--teal-b);color:var(--teal-t);font-weight:700;padding:1px 7px;border-radius:6px;overflow-wrap:anywhere}
   .dc .dName{font-size:calc(17px*var(--fs,1));color:var(--text)}.dc .dAmt{font-size:calc(18px*var(--fs,1));color:var(--text);font-variant-numeric:tabular-nums}.dl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px;font-size:calc(14px*var(--fs,1));font-weight:700}.dl .k{background:var(--surf);padding:3px 10px;border-radius:8px}.dl .r{margin-left:auto;font-weight:500;color:var(--muted);font-size:calc(13px*var(--fs,1))}
   .emp{text-align:center;padding:48px 16px}.emp svg{color:var(--muted)}.emp b{display:block;font-size:calc(18px*var(--fs,1));margin:8px 0 2px}.emp .muted{font-size:calc(14px*var(--fs,1))}
   .oh .mk{margin-left:4px}
@@ -519,7 +522,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <div class="fsz"><b class="aa" aria-hidden="true">Aa</b><div>Harf o‘lchami<div class="muted" id="fsT"></div></div><button class="alt" id="fsM" onclick="fsStep(-1)" aria-label="Kichraytirish" style="font-size:14px">A−</button><button class="alt" id="fsP" onclick="fsStep(1)" aria-label="Kattalashtirish" style="font-size:20px">A+</button></div>
       </div>
       <div class="setL">
-        <button class="alt noAcc go" onclick="closeSettings(); openFavSheet()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.6 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6"/></svg><span>Favorites</span></button>
+        <button class="alt noAcc go" id="favBtn" onclick="closeSettings(); openFavSheet()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.6 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6"/></svg><span>Favorites</span></button>
         <button class="alt noAcc go" id="catBtn" onclick="closeSettings(); openCatOrder()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11M3 12h11M3 18h11"/><path d="M19 5v14M16 8l3-3 3 3M16 16l3 3 3-3"/></svg><span>Kategoriyalar tartibi</span></button>
         <button class="alt noAcc go" id="sgBtn" onclick="closeSettings(); openSuggest()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Takliflar</span></button>
         <a class="btn go" id="helpA" href="https://t.me/dominant_admin1" target="_blank"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg><span>Yordam</span></a>
@@ -532,7 +535,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 3.12</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 3.14</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -715,31 +718,71 @@ function snapDel(){ try { localStorage.removeItem('snap'); localStorage.removeIt
 function snapPw(c){ var m = /~(\d{13})\./.exec(c), a = m ? Date.now() - Number(m[1]) : -1; return a > -36e5 && a < 7 * 86400000; }
 function snapStPut(){ try { if (data.admin && !data.two && !data.mt && !data.mtA && stD && stYm === stNow && localStorage.getItem('snap')) localStorage.setItem('snapSt', JSON.stringify({ c: code, t: Date.now(), d: stD })); } catch (e) { try { localStorage.removeItem('snapSt'); } catch (e2) {} } }
 function snapSt(){ try { var s = JSON.parse(localStorage.getItem('snapSt') || 'null'); if (s && s.c === code && s.d && s.d.td) { stD = s.d; stTd = s.d.td; stOld = s.t || snapAt; } } catch (e) {} }
-var VER = '3.12', verN = '', verT = 0, verC = 0;
+var VER = '3.14', verN = '', verT = 0, verC = 0, verM = false, verA = 0, verW = null, verWt = 0, verQ = 0, verY = 0, verDl = 0, verTm = 0, VER_WAIT = 3e5, VER_FR = 2e4, VER_ASK = 3e4, VER_YES = 12e3;
+function verSet(d){ var v = d && d.v; verN = verNum(v) > verNum(VER) ? v : ''; verM = !!verN && verNum(d.vm) > verNum(VER); if (verM) setTimeout(verGo, 0); else if (verW) { verW = null; verDl = 0; verY = 0; var o = document.getElementById('verOv'); if (o) o.remove(); } }
+function verPost(){ verQ = Date.now(); try { for (var p = window; p !== p.parent;) { p = p.parent; p.postMessage({ ombor: 're', v: verN }, CAM_O); } } catch (e) {} }
+function verBusy(){ return !!(Object.keys(sndO).length || document.querySelector('.snd') || sndOpen() || svqWait().length); }
+function verFree(){
+  if (!data || !code || $('login').className !== 'hide') return verIdle();
+  return !(ret || document.querySelector('.alOv') || dayTyping() || Object.keys(cart).length || $('review').className !== 'hide' || camNo || camOn || (accOp && (accOp.v || (accOp.p && accOp.p.length))) || qsTyped() || verBusy());
+}
+function verMust(){
+  if (!verN || document.hidden || verW || document.getElementById('verCv') || Date.now() < verT || svqWait().length) return;
+  verT = Date.now() + (verA < 3 ? 55e3 : verA < 8 ? 29e4 : 89e4); verA++; verPost();
+}
+function verNow(){
+  clearTimeout(verTm); if (!verM || !verW || !verN || document.getElementById('verCv')) return;
+  verTm = setTimeout(verNow, 1000); if (document.hidden || verBusy()) return;
+  var yes = verY && Date.now() - verY < VER_YES, fr = Date.now() - verWt < VER_FR;
+  if (document.getElementById('verOv') && !yes) return;
+  if (!yes && !verFree()) { if (!verDl) return verBox(false); if (Date.now() < verDl) return; }
+  if (!fr) { if (Date.now() - verQ >= VER_ASK) verPost(); return; }
+  if (yes || verFree()) verDo(verW); else verBox(true);
+}
+function verBox(late){
+  var ov = el('div'), sh = el('div', 'phSheet'), y = el('button', 'wide', late ? 'Yangilash' : 'Hozir yangilash'), n = null, t0 = Date.now(); ov.id = 'verOv';
+  sh.appendChild(el('b', 'sureT', late ? 'Ilovani yangilash kerak' : 'Yangi versiya chiqdi')); sh.appendChild(el('div', 'muted', 'Versiya ' + verN));
+  sh.appendChild(el('p', '', late ? 'Eski versiya endi ishlamaydi. Saqlangan yozuvlar o‘chmaydi; savat va yozib tugatilmagani yo‘qoladi.' : 'Ilova yangilanishi kerak. Boshlagan ishingiz bo‘lsa, avval tugating: yangilanganda savat va yozib tugatilmagani yo‘qoladi. Saqlangan yozuvlar o‘chmaydi.'));
+  y.onclick = function(){
+    if (Date.now() - t0 < 700 || verY) return; verY = Date.now(); y.disabled = true; y.textContent = 'Yangilanmoqda...'; if (n) n.disabled = true;
+    if (Date.now() - verWt >= VER_FR) verPost(); verNow();
+    setTimeout(function(){
+      if (!verY || !ov.parentNode || document.getElementById('verCv')) return; verY = 0; ov.remove(); verW = null; verT = Date.now() + 55e3;
+      alert(verBusy() ? 'Yozuv hali yuborilmoqda, shuning uchun hozir yangilanmadi. Yuborib bo‘lingach ilova yana so‘raydi.' : 'Hozir yangilab bo‘lmadi. Ilova hozircha shu versiyada ishlaydi, keyinroq yana so‘raladi. Internetni tekshiring yoki ilovani butunlay yopib, qayta oching.');
+    }, VER_YES);
+  }; sh.appendChild(y);
+  if (!late) { n = el('button', 'wide alt', '5 daqiqadan keyin'); n.onclick = function(){ if (Date.now() - t0 < 700 || verY) return; verDl = Date.now() + VER_WAIT; ov.remove(); }; sh.appendChild(n); }
+  ov._bk = function(){ if (n && !verY) { t0 = 0; n.onclick(); } }; ov.appendChild(sh); document.body.appendChild(ov);
+}
+function verDo(w){
+  var c = el('div', '', 'Yangilanmoqda...'); c.id = 'verCv'; c.style.cssText = 'position:fixed;inset:0;z-index:100020;display:flex;align-items:center;justify-content:center;background:var(--page);color:var(--text);font-size:calc(18px*var(--fs,1));font-weight:600';
+  document.body.appendChild(c); setTimeout(function(){ c.remove(); verY = 0; var o = document.getElementById('verOv'); if (o) o.remove(); if (verM) { verW = null; verDl = 0; } }, 60000); w.postMessage({ ombor: 're', v: verN, go: 1 }, CAM_O);
+}
 function verNum(v){ return String(v || '').split('.').reduce(function(a, x){ return a * 1000 + (parseInt(x, 10) || 0); }, 0); }
 function verIdle(){
   if (!data || !code || $('login').className !== 'hide') return !$('code').value && !dayTyping() && !document.querySelector('.alOv');
-  return !(ret || document.querySelector('.alOv') || dayTyping() || Object.keys(sndO).length || Object.keys(cart).length || $('review').className !== 'hide' || $('settings').className !== 'hide' || $('search').value || camNo || camOn || (accOp && (accOp.v || (accOp.p && accOp.p.length))) || document.querySelector('.snd') || svqAll().length);
+  return !(ret || document.querySelector('.alOv') || dayTyping() || Object.keys(sndO).length || Object.keys(cart).length || $('review').className !== 'hide' || $('settings').className !== 'hide' || $('search').value || camNo || camOn || (accOp && (accOp.v || (accOp.p && accOp.p.length))) || qsTyped() || document.querySelector('.snd') || sndOpen() || svqAll().length);
 }
 function verGo(){
+  if (verM) return verMust();
   if (!verN || !data || !code || $('login').className !== 'hide' || document.hidden || verC > 2 || Date.now() < verT || !verIdle()) return;
   verT = Date.now() + 6e5; var g0 = wGen;
   bootRun(function(d){
     if (!verN || !d || d.gate || d.maint || g0 !== wGen || document.hidden || !verIdle()) { verT = Date.now() + 5e4; return; }
-    verC++; try { for (var p = window; p !== p.parent;) { p = p.parent; p.postMessage({ ombor: 're', v: verN }, CAM_O); } } catch (e) {}
+    try { for (var p = window; p !== p.parent;) { p = p.parent; p.postMessage({ ombor: 're', v: verN }, CAM_O); } } catch (e) {}
   }, function(){ verT = Date.now() + 5e4; });
 }
 function verCov(w){
-  if (!verN || !verIdle() || document.getElementById('verCv')) return;
-  var c = el('div', '', 'Yangilanmoqda...'); c.id = 'verCv'; c.style.cssText = 'position:fixed;inset:0;z-index:100020;display:flex;align-items:center;justify-content:center;background:var(--page);color:var(--text);font-size:calc(18px*var(--fs,1));font-weight:600';
-  document.body.appendChild(c); setTimeout(function(){ c.remove(); }, 60000); w.postMessage({ ombor: 're', v: verN, go: 1 }, CAM_O);
+  if (!verN || document.getElementById('verCv')) return;
+  if (verM) { verW = w; verWt = Date.now(); return verNow(); }
+  if (verIdle()) { verC++; verDo(w); }
 }
 setInterval(verGo, 60000); document.addEventListener('visibilitychange', verGo);
 function bootRun(ok, bad){
   var c0 = code, done = false, n = 0, k = 0;
   (function go(){
     n++;
-    google.script.run.withSuccessHandler(function(d){ if (done || c0 !== code) return; done = true; autoAt = Date.now(); verN = d && verNum(d.v) > verNum(VER) ? d.v : ''; ok(d); })
+    google.script.run.withSuccessHandler(function(d){ if (done || c0 !== code) return; done = true; autoAt = Date.now(); verSet(d); ok(d); })
       .withFailureHandler(function(e){ if (done || c0 !== code) return; if (!k && c0 === store() && /Kod noto/.test(errT(e))) { k = 1; return setTimeout(function(){ if (!done && c0 === code) go(); }, 3000); } done = true; bad(e); }).boot(c0);
     setTimeout(function(){ if (done || c0 !== code) return; if (n < 3) go(); else { done = true; bad(new Error('timeout')); } }, n < 3 ? 12000 : 30000);
   })();
@@ -1067,7 +1110,8 @@ function fxIn(e){ if (!e) return; e.classList.remove('fxl'); void e.offsetWidth;
 function errT(e){ return String((e && e.message) || e).replace('Error: ', ''); }
 function netErr(e){ return /network|connection|HTTP \d|server error|timed? ?out|exceeded|exception|unavailable|service |\u0441\u0435\u0440\u0432\u0435\u0440|\u043E\u0448\u0438\u0431\u043A|\u0441\u0435\u0440\u0432\u0438\u0441|\u0432\u0440\u0435\u043C\u044F/i.test(errT(e)); }
 function errA(e){ if (data && code && PWN.test(errT(e))) return gateOver(); if (/Kod noto/.test(errT(e))) return alert('Loginingiz o\u2018zgargan: chiqib, qayta kiring', 1); alert(netErr(e) ? 'Ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring' : errT(e), 1); }
-var SND_SLOW = 10000, SND_MAX = 90000;
+var SND_SLOW = 10000, SND_MAX = 90000, sndW = [];
+function sndOpen(){ sndW = sndW.filter(function(s){ return s.st === 1 || (s.st === 2 && !s.idle); }); return sndW.length > 0; }
 function safeSend(o){
   var b = o.b, html = b.innerHTML, c0 = cId(), S = { st: 1 }, n = 0, t1, t2, box = null, frozen = false, un = false; b._s = S; o.S = S;
   function say(t, red, sub, btns){
@@ -1087,14 +1131,14 @@ function safeSend(o){
     wGen++; if (!ed) free(); o.ok(d); if (ed) okT('Saqlandi');
   }
   function go(){
-    var k = ++n; S.st = 1; S.idle = false; lock(true); if (b.offsetWidth) b.style.minWidth = b.offsetWidth + 'px'; b.style.display = ''; b.disabled = true; b.classList.add('snd'); text(o.t || 'Saqlanmoqda...'); say('');
+    var k = ++n; S.st = 1; S.idle = false; if (sndW.indexOf(S) < 0) sndW.push(S); lock(true); if (b.offsetWidth) b.style.minWidth = b.offsetWidth + 'px'; b.style.display = ''; b.disabled = true; b.classList.add('snd'); text(o.t || 'Saqlanmoqda...'); say('');
     function mine(){ return S.st === 1 && k === n; }
     t1 = setTimeout(function(){ if (mine()) say('Server sekin. Ilovani yopmang.'); }, SND_SLOW);
     t2 = setTimeout(function(){ if (mine()) lost(); }, o.ms || SND_MAX);
-    o.run(won, function(e){ if (!mine()) return; if (netErr(e)) return lost(); if (un) { errA(e); return lost(); } S.st = 3; b._s = null; free(); if (!o.err || !o.err(e)) errA(e); if (o.deny) o.deny(e); }, function(t){ if (mine()) text(t); });
+    o.run(won, function(e){ if (!mine()) return; if (netErr(e)) return lost(); if (un && !(o.sure && o.sure(e))) { errA(e); return lost(); } S.st = 3; b._s = null; free(); if (!o.err || !o.err(e)) errA(e); if (o.deny) o.deny(e); }, function(t){ if (mine()) text(t); });
   }
   function lost(){
-    clearTimeout(t1); clearTimeout(t2); S.st = 2; un = true; if (c0 !== cId()) return; if (o.chk) return check(); S.idle = true;
+    clearTimeout(t1); clearTimeout(t2); S.st = 2; un = true; S.idle = true; if (c0 !== cId()) return; if (o.chk) return check();
     if (!b.isConnected) { if (o.end) o.end(); return say('Natija noma\u2018lum. Ro\u2018yxatni tekshiring', 1); }
     b.style.display = 'none';
     say('Natija noma\u2018lum: javob kelmadi', 1, 'Qayta yuboring. Ikki marta yozilmaydi.', [['Qayta yuborish', go], ['O\u2018zgartirish', function(){
@@ -1180,7 +1224,7 @@ function ask(text, yes, fn, red){
 function openSettings(){
   var st = $('settings'), pre = !document.getElementById('maintBox') && $('login').className !== 'hide';
   if (st.parentNode !== document.body) document.body.appendChild(st);
-  $('catBtn').style.display = !pre && data && !data.keeper && !data.admin ? '' : 'none'; pnRow(pre); $('setAdm').style.display = !pre && data && data.admin ? '' : 'none'; st.className = pre ? 'preL' : document.getElementById('maintBox') ? 'mtL' : '';
+  $('catBtn').style.display = $('favBtn').style.display = !pre && data && !data.keeper && !data.admin ? '' : 'none';  pnRow(pre); $('setAdm').style.display = !pre && data && data.admin ? '' : 'none'; st.className = pre ? 'preL' : document.getElementById('maintBox') ? 'mtL' : '';
 }
 $('loginGear').innerHTML = $('settingsBtn').innerHTML;
 function tgLinkUi(b){
@@ -1423,7 +1467,8 @@ function drawProducts(){
     var ct = [p.name.toLowerCase().indexOf(String(p.cat).toLowerCase()) === 0 ? '' : p.cat, ret && data.remOn ? 'Qoldiq: ' + mx(p) : '', mx(p) === 0 && !klN && !(hb && !favOnly) ? "Omborda yo‘q" : ''].filter(Boolean).join(' \u00b7 ');
     if (own && p.price > 0) ct += (ct ? ' \u00b7 ' : '') + svFmt(p.price) + '\u00a0$';
     var akT = own && akM[p.name] ? akM[p.name].R.map(function(r){ return aksTag(r, p); }) : [];
-    if (ct || akT.length) { var ctE = el('div', 'muted pT'); if (ct) ctE.appendChild(el('span', '', ct)); akT.forEach(function(t){ ctE.appendChild(el('i', '', t)); }); info.appendChild(ctE); }
+    if (own && data.solo && data.solo.hasOwnProperty(p.name.trim())) akT = ['alohida sotilmaydi'].concat(akT);
+    if (ct || akT.length) { var ctE = el('div', 'muted pT'); if (ct) ctE.appendChild(el('span', '', ct)); akT.forEach(function(t){ ctE.appendChild(el('i', t === 'alohida sotilmaydi' ? 'soT' : '', t)); }); info.appendChild(ctE); }
     if (!ret && data.shop === 'Klient' && p.price > 0) info.appendChild(el('div', 'klP', svFmt(p.price) + ' $'));
     var lim = el('div', 'lim', ''); info.appendChild(lim);
     var inp = el('input', 'qty');
@@ -1799,10 +1844,10 @@ function drawReview(){
     pi.type = 'number'; pi.step = 'any'; pi.min = 0; pi.inputMode = 'decimal'; pi.value = oPrice[p.name] > 0 ? oPrice[p.name] : (dp || ''); pi.placeholder = 'Narx'; pi.setAttribute('aria-label', p.name + ': narxi, $');
     card.className = 'rvI'; card.textContent = ''; l1.appendChild(info.firstChild); l1.appendChild(sm);
     [step, el('span', 'c', '\u00d7'), pi, el('span', 'c', '$'), del].forEach(function(z){ l2.appendChild(z); });
-    var pw = el('div', 'warnQ lwW'); pw.style.display = 'none'; [l1, l2, pw, lim, pb].forEach(function(z){ card.appendChild(z); }); gb._k = 'g' + p.name; box.appendChild(gb);
+    var pw = el('div', 'warnQ lwW'), sw = el('div', 'warnQ soW'); pw.style.display = sw.style.display = 'none'; [l1, l2, sw, pw, lim, pb].forEach(function(z){ card.appendChild(z); }); gb._k = 'g' + p.name; box.appendChild(gb);
     upd = total;
     refs.push(function(r){
-      sm.textContent = svFmt((cart[p.name] || 0) * base(p.name)) + ' $'; prWarn(pw, oLow([{ name: p.name, price: base(p.name), qty: cart[p.name] || 0 }])[0], oPr && oPr.c === who ? oPr : null);
+      sm.textContent = svFmt((cart[p.name] || 0) * base(p.name)) + ' $'; prWarn(pw, oLow([{ name: p.name, price: base(p.name), qty: cart[p.name] || 0 }])[0], oPr && oPr.c === who ? oPr : null); soloMark(sw, soloBad(r.items(), oPr && oPr.c === who ? oPr : null), p.name);
       promoBox(pb, p.name, r, function(t){ oAcc[t] = 1; orderId = ''; total(); });
       giftCards(gb, r.gifts[p.name], false, function(t){ oAcc[t] = 0; orderId = ''; total(); });
     });
@@ -1832,6 +1877,7 @@ function confirmOrder(){
   if (forCl && oPx && items.length) { var oC = oPx.calc(); items = oC.items().map(function(i){ return { name: i.name, qty: i.qty, price: oPrice[i.name] > 0 ? oPrice[i.name] : null, np: i.np, lp: Number((findProduct(i.name) || {}).price) || undefined, ln: lnOf(oC, i.name) }; }); }
   if (!items.length) return alert('Avval mahsulot tanlang');
   if (!ret && data.shop !== 'Klient' && (!who || who === '#')) { $('rvS').scrollTop = 0; whoHint(); return alert('Kim uchun buyurtma berilayotganini tanlang: ' + dkW() + ' yoki Klient'); }
+  var soB = forCl && oC ? soloBad(oC.items(), oPr && oPr.c === who ? oPr : null) : []; if (soB.length) return alert(soloT(soB));
   var paid = forCl ? Number(oPaid) || 0 : 0, sm = forCl && oPx ? oPx.calc().sum : klA ? items.reduce(function(a, i){ return a + i.qty * (i.price || 0); }, 0) : 0; if (paid < 0) return alert('Berilgan pul noto\u2018g\u2018ri');
   var lowO = forCl && oC ? oLow(oC.items()) : [], shutO = forCl && (oShutC() || lowO.length > 0), prU = (shutO || forCl && oPr && oPr.o0) && oPrOk(items, sm, lowO) ? oPr : null, oLock = function(on){ busy = on; $('back').disabled = on; ['rlist', 'whoBox', 'note', 'advBox'].forEach(function(i){ $(i).classList.toggle('frz', on); }); if (on && document.activeElement) document.activeElement.blur(); };
   if (shutO && !prU) { var offL = items.filter(function(i){ var z = findProduct(i.name); return !z || mx(z) === 0; }); if (offL.length) return alert(offL.map(function(i){ return i.name; }).join(', ') + ': omborda yo‘q. Avval ✕ bilan olib tashlang');
@@ -1899,7 +1945,7 @@ function refresh(){
   }, function(e){ updPill(''); oldBad(); fail(e); });
 }
 function quietSet(d){
-  ansF(d); snapPut(d); var pr0 = JSON.stringify(data && [data.pr, data.mr, data.sg, data.hq, data.rt]), ck0 = JSON.stringify(data && data.ck), kb0 = kbKey(data); if (data && data.name !== d.name) whoSet(d); data = d; mtBar(); sgDot(); pnSync(); if (d.sv) svSet(d.sv, true); dots(); if (JSON.stringify([d.pr, d.mr, d.sg, d.hq, d.rt]) !== pr0) prDraw(); if (JSON.stringify(d.ck) !== ck0) ckDraw(); if (kbKey(d) !== kb0) { prDraw(); kbDraw(); } kbGoF();
+  ansF(d); snapPut(d); var pr0 = JSON.stringify(data && [data.pr, data.mr, data.sg, data.hq, data.rt]), ck0 = JSON.stringify(data && data.ck), kb0 = kbKey(data); if (data && data.name !== d.name) whoSet(d); data = d; mtBar(); sgDot(); pnSync(); if (d.sv) svSet(d.sv, true); dots(); if (JSON.stringify([d.pr, d.mr, d.sg, d.hq, d.rt]) !== pr0) prDraw(); if (JSON.stringify(d.ck) !== ck0) ckDraw(); if (kbKey(d) !== kb0) { prDraw(); kbDraw(); } kbGoF(); if (d.admin) stTlF();
   ordDraw(); if (!Object.keys(cart).length) drawProducts(); if (tab === 'rem') remDraw(); if (d.two) svqRun();
 }
 function quiet(first){
@@ -2854,7 +2900,7 @@ function openBonus(){
   go();
 }
 var svqFly = '', svqTm = 0, svqN = 0, svqOld = {}, svqOkT = 0;
-var SVQ_BAD = /Sotuv belgisi|Kimga sotilganini|Klient topilmadi|Chiqarish manfiy|Berilgan pul|Mahsulot yoki miqdor|ko'pi bilan|Narx yozilmagan|Mahsulot tanlanmagan|Ruxsat yo'q|aksiya yo'q|ishga tushishidan oldin/;
+var SVQ_BAD = /Sotuv belgisi|Kimga sotilganini|Klient topilmadi|Chiqarish manfiy|Berilgan pul|Mahsulot yoki miqdor|ko'pi bilan|Narx yozilmagan|Mahsulot tanlanmagan|Ruxsat yo'q|aksiya yo'q|ishga tushishidan oldin|alohida sotilmaydi/;
 function svqAll(){ try { return JSON.parse(localStorage.getItem('svq') || '[]') || []; } catch (e) { return []; } }
 function svqPut(l){ try { var s = JSON.stringify(l); localStorage.setItem('svq', s); return localStorage.getItem('svq') === s; } catch (e) { return false; } }
 function svqMine(){ return !data || data.admin ? [] : svqAll().filter(function(x){ return (x.u === data.name || data.was && x.u === data.was) && !x.two === !data.two; }); }
@@ -3092,7 +3138,7 @@ function stProd(box){
   function add(r){ var q = el('div', 'hB'), s = el('span', '', r.n), i = el('i', r.v < 0 ? 'neg' : ''); s.appendChild(el('small', 'muted', svFmt(r.q) + ' dona')); i.style.width = Math.abs(r.v) / mx * 100 + '%'; if (!r.v) i.style.visibility = 'hidden'; q.appendChild(s); q.appendChild(i); q.appendChild(el('b', '', stNum(r.v))); c.appendChild(q); }
   l.slice(0, 5).forEach(add); if (l.length > 5) { var m = el('button', 'moreI', 'Yana ' + (l.length - 5) + ' ta'); m.onclick = function(){ m.remove(); l.slice(5).forEach(add); }; c.appendChild(m); }
 }
-var ST_I = { o: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', d: 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', p: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', q: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z', m: 'M3 6h18v12H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5', r: 'M7 3h8l4 4v14H7zM15 3v5h4M10 13h6M10 17h6', c: 'M5 5h14v16H5zM9 3v4M15 3v4M5 10h14', k: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', b: 'M4 4h16v16H4zM8 12l3 3 5-6', t: 'M4 8h15l-4-4M20 16H5l4 4', a: 'M7 2h10v20H7zM11 18h2', x: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', g: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01', h: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2' };
+var ST_I = { o: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', d: 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', p: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', q: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z', m: 'M3 6h18v12H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5', r: 'M7 3h8l4 4v14H7zM15 3v5h4M10 13h6M10 17h6', c: 'M5 5h14v16H5zM9 3v4M15 3v4M5 10h14', k: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', b: 'M4 4h16v16H4zM8 12l3 3 5-6', t: 'M4 8h15l-4-4M20 16H5l4 4', a: 'M7 2h10v20H7zM11 18h2', w: 'M12 3 2 20h20zM12 9v5M12 17v.5', x: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', g: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01', h: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2' };
 function stIc(k, z){ var s = el('span'); s.innerHTML = '<svg width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + ST_I[k] + '"/></svg>'; return s.firstChild; }
 function stRow(l, k, t, s, em, f){ var b = el('button'), x = el('span', '', t); b.appendChild(stIc(k, 24)); if (s) x.appendChild(el('small', '', s)); b.appendChild(x); if (em) b.appendChild(el('em', '', em)); b.appendChild(el('u', '', '›')); b.onclick = f; l.appendChild(b); return b; }
 function stHead(box, t){ var h = el('div', 'hS'); h.appendChild(el('span', '', t)); box.appendChild(h); return h; }
@@ -3121,6 +3167,7 @@ function stTlL(){
   v = data.ow; if (nr) l.push(['hbAdm', 'o', 'Omborda yo‘q, sotuvchilarda bor', v === 0 ? 'Hozir yo‘q' : v ? v + ' xil mahsulot' : 'Mahsulotlar ro‘yxati', '', openHb, '', '']);
   else l.push(['hbAdm', 'o', 'Omborda yo‘q, sotuvchilarda bor', v === 0 ? 'Hozir yo‘q' : '', '', openHb, '', 'w', v ? v + ' xil' : '']);
   if (data.tr) l.push(['trAdm', 't', 'Mahsulot o‘tkazish', 'Do‘kondan do‘konga', '', openTr, '', 'k']);
+  if (data.brn !== undefined) l.push(['brAdm', 'w', 'Brak sklad', data.brn ? svFmt(data.brn) + ' dona buzuq mahsulot' : 'Hozir bo‘sh', '', openBr, '', 'k']);
   l.push(['dxBtn', 'r', 'Sotuvchilar hisobotlari', 'Oxirgi 7 kun', '', openDx, ch ? ch + ' tasi o‘zgardi' : '', 'k']);
   if (!nr) { m = stTd && stTd.mo; l.push(['moAdm', 'c', 'Oylik to‘lovlar', m ? moCap(m.name) + ': ' + m.p + ' / ' + m.n + ' to‘landi' + (m.sent && !m.hot ? ' · yuborilgan' : '') : 'Ijara va oyliklar', '', function(){ openMo(''); }, m && m.hot ? (m.sent ? 'o‘zgardi' : 'hali yuborilmagan') : '', 'k']); }
   return l;
@@ -3868,10 +3915,10 @@ function openSell(pre){
           if (low) wn.textContent = hv > 0 ? 'Sizda faqat ' + svFmt(hv) + ' ta bor' : 'Bu mahsulot sizda yo\u2018q: olib tashlang'; }
         selF(qi); qi.oninput = function(){ var v = Number(qi.value), cut = v > hv; if (cut) { v = Math.max(0, hv); qi.value = v || ''; } svSel[n].q = v > 0 ? v : 0; upd(cut); calc(); };
         pi.oninput = function(){ svSel[n].p = pi.value === '' ? NaN : Number(pi.value); upd(); calc(); };
-        var pb = el('div', 'w'), gb = el('div'); var pw = el('div', 'warnQ w lwW'); pw.style.display = 'none'; [qi, el('span', '', '\u00d7'), pi, rm].forEach(function(z){ ct.appendChild(z); }); [inf, ct, pw, pb, wn].forEach(function(z){ row.appendChild(z); });
+        var pb = el('div', 'w'), gb = el('div'); var pw = el('div', 'warnQ w lwW'), sw = el('div', 'warnQ w soW'); pw.style.display = sw.style.display = 'none'; [qi, el('span', '', '\u00d7'), pi, rm].forEach(function(z){ ct.appendChild(z); }); [inf, ct, sw, pw, pb, wn].forEach(function(z){ row.appendChild(z); });
         rowF[n] = function(r){
           row.style.display = !(svSel[n].q > 0) && r.G[n] > 0 && document.activeElement !== qi ? 'none' : '';
-          prWarn(pw, svSel[n].q > 0 ? lowS([{ name: n, price: eff(n), qty: svSel[n].q }])[0] : null, prR);
+          prWarn(pw, svSel[n].q > 0 ? lowS([{ name: n, price: eff(n), qty: svSel[n].q }])[0] : null, prR); soloMark(sw, fo ? [] : soloBad(lastR ? lastR.items() : [], prR), n);
           promoBox(pb, n, r, fo ? null : function(t){ acc[t] = 1; calc(); });
           giftCards(gb, r.gifts[n], true, function(t){ if (fo && svSel[t]) svSel[t].q += r.G[t]; acc[t] = 0; if (fo) fill(); calc(); }, function(t){ var h = have[t] || 0, k = r.tot(t); return fo || k <= h ? '' : h > 0 ? 'Sizda faqat ' + svFmt(h) + ' ta bor' : 'Bu mahsulot sizda yo\u2018q'; });
         };
@@ -3901,6 +3948,7 @@ function openSell(pre){
       var paid = canPay ? Number(paidV) || 0 : 0; if (paid < 0) return alert('Berilgan pul noto\u2018g\u2018ri');
       var lowL = fo ? [] : items.filter(function(i){ return i.qty > (have[i.name] || 0); });
       if (lowL.length) return alert('Sizda yetarli emas:\n' + lowL.map(function(i){ return '\u2022 ' + i.name + ': bor ' + svFmt(Math.max(0, have[i.name] || 0)) + ', yozilgan ' + svFmt(i.qty); }).join('\n'));
+      var soB = fo ? [] : soloBad(kC.items(), prR); if (soB.length) return alert(soloT(soB));
       var sm = kC.sum;
       var lowL2 = lowS(kC.items()), needP = shutC || lowL2.length > 0; if (needP && !(prR && prFit(prR, kC.items(), sm, shutC, lowL2))) return prSend(save, null, sLock, 'sv', svClient, items, sm, paid, '', prId, function(){ prId = newId('pr'); }, function(){ if (pre && pre.id) svqAsk(pre.id, prId); close(); }, function(e){ if (/klient ochiq/.test(errT(e))) sovdaLoad(true); }, lowL2);
       if (!save._ok || save._sm !== sm) { save._sm = sm; save._ok = false; var qx = sureBox('Sotuv · ' + (svClient === 'Klient' ? 'Oddiy xaridor' : svClient), [['Jami · ' + cntT(items), svFmt(sm) + ' $'], canPay && ['Oldindan pul berdi', svFmt(paid) + ' $', paid > 0 ? 'grn' : ''], canPay && (paid > sm ? ['Eski qarziga', svFmt(paid - sm) + ' $', 'grn'] : ['Qarzga', svFmt(sm - paid) + ' $', paid < sm ? 'red' : ''])],
@@ -4342,6 +4390,13 @@ function oShutC(){
   if (ret || !data || data.shop === 'Klient' || !who || who === 'Dokon' || who === '#') return false; if (oShut === who) return true; var r = dOf(who); return !!(r && r.bl); }
 function oLow(items){ return !oPx ? [] : prLow(items, function(n){ return (findProduct(n) || {}).price; }); }
 function oPrOk(items, sum, low){ return !!(oPr && oPr.c === who && prFit(oPr, items, sum, oShutC(), low)); }
+function soloBad(l, r){
+  var m = data && !data.admin && data.solo, q = {}, w = {}; if (!m) return []; l.forEach(function(i){ q[i.name.trim()] = Number(i.qty) || 0; }); if (r && (r.o0 || r.pv)) r.it.forEach(function(i){ w[String(i[0]).trim()] = i[1]; });
+  return Object.keys(q).filter(function(n){ return m.hasOwnProperty(n) && q[n] > 0 && !(w.hasOwnProperty(n) && q[n] <= w[n] + .004); }).map(function(n){ var can = 0, by = {}; m[n].forEach(function(z){ by[z[2]] = Math.max(by[z[2]] || 0, Math.floor((q[z[2]] || 0) / z[0] + 1e-9) * z[1]); }); Object.keys(by).forEach(function(z){ can += by[z]; }); return [n, q[n], can, m[n]]; }).filter(function(x){ return x[1] > x[2] + 1e-6; });
+}
+function soloW(x){ return 'Alohida sotilmaydi' + (x[3].length ? '. Faqat birga: ' + x[3].map(function(r){ return r[2] + ' ' + r[0] + '+' + r[1]; }).join(' yoki ') : '') + (x[2] > 0 ? '. Hozir ko‘pi bilan ' + svFmt(x[2]) + ' ta' : ''); }
+function soloT(l){ return l.map(function(x){ return x[0] + ': ' + soloW(x).charAt(0).toLowerCase() + soloW(x).slice(1); }).join('\n'); }
+function soloMark(e, l, n){ var x = l.filter(function(z){ return z[0] === n.trim(); })[0]; e.style.display = x ? '' : 'none'; if (x) e.textContent = soloW(x); }
 function oPrBtn(){
   var b = $('confirm'), k = oPx ? oPx.calc() : null, ki = k ? k.items() : [], lw = oLow(ki), need = !!k && (oShutC() || lw.length > 0) && !oPrOk(ki, k.sum, lw); if (busy) return; b.textContent = need ? 'Ruxsat so‘rash' : 'Tasdiqlash'; b.classList.toggle('orgB', need); var n = $('oPrN'); if (n && oPr) prNote(n, oPr, !need, 'buyurtmaga');
 }
@@ -4447,9 +4502,13 @@ function qsVl(q, D){
   var f = -1, v; if (!q.p.length) { v = String(D.v).trim(); if (!v) alert('Javobni yozing'); return v || undefined; }
   v = D.v.map(function(x, i){ if (x === '-') return null; var n = Number(String(x).trim().replace(',', '.')); if (!(n > 0) && f < 0) f = i; return n; }); if (f >= 0) { alert(q.p[f] + ': narxini yozing yoki «Bozorda yo‘q» ni bosing'); return; } return v;
 }
+function qsV0(q){ var dn = q.an !== undefined; return q.p.length ? q.p.map(function(p, i){ return dn ? (q.an[i] === null ? '-' : String(q.an[i])) : ''; }) : dn ? q.an : ''; }
+function qsTyped(){
+  return !!(data && !data.admin && data.qs) && data.qs.l.some(function(q){ var D = qsD[q.id]; function nz(v){ return JSON.stringify([].concat(v).map(function(s){ return String(s === null || s === undefined ? '' : s).trim(); })); } return q.t !== 'e' && qsEd(q)  && D && D.v !== undefined && String([].concat(D.v || '').join('')).trim() !== ''  && nz(D.v) !== nz(qsV0(q)); });
+}
 function qsCard(q){
   if (q.an !== undefined && qsD[q.id] && !String([].concat(qsD[q.id].v || '').join('')).trim()) delete qsD[q.id];
-  var e = q.t === 'e', c = el('div', 'card rq ' + (e ? 'bl' : 'og')), h = el('div', 't qsT'), b = el('div', 'bd'), dn = q.an !== undefined, D = qsD[q.id] = qsD[q.id] || (e ? {} : { v: q.p.length ? q.p.map(function(p, i){ return dn ? (q.an[i] === null ? '-' : String(q.an[i])) : ''; }) : dn ? q.an : '' }), go = el('button', 'wide qsB', e ? 'O‘qidim' : 'Javob berish'); c.dataset.qs = q.id;
+  var e = q.t === 'e', c = el('div', 'card rq ' + (e ? 'bl' : 'og')), h = el('div', 't qsT'), b = el('div', 'bd'), dn = q.an !== undefined, D = qsD[q.id] = qsD[q.id] || (e ? {} : { v: qsV0(q) }), go = el('button', 'wide qsB', e ? 'O‘qidim' : 'Javob berish'); c.dataset.qs = q.id;
   h.appendChild(el('span', '', e ? 'E‘lon' : 'Savol')); h.appendChild(el('span', '', q.d.slice(0, 5) === String(data.today).slice(5).split('-').reverse().join('.') ? q.d.slice(6) : q.d)); c.appendChild(h); b.appendChild(el('div', 'qsQ', q.x));
   if (!e) qsFl(q, D, b);
   go.onclick = function(){
@@ -4751,8 +4810,8 @@ function openMo(ym){
 }
 var ckSt = null, ckF = '', ckO = false, ckA = null;
 function ckKey(s){ return 'ckv_' + data.name + '|' + s; }
-function ckNil(s){ return { s: s, id: '', on: {}, cm: {}, np: 2, pl: '1' }; }
-function ckLoad(s){ var o = null; try { o = JSON.parse(localStorage.getItem(ckKey(s)) || 'null'); } catch (e) {} ckSt = ckNil(s); if (o && Date.now() - o.t < 864e5) { ckSt.on = o.on || {}; ckSt.id = o.id || ''; ckSt.cm = o.cm || {}; ckSt.np = o.np || 2; ckSt.pl = o.pl || '1'; } }
+function ckNil(s){ return { s: s, id: '', on: {}, cm: {}, np: 1, pl: '1' }; }
+function ckLoad(s){ var o = null; try { o = JSON.parse(localStorage.getItem(ckKey(s)) || 'null'); } catch (e) {} ckSt = ckNil(s); if (o && Date.now() - o.t < 864e5) { ckSt.on = o.on || {}; ckSt.id = o.id || ''; ckSt.cm = o.cm || {}; ckSt.pl = o.pl || '1'; ckSt.np = Object.keys(ckSt.on).reduce(function(m, n){ return Object.keys(ckSt.on[n][8] || {}).reduce(function(a, z){ return Math.max(a, Number(z) || 0); }, m); }, Number(ckSt.pl) || 1); } }
 function ckSave(id){ ckSt.id = id || ''; try { if (Object.keys(ckSt.on).length || Object.keys(ckSt.cm).length) localStorage.setItem(ckKey(ckSt.s), JSON.stringify({ t: Date.now(), id: ckSt.id, on: ckSt.on, cm: ckSt.cm, np: ckSt.np, pl: ckSt.pl })); else localStorage.removeItem(ckKey(ckSt.s)); } catch (e) {} }
 function ckShop(){ return data.shops.filter(function(x){ return x.s === ckSt.s; })[0]; }
 function ckQ(n){ var x = ckShop(); return (x && x.q[n]) || 0; }
@@ -4766,12 +4825,15 @@ function ckNames(){
   var x = ckShop(), ix = {}; data.prods.forEach(function(p, i){ ix[p[0]] = i; }); var l = Object.keys(x ? x.q : {}).filter(function(n){ return x.q[n]; }); Object.keys(ckSt.on).forEach(function(n){ if (l.indexOf(n) < 0) l.push(n); });
   return l.sort(function(a, b){ return (ix.hasOwnProperty(a) ? ix[a] : 1e9) - (ix.hasOwnProperty(b) ? ix[b] : 1e9) || a.localeCompare(b); });
 }
-var CK_B = [['v', 'Vitrina', 'Izoh: masalan, 5-do‘konda'], ['q', 'Kunlik chiqmagan', 'Izoh: masalan, kimga berilgan'], ['e', 'Eski qarzga chiqmagan', 'Izoh: kimga, qachon berilgan'], ['b', 'Boshqa', 'Izoh: nima bo‘lgan']], ckOp = '';
+var CK_B = [['v', 'Vitrina', 'Izoh: masalan, 5-do‘konda'], ['d', 'Brak sklad', 'Izoh: nimasi buzilgan'], ['q', 'Kunlik chiqmagan', 'Izoh: masalan, kimga berilgan'], ['e', 'Eski qarzga chiqmagan', 'Izoh: kimga, qachon berilgan'], ['b', 'Boshqa', 'Izoh: nima bo‘lgan']], ckOp = '';
 function ckGr(s){ return (s === 'Sklad' ? 'Omborchi' : s) + ' guruhi'; }
 function ckSk(){ return ckSt.s === 'Sklad'; }
 function ckBad(x){
-  if (!ckSk()) return ckBadP(x); if (!ckDn(x)) return 'nechta sanaganingiz yozilmagan'; return !ckDf(x) || (x[6] || '').trim() ? '' : 'izoh yozilmagan';
+  if (!ckSk()) return ckBadP(x); var b = ckBr(x); if (!ckDn(x) && !b) return 'nechta sanaganingiz yozilmagan'; return !b && !ckDf(x) || ckTxt(x) ? '' : 'izoh yozilmagan';
 }
+function ckBr(x){ return x && x[7] && x[7].d && Number(x[7].d[0]) || 0; }
+function ckOb(x){ return !!ckBr(x) && (ckSk() ? !ckDn(x) : ckFqx(x) < 0 && !Object.keys(ckMs(x)[8]).length && !CK_B.some(function(k){ return k[0] !== 'd' && ckGet(x, k[0]); })); }
+function ckFqx(x){ return ckR2(ckTot(x) - x[0]); }
 function ckTxt(x){ return !!(x[6] || '').trim(); }
 function ckR2(v){ return Math.round(v * 100) / 100; }
 function ckMs(x){ if (!x[8]) { x[8] = {}; if (ckDn(x)) x[8][1] = x[1]; } if (!x[7]) x[7] = {}; return x; }
@@ -4781,24 +4843,25 @@ function ckTot(x){ ckMs(x); return ckR2(Object.keys(x[8]).reduce(function(a, k){
 function ckFq(n){ var x = ckSt.on[n]; return x && ckHas(x) ? ckR2(ckTot(x) - x[0]) : ckR2(-ckQ(n)); }
 function ckCmt(x, k){ return ((x[7][k] || [])[1] || '').trim() || (ckSt.cm[k] || '').trim(); }
 function ckBadP(x){
-  if (!ckHas(x)) return ''; var d = ckR2(ckTot(x) - x[0]), b = ckGet(x, 'b') || 0, r = '';
+  if (!ckHas(x)) return ''; var d = ckFqx(x), b = ckGet(x, 'b') || 0, r = ''; if (ckOb(x)) return ckCmt(x, 'd') ? '' : 'Brak sklad: izoh yozilmagan'; if (ckBr(x) > x[0]) return 'Brak sklad: ilovada ' + svFmt(x[0]) + ' ta, ' + svFmt(ckBr(x)) + ' ta o‘tkazib bo‘lmaydi. Avval uni oddiy mahsulotdek sanab yuboring';
   if (x[9] && (d || b)) return 'shu orada ilovadagi son o‘zgardi, bu mahsulotni qayta sanang'; if (d < 0) return 'yana ' + svFmt(-d) + ' tasi topilmadi. Topilmasa, “Boshqa” ga yozing';
-  if (d > 0) return b ? 'Boshqa: ' + svFmt(Math.min(b, d)) + ' ta ortiq yozilgan' : (x[6] || '').trim() ? '' : svFmt(d) + ' ta ko‘p chiqdi, izoh yozilmagan';
+  if (d > 0) return b ? 'Boshqa: ' + svFmt(Math.min(b, d)) + ' ta ortiq yozilgan' : !(x[6] || '').trim() ? svFmt(d) + ' ta ko‘p chiqdi, izoh yozilmagan' : ckBr(x) && !ckCmt(x, 'd') ? 'Brak sklad: izoh yozilmagan' : '';
   CK_B.forEach(function(k){ if (!r && ckGet(x, k[0]) && !ckCmt(x, k[0])) r = k[1] + ': izoh yozilmagan'; }); return r;
 }
 function ckPut(n, p, v){
   var x = ckSt.on[n], q = ckQ(n), t; if (!x || !ckHas(x)) { if (v === null) return x; x = ckSt.on[n] = [q, 0, 0, q ? 0 : 1, data.mx, data.nw, (x && x[6]) || '', (x && x[7]) || {}, {}, 0, Date.now()]; } ckMs(x);
   if (/\d/.test(p)) { if (v === null) delete x[8][p]; else x[8][p] = v; } else if (x[7][p]) x[7][p][0] = v || null; else if (v) x[7][p] = [v, ''];
-  if (!ckHas(x)) { if (x[3] && !q) x[1] = null; else delete ckSt.on[n]; return ckSt.on[n]; }
+  if (!ckHas(x) && !ckCmt(x, 'd') && x[7].d) delete x[7].d; if (!ckHas(x)) { if (x[3] && !q) x[1] = null; else delete ckSt.on[n]; return ckSt.on[n]; }
   x[1] = ckR2(Object.keys(x[8]).reduce(function(a, k){ return a + x[8][k]; }, 0)); t = ckTot(x);
   if (!x[11] && q === x[0]) { x[2] = Date.now(); x[9] = 0; return x; }
   if (x[11]) { x[0] = x[11][0]; x[2] = x[11][1]; x[4] = x[11][2]; x[5] = x[11][3]; } else x[11] = [x[0], x[2], x[4], x[5]];
-  if (t === q && !ckGet(x, 'b')) { x[0] = q; x[2] = Date.now(); x[4] = data.mx; x[5] = data.nw; x[9] = 0; } else x[9] = 1; return x;
+  if (ckOb(x) || t === q && !ckGet(x, 'b')) { x[0] = q; x[2] = Date.now(); x[4] = data.mx; x[5] = data.nw; x[9] = 0; } else x[9] = 1; return x;
 }
 function ckItem(n){
-  var x = ckSt.on[n], s, d; if (ckSk()) return [n, x[0], x[1], ckDf(x) ? (x[6] || '').trim() : '', null];
-  s = CK_B.filter(function(k){ return ckGet(x, k[0]); }).map(function(k){ return [k[0], ckGet(x, k[0]), ckCmt(x, k[0])]; }); d = ckR2(ckTot(x) - x[0]);
-  if (d > 0) return [n, x[0], ckTot(x), ((x[6] || '').trim() + (s.length ? ' (do‘konda ' + svFmt(x[1]) + s.map(function(z){ return ', ' + ckNm(z[0]) + ' ' + svFmt(z[1]); }).join('') + ')' : '')).slice(0, 150), null]; return [n, x[0], x[1], '', s.length ? s : null];
+  var x = ckSt.on[n], c = (x[6] || '').trim(), b = ckBr(x), s, d; if (ckSk()) return [n, x[0], ckDn(x) ? x[1] : null, ckDn(x) && ckR2(x[1] + b - x[0]) ? c : '', null, b ? [b, c] : null];
+  b = b ? [b, ckCmt(x, 'd')] : null; if (ckOb(x)) return [n, x[0], null, '', null, b];
+  s = CK_B.filter(function(k){ return k[0] !== 'd' && ckGet(x, k[0]); }).map(function(k){ return [k[0], ckGet(x, k[0]), ckCmt(x, k[0])]; }); d = ckFqx(x);
+  if (d > 0) return [n, x[0], ckR2(ckTot(x) - ckBr(x)), (c + (s.length ? ' (do‘konda ' + svFmt(x[1]) + s.map(function(z){ return ', ' + ckNm(z[0]) + ' ' + svFmt(z[1]); }).join('') + ')' : '')).slice(0, 150), null, b]; return [n, x[0], x[1], '', s.length ? s : null, b];
 }
 function ckNm(k){ var b = CK_B.filter(function(z){ return z[0] === k; })[0]; return b ? b[1] : k; }
 function ckFix(x){ return x[4] ? -x[4].reduce(function(a, z){ return a + (z[0] === 'b' ? z[1] : 0); }, 0) || 0 : ckDf([x[1], x[2]]); }
@@ -4806,39 +4869,40 @@ function ckFold(n, w){
   var p = ckOp; ckOp = n; if (!p || p === n) return; var k = [].filter.call(document.querySelectorAll('#acc .ckW'), function(z){ return z.dataset.n === p; })[0]; if (!k || !k._ag) return; var t = w.getBoundingClientRect().top; k._ag(); window.scrollBy(0, w.getBoundingClientRect().top - t);
 }
 function ckRow(n, stat){
-  var w = el('div', 'ckW'), r = el('div', 'acR kR'), x = ckSt.on[n], no = x && (!ckDn(x) || ckDf(x)), p = el('div', 'vP'), y = el('button', 'y ic i-check' + (x && !no ? ' on' : no ? ' off' : '')), z = el('button', 'n ic i-cross' + (no ? ' on' : x ? ' off' : '')), bn; w.dataset.n = n;
+  var w = el('div', 'ckW'), r = el('div', 'acR kR'), x = ckSt.on[n], no = x && (!ckDn(x) || ckDf(x) || ckBr(x)), p = el('div', 'vP'), y = el('button', 'y ic i-check' + (x && !no ? ' on' : no ? ' off' : '')), z = el('button', 'n ic i-cross' + (no ? ' on' : x ? ' off' : '')), bn; w.dataset.n = n;
   function again(){ var k = ckRow(n, stat); k.style.display = w.style.display; w.replaceWith(k); stat(); return k; } w._ag = again;
   function away(fn){ if (no && ckTxt(x)) ask(sureBox(n + ': belgi o‘chirilsinmi?', [], 'Yozilgan izoh ham o‘chadi.'), 'Ha, o‘chirish', fn); else fn(); }
   bn = el('b', '', svFmt(x ? x[0] : ckQ(n))); r.appendChild(el('div', 'acN', n)); r.appendChild(bn); y.setAttribute('aria-label', n + ': to‘g‘ri'); z.setAttribute('aria-label', n + ': boshqacha'); y.setAttribute('aria-pressed', !!(x && !no)); z.setAttribute('aria-pressed', !!no); p.appendChild(y); p.appendChild(z); r.appendChild(p); if (!x && ckDnD(n)) { w.classList.add('ckOk'); r.firstChild.appendChild(el('small', 'ckDt', '✓ ' + ckDnD(n) + ' sanalgan')); } w.appendChild(r);
   y.onclick = function(){ away(function(){ ckFold(n, w); if ((x && !no) || (x && x[3] && !ckQ(n))) delete ckSt.on[n]; else { var q = ckQ(n); ckSt.on[n] = [q, q, Date.now(), 0, data.mx, data.nw]; } ckSave(); if (x && x[3] && !ckQ(n)) return drawCk(); var k = again(); if (ckSt.on[n]) { buzz(); pop(k.querySelector('.y'), .6); } }); };
   z.onclick = function(){ if (no && ckOp !== n) return open_(); if (no) return away(function(){ delete ckSt.on[n]; ckSave(); if (x[3] && !ckQ(n)) return drawCk(); again(); }); ckFold(n, w); ckSt.on[n] = [ckQ(n), null, Date.now(), 0, data.mx, data.nw]; ckSave(); var k = again(), f = k.querySelector('input'); f.focus(); ckAsk(n, k); };
   function open_(){ fold(w, function(){ ckFold(n, w); again(); }); }
-  if (no && ckOp !== n) { var bd = ckBad(x), s = el('button', 'ckS' + (bd ? ' bad' : '')); s.appendChild(el('span', '', bd ? bd : svFmt(x[1]) + ' sanaldi · ' + ckDT(x) + ' · ' + (x[6] || '').trim())); s.setAttribute('aria-expanded', 'false'); s.setAttribute('aria-label', n + ': ochish'); s.onclick = open_; w.appendChild(s); }
+  if (no && ckOp !== n) { var bd = ckBad(x), s = el('button', 'ckS' + (bd ? ' bad' : '')); s.appendChild(el('span', '', bd ? bd : (ckDn(x) ? svFmt(x[1]) + ' sanaldi · ' + ckDT([ckR2(x[0] - ckBr(x)), x[1]]) + ' · ' : 'sanalmagan · ') + (ckBr(x) ? 'brak ' + svFmt(ckBr(x)) + ' · ' : '') + (x[6] || '').trim())); s.setAttribute('aria-expanded', 'false'); s.setAttribute('aria-label', n + ': ochish'); s.onclick = open_; w.appendChild(s); }
   else if (no) ckPan(n, w, x, bn, stat, again);
   return w;
 }
 function ckNote(lab, ph, get, set){ var c = el('textarea', 'ckI ckT'); c.rows = 1; c.maxLength = 150; c.placeholder = ph; c.value = get(); c.setAttribute('aria-label', lab); function gr(){ c.style.height = 'auto'; if (c.scrollHeight) c.style.height = c.scrollHeight + 2 + 'px'; } c.oninput = function(){ set(c.value); gr(); }; c.onkeydown = function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); c.blur(); } }; setTimeout(gr, 0); return c; }
 function ckPan(n, w, x, bn, stat, again){
   var o = el('div', 'opn'), f = el('div', 'f'), iw = el('span', 'inS'), i = el('input', 'ckI'), e = el('b', 'eqL red'), pt = el('div'), st = null; f.appendChild(el('div', '', 'Nechta sanadingiz?')); i.type = 'number'; i.min = 0; i.step = 'any'; i.inputMode = 'decimal'; i.value = ckDn(x) ? x[1] : ''; i.setAttribute('aria-label', n + ': nechta sanadingiz'); iw.appendChild(i); f.appendChild(iw); o.appendChild(f); o.appendChild(e); o.appendChild(pt); w.appendChild(o);
-  function part(){ var m = ckDn(x) && ckDf(x); if (!m) { pt.textContent = ''; st = null; } else if (!st) { st = ckNote(n + ': izoh', 'Izoh yozing (shart)', function(){ return x[6] || ''; }, function(v){ x[6] = v; ckSave(); stat(); }); pt.appendChild(st); } }
-  function live(){ bn.textContent = svFmt(x[0]); var v = ckDn(x); e.style.display = v ? '' : 'none'; e.className = 'eqL ' + (v && ckDf(x) > 0 ? 'gr' : 'red'); if (v) e.textContent = svFmt(x[0]) + (ckDf(x) ? ' → ' + svFmt(x[1]) + ' = ' + ckDT(x).replace(' ', ' ta ') : ': farq yo‘q'); part(); }
+  var bw = el('label', 'ckBw', 'Bundan tashqari buzuq (brak)'), bi = el('input', 'ckI'); bi.type = 'number'; bi.min = 0; bi.step = 'any'; bi.inputMode = 'decimal'; bi.placeholder = '0'; bi.value = x[7] && x[7].d && x[7].d[0] || ''; bi.setAttribute('aria-label', n + ': nechtasi brak'); bw.appendChild(bi); bi.oninput = function(){ var v = bi.value === '' || bi.validity.badInput ? 0 : ckR2(Number(bi.value)); x[7] = v > 0 && v <= 100000 ? { d: [v, ''] } : undefined; live(); ckSave(); stat(); }; bi.onkeydown = function(ev){ if (ev.key === 'Enter') bi.blur(); }; selF(bi);
+  o.insertBefore(bw, e); function part(){ var m = ckBr(x) || ckDn(x) && ckDf(x); if (!m) { pt.textContent = ''; st = null; } else if (!st) { st = ckNote(n + ': izoh', 'Izoh yozing (shart)', function(){ return x[6] || ''; }, function(v){ x[6] = v; ckSave(); stat(); }); pt.appendChild(st); } }
+  function live(){ bn.textContent = svFmt(x[0]); var v = ckDn(x); e.style.display = v ? '' : 'none'; var k = ckBr(x), a = ckR2(x[0] - k), d = v ? ckR2(x[1] - a) : 0; e.className = 'eqL ' + (d < 0 ? 'red' : 'gr'); if (v) e.textContent = svFmt(x[0]) + (k ? ' − ' + svFmt(k) + ' brak' : '') + (d ? ' → ' + svFmt(x[1]) + ' = ' + ckDT([a, x[1]]).replace(' ', ' ta ') : ': farq yo‘q'); part(); }
   w._up = live;
   i.oninput = function(){ var v = i.value === '' || i.validity.badInput ? null : ckR2(Number(i.value)); if (v !== null && !(v >= 0 && v <= 100000)) v = null; x[1] = v; x[2] = Date.now(); live(); ckSave(); stat(); };
   i.onkeydown = function(ev){ if (ev.key === 'Enter') i.blur(); }; i.onblur = function(){ if (ckDn(x) && !ckDf(x) && w.isConnected && ckSt.on[n] === x && !(x[3] && !x[0])) setTimeout(function(){ if (w.isConnected) again(); }, 0); }; selF(i); live();
   var fb = el('button', 'alt ckFo', 'Yig‘ish'); fb.setAttribute('aria-label', n + ': yig‘ish'); fb.onclick = function(){ ckOp = ''; var t = w.getBoundingClientRect().top; fold(w, function(){ again(); if (t < 60) window.scrollBy(0, t - 60); }); }; o.appendChild(fb);
 }
-function ckPlN(p){ return /\d/.test(p) ? 'Do‘kon ' + p : ckNm(p); }
+function ckPlN(p){ return /\d/.test(p) ? 'Do‘kon' + (ckSt.np > 1 ? ' ' + p : '') : ckNm(p); }
 function ckPRow(n, stat){
   var w = el('div', 'ckW'), r = el('div', 'ckLr'), a = el('div', 'acN'), nm = el('small'), i = el('input', 'ckI'), f = el('button', 'ckF'), ex = el('div'), k = null, p = ckSt.pl; w.dataset.n = n; a.appendChild(document.createTextNode(n)); a.appendChild(nm); r.appendChild(a); r.appendChild(i); r.appendChild(f); w.appendChild(r); w.appendChild(ex);
   i.type = 'number'; i.min = 0; i.step = 'any'; i.inputMode = 'decimal'; i.enterKeyHint = 'next'; i.setAttribute('aria-label', n + ': ' + ckPlN(p)); selF(i);
   function val(){ var v = ckGet(ckSt.on[n], p); i.value = v === null ? '' : v; }
   function up(){
     var x = ckSt.on[n], h = x && ckHas(x), d = ckFq(n), l = [], bad = h ? ckBad(x) : '', m;
-    if (h) { Object.keys(x[8]).sort().forEach(function(z){ l.push('Do‘kon\u00a0' + z + ':\u00a0' + svFmt(x[8][z])); }); CK_B.forEach(function(z){ if (ckGet(x, z[0])) l.push(z[1] + ':\u00a0' + svFmt(ckGet(x, z[0]))); }); }
-    nm.textContent = 'ilovada ' + svFmt(h ? x[0] : ckQ(n)) + (l.length ? ' · ' + l.join(' · ') : ''); var nw = !h && d < 0; f.textContent = nw ? '← ' + svFmt(-d) : d ? (d < 0 ? '−' : '+') + svFmt(Math.abs(d)) : bad ? '0' : '✓ 0'; f.className = 'ckF ' + (nw ? 'nw' : d < 0 || bad ? 'red' : 'gr'); f.disabled = !(d < 0); f.setAttribute('aria-label', n + (nw ? ': hali sanalmagan, ' + svFmt(-d) + ' tasini shu joyga yozish' : ': farq ' + f.textContent + (d < 0 ? ', qolganini shu joyga yozish' : '')));  w.classList.toggle('ckOk', !!h && !bad);
-    m = !h ? '' : x[9] && bad ? 'r' : d > 0 && !ckGet(x, 'b') ? 'p' : /\d/.test(p) || !ckGet(x, p) ? '' : ((x[7][p][1] || '').trim() || !(ckSt.cm[p] || '').trim()) && k !== 'c' ? 'o' : 'c'; if (m === k || (k === 'o' && m === 'c')) return; k = m; ex.textContent = '';
+    if (h) { Object.keys(x[8]).sort().forEach(function(z){ l.push(ckPlN(z).replace(' ', '\u00a0') + ':\u00a0' + svFmt(x[8][z])); }); CK_B.forEach(function(z){ if (ckGet(x, z[0])) l.push(z[1] + ':\u00a0' + svFmt(ckGet(x, z[0]))); }); }
+    nm.textContent = 'ilovada ' + svFmt(h ? x[0] : ckQ(n)) + (l.length ? ' · ' + l.join(' · ') : ''); var ob = h && ckOb(x), nw = (!h || ob) && d < 0; f.textContent = nw ? '← ' + svFmt(-d) : d ? (d < 0 ? '−' : '+') + svFmt(Math.abs(d)) : bad ? '0' : '✓ 0'; f.className = 'ckF ' + (nw ? 'nw' : d < 0 || bad ? 'red' : 'gr'); f.disabled = !(d < 0) || p === 'd';  f.setAttribute('aria-label', n + (nw ? ': hali sanalmagan, ' + svFmt(-d) + ' tasini shu joyga yozish' : ': farq ' + f.textContent + (d < 0 ? ', qolganini shu joyga yozish' : '')));  w.classList.toggle('ckOk', !!h && !bad && !ob); if (ob) nm.textContent += ' · yaxshilari sanalmagan';
+    m = !h ? '' : x[9] && bad ? 'r' : d > 0 && !ckGet(x, 'b') ? (p === 'd' && ckGet(x, 'd') ? 'pd' : 'p') : /\d/.test(p) || !ckGet(x, p) ? '' : ((x[7][p][1] || '').trim() || !(ckSt.cm[p] || '').trim()) && k !== 'c' ? 'o' : 'c'; if (m === k || (k === 'o' && m === 'c')) return; k = m; ex.textContent = '';
     if (m === 'r') { var b = el('button', 'alt ckAg', 'Qayta sanash'); ex.appendChild(el('div', 'dNote dOrg ic i-warn', 'Siz sanayotganda ilovadagi son o‘zgardi: ' + svFmt(x[0]) + ' → ' + svFmt(ckQ(n)) + '. Hamma joyini qayta sanang')); b.onclick = function(){ delete ckSt.on[n]; ch(); val(); i.focus(); }; ex.appendChild(b); }
-    else if (m === 'p') ex.appendChild(ckNote(n + ': izoh', 'Ko‘p chiqdi: izoh yozing (shart)', function(){ return x[6] || ''; }, function(v){ x[6] = v; ch(); }));
+    else if (m === 'p' || m === 'pd') { ex.appendChild(ckNote(n + ': izoh', 'Ko‘p chiqdi: izoh yozing (shart)', function(){ return x[6] || ''; }, function(v){ x[6] = v; ch(); })); if (m === 'pd') own(); }
     else if (m === 'o') own(); else if (m === 'c') { var c = el('button', 'ckCm', 'Izoh: ' + ckSt.cm[p]); c.setAttribute('aria-label', n + ': boshqa izoh yozish'); c.onclick = function(){ k = 'o'; ex.textContent = ''; own().focus(); }; ex.appendChild(c); }
   }
   function own(){ var y = ckSt.on[n], c = ckNote(n + ': ' + ckPlN(p) + ' izohi', CK_B.filter(function(z){ return z[0] === p; })[0][2], function(){ return y[7][p][1] || ''; }, function(v){ y[7][p][1] = v; ch(); }); ex.appendChild(c); return c; }
@@ -4852,7 +4916,7 @@ function ckPlaces(box){
   var c = el('div', 'ckPs'), l = []; for (var z = 1; z <= ckSt.np; z++) l.push(String(z)); function go(p){ ckSt.pl = p; ckSave(ckSt.id); drawCk(); }
   function chip(p){ var b = el('button', p === ckSt.pl ? '' : 'alt', ckPlN(p)); b.setAttribute('aria-pressed', p === ckSt.pl); b.onclick = function(){ go(p); }; c.appendChild(b); } l.forEach(chip);
   if (ckSt.np < 6) { var ad = el('button', 'alt', '+ Do‘kon'); ad.setAttribute('aria-label', 'Yana do‘kon qo‘shish'); ad.onclick = function(){ ckSt.np++; go(String(ckSt.np)); }; c.appendChild(ad); } CK_B.forEach(function(k){ chip(k[0]); }); box.appendChild(c); var on = c.querySelector('[aria-pressed=true]'); c.scrollLeft = on.offsetLeft - 60;
-  if (!/\d/.test(ckSt.pl)) box.appendChild(ckNote(ckNm(ckSt.pl) + ': umumiy izoh', 'Umumiy izoh: shu joydagi hammasi uchun', function(){ return ckSt.cm[ckSt.pl] || ''; }, function(v){ if (v.trim()) ckSt.cm[ckSt.pl] = v; else delete ckSt.cm[ckSt.pl]; ckSave(); ckNew(); if (ckStat) ckStat(); }));
+  if (!/\d/.test(ckSt.pl)) box.appendChild(ckNote(ckNm(ckSt.pl) + ': umumiy izoh', 'Umumiy izoh: shu joydagi hammasi uchun', function(){ return ckSt.cm[ckSt.pl] || ''; }, function(v){ if (v.trim()) ckSt.cm[ckSt.pl] = v; else delete ckSt.cm[ckSt.pl]; ckSave(); ckNew(); if (ckStat) ckStat(); })); if (ckSt.pl === 'd') box.appendChild(el('div', 'muted', 'Buzuq mahsulot. “Yakunlash” bilan darrov sotuvchi qoldig‘idan chiqib, brak skladga o‘tadi'));
   var h = el('div', 'ckHd'); h.appendChild(el('span', '', 'Mahsulot')); h.appendChild(el('span', '', ckPlN(ckSt.pl))); h.appendChild(el('span', '', 'Farq')); box.appendChild(h);
 }
 var ckStat = null;
@@ -4864,17 +4928,17 @@ function ckAsk(n, w){
 function drawCk(){
   var d = data, box = $('acc'), bar = $('accBar'), y0 = window.scrollY; accDr = false; box.textContent = ''; bar.textContent = ''; bar.className = 'hide'; document.body.classList.remove('ckt'); $('who').textContent = d.name; whoFit();
   if (!d.shops.length) return box.appendChild(el('div', 'muted', 'Sotuvchi yo‘q')); if (!ckSt || !ckShop()) { var s0 = ''; try { s0 = localStorage.getItem('cks') || ''; } catch (e) {} ckLoad(d.shops.some(function(x){ return x.s === s0; }) ? s0 : d.shops[0].s); }
-  var ch = el('div', 'remC'), sh = ckShop(), all = ckNames(), cat = {}, by = {}, brs = [], rows = {}; d.shops.forEach(function(x){ var qk = Object.keys(x.q), fin = x.dn ? qk.length > 0 && qk.every(function(n){ return x.dn[n]; }) : x.last && x.last.day === d.today, b = el('button', x.s === ckSt.s ? '' : 'alt', (fin ? '✓ ' : '') + x.s); if (fin && x.s !== ckSt.s) b.classList.add('okS'); b.setAttribute('aria-pressed', x.s === ckSt.s); b.onclick = function(){ ckLoad(x.s); ckOp = ''; ckF = ''; ckO = false; ckA = null; try { localStorage.setItem('cks', x.s); } catch (e) {} drawCk(); window.scrollTo(0, 0); }; ch.appendChild(b); }); box.appendChild(ch); if (ckSk()) box.appendChild(el('div', 'muted', '2–3 kunda sanash mumkin: har kuni sanaganingizni “Yakunlash” bilan yuboring, ertaga qolganini davom ettirasiz. Yetkazilmagan buyurtmalardagi mahsulot ham shu sonlarda.'));
+  var ch = el('div', 'remC'), sh = ckShop(), all = ckNames(), cat = {}, by = {}, brs = [], rows = {}; d.shops.forEach(function(x){ var qk = Object.keys(x.q), fin = x.dn ? qk.length > 0 && qk.every(function(n){ return x.dn[n]; }) : x.last && x.last.day === d.today, b = el('button', x.s === ckSt.s ? '' : 'alt', (fin ? '✓ ' : '') + x.s); if (fin && x.s !== ckSt.s) b.classList.add('okS'); b.setAttribute('aria-pressed', x.s === ckSt.s && !brOn); if (brOn) b.classList.add('alt'); b.onclick = function(){ brOn = false; ckLoad(x.s); ckOp = ''; ckF = ''; ckO = false; ckA = null; try { localStorage.setItem('cks', x.s); } catch (e) {} drawCk(); window.scrollTo(0, 0); }; ch.appendChild(b); if (x.s === 'Sklad' && d.br) { var bb = el('button', brOn ? '' : 'alt', 'Brak sklad' + (d.br.l.length ? ' ' + svFmt(brSum(d.br)) : '')); bb.id = 'brChip'; bb.setAttribute('aria-pressed', brOn); bb.onclick = function(){ brOn = true; drawCk(); window.scrollTo(0, 0); }; ch.appendChild(bb); } }); box.appendChild(ch); if (brOn && d.br) { var bo = ch.querySelector('[aria-pressed=true]'); ch.scrollLeft = bo.offsetLeft - 60; brDraw(box, d.br); return window.scrollTo(0, y0); } if (ckSk()) box.appendChild(el('div', 'muted', '2–3 kunda sanash mumkin: har kuni sanaganingizni “Yakunlash” bilan yuboring, ertaga qolganini davom ettirasiz. Yetkazilmagan buyurtmalardagi mahsulot ham shu sonlarda.'));
   var on = ch.querySelector('[aria-pressed=true]'); if (on) ch.scrollLeft = on.offsetLeft - 60;
   var mine = d.l.filter(function(r){ return r.s === ckSt.s; })[0]; if (mine && (mine.go.indexOf('G') < 0 || mine.go.indexOf('S') < 0) && mine.d.slice(0, 5) === d.today.slice(8) + '.' + d.today.slice(5, 7)) { var nc = el('div', 'dNote dOrg ic i-warn', 'Natija bormadi: ' + [mine.go.indexOf('G') < 0 && '“Ostatka sverka”', mine.go.indexOf('S') < 0 && ckGr(ckSt.s)].filter(Boolean).join(', ')), nb = el('button', 'wide alt', 'Qayta yuborish'); nb.style.margin = '6px 0 10px'; nb.onclick = function(){ ckPost(nb, mine.id, []); }; box.appendChild(nc); box.appendChild(nb); }
   if (sh.last) box.appendChild(el('div', 'muted', 'Oxirgi tekshiruv: ' + sh.last.d + ' · ' + sh.last.n + ' xil · ' + (sh.last.f ? sh.last.f + ' ta farq' : 'farq yo‘q')));
   var hd = el('div', 'ckH'), c1 = el('span'), c2 = el('span', 'red'), pg = el('div', 'prg'), pi = el('i'); hd.appendChild(c1); hd.appendChild(c2); pg.appendChild(pi); box.appendChild(hd); box.appendChild(pg);
   var tl = el('div', 'row'), si = el('input', 'ckI'), fl = el('button', 'alt', ''); tl.style.cssText = 'gap:8px;margin:0 0 4px'; si.type = 'search'; si.placeholder = 'Qidirish...'; si.value = ckF; si.style.cssText = 'flex:1;min-width:0;margin:0;height:44px'; fl.style.cssText = 'width:auto;flex:none;margin:0;height:44px;padding:0 12px;font-size:calc(14px*var(--fs,1))'; tl.appendChild(si); tl.appendChild(fl); if (all.length > 8) box.appendChild(tl);
   d.prods.forEach(function(p){ cat[p[0]] = p[1]; }); all.forEach(function(n){ var b = split(cat[n] || 'Boshqa').brand; if (!by[b]) { by[b] = []; brs.push(b); } by[b].push(n); }); catSort(brs); var gh = {}, gd = {}; brs.forEach(function(b){ gd[b] = ckSk() && by[b].every(function(n){ return !ckSt.on[n] && ckDnD(n); }) ? 1 : 0; }); brs = brs.filter(function(b){ return !gd[b]; }).concat(brs.filter(function(b){ return gd[b]; })); var ls = el('div'), none = el('div', 'muted', ''); if (!ckSk() && all.length) ckPlaces(box); var gc = el('div', 'ckPs'); if (ckSk()) { brs.forEach(function(b){ if (ckOp && by[b].indexOf(ckOp) >= 0) ckGp = b; }); if (brs.indexOf(ckGp) < 0) ckGp = brs[0] || ''; brs.forEach(function(b){ var c = gh[b] = el('button', b === ckGp ? '' : 'alt', b); c.setAttribute('aria-pressed', b === ckGp); c.onclick = function(){ ckGp = b; ckOp = ''; brs.forEach(function(z){ gh[z].className = z === b ? '' : 'alt'; gh[z].setAttribute('aria-pressed', z === b); }); if (ckF) { ckF = ''; si.value = ''; } filt(); stat(); var t = ls.getBoundingClientRect().top - gc.offsetHeight; if (t < 0) window.scrollBy(0, t); }; gc.appendChild(c); }); if (brs.length > 1) { box.appendChild(gc); if (gh[ckGp].offsetLeft > 60) gc.scrollLeft = gh[ckGp].offsetLeft - 60; } } box.appendChild(ls); box.appendChild(none);
-  function stat(){ if (!ckSk()) return statP(); var k = 0, f = 0, e = 0, h = 0, my = 0; brs.forEach(function(b){ var g = by[b].filter(function(n){ var x = ckSt.on[n]; return x ? !ckBad(x) : ckDnD(n); }).length, t = gh[b]; t.textContent = b + ' ' + (g === by[b].length ? '✓ ' : '') + g + '/' + by[b].length; t.classList.toggle('okS', g === by[b].length && b !== ckGp); }); all.forEach(function(n){ var x = ckSt.on[n]; if (!x) { if (ckDnD(n)) k++; return; } my++; if (ckBad(x)) h++; if (!ckDn(x)) return e++; k++; if (ckDf(x)) f++; }); c1.textContent = k + ' / ' + all.length + ' sanaldi'; c1.className = k && k === all.length ? 'gr' : ''; c2.textContent = [f && f + ' ta farq', h && h + ' ta chala'].filter(Boolean).join(' · '); pi.style.width = (all.length ? k / all.length * 100 : 0) + '%'; gb.disabled = !my; fl.textContent = ckO ? 'Hammasi' : 'Faqat qolgani'; }
-  function statP(){ var k = 0, m = 0, p = 0, t = 0; all.forEach(function(n){ var x = ckSt.on[n], d = ckFq(n); if (!x || !ckHas(x)) return; if (d < 0) m -= d; else p += d; t++; if (!ckBad(x)) k++; }); c1.textContent = k + ' / ' + all.length + ' sanaldi' + (t && t < all.length ? ' · ' + (all.length - t) + ' tasi qoldi' : ''); c1.className = k && k === all.length ? 'gr' : ''; c2.textContent = m || p ? 'Farq: ' + [m && '−' + svFmt(ckR2(m)), p && '+' + svFmt(ckR2(p))].filter(Boolean).join(' · ') : ''; pi.style.width = (all.length ? k / all.length * 100 : 0) + '%'; gb.disabled = !t; fl.textContent = ckO ? 'Hammasi' : 'Faqat qolgani'; }
+  function stat(){ if (!ckSk()) return statP(); var k = 0, f = 0, e = 0, h = 0, my = 0; brs.forEach(function(b){ var g = by[b].filter(function(n){ var x = ckSt.on[n]; return x ? !ckBad(x) : ckDnD(n); }).length, t = gh[b]; t.textContent = b + ' ' + (g === by[b].length ? '✓ ' : '') + g + '/' + by[b].length; t.classList.toggle('okS', g === by[b].length && b !== ckGp); }); all.forEach(function(n){ var x = ckSt.on[n]; if (!x) { if (ckDnD(n)) k++; return; } my++; if (ckBad(x)) h++; if (!ckDn(x)) return e++; k++; if (ckR2(x[1] + ckBr(x) - x[0])) f++; }); c1.textContent = k + ' / ' + all.length + ' sanaldi'; c1.className = k && k === all.length ? 'gr' : ''; c2.textContent = [f && f + ' ta farq', h && h + ' ta chala'].filter(Boolean).join(' · '); pi.style.width = (all.length ? k / all.length * 100 : 0) + '%'; gb.disabled = !my; fl.textContent = ckO ? 'Hammasi' : 'Faqat qolgani'; }
+  function statP(){ var k = 0, m = 0, p = 0, t = 0, o = 0; all.forEach(function(n){ var x = ckSt.on[n], d = ckFq(n); if (!x || !ckHas(x)) return; if (ckOb(x)) return o++; if (d < 0) m -= d; else p += d; t++; if (!ckBad(x)) k++; }); c1.textContent = k + ' / ' + all.length + ' sanaldi' + (t && t < all.length ? ' · ' + (all.length - t) + ' tasi qoldi' : ''); c1.className = k && k === all.length ? 'gr' : ''; c2.textContent = m || p ? 'Farq: ' + [m && '−' + svFmt(ckR2(m)), p && '+' + svFmt(ckR2(p))].filter(Boolean).join(' · ') : ''; pi.style.width = (all.length ? k / all.length * 100 : 0) + '%'; gb.disabled = !t && !o; fl.textContent = ckO ? 'Hammasi' : 'Faqat qolgani'; }
   ckStat = stat; brs.forEach(function(b){ var g = el('div', 'remG'), l = el('div', 'lst'); l._b = b; g.appendChild(el('span', '', b)); g.appendChild(el('span', '', by[b].length + ' xil')); by[b].forEach(function(n){ l.appendChild(ckSk() ? ckRow(n, stat) : ckPRow(n, stat)); }); ls.appendChild(g); ls.appendChild(l); });
-  function filt(){ var q = ckF.trim().toLowerCase(), any = 0; ls.querySelectorAll('.lst').forEach(function(l){ var k = 0; [].forEach.call(l.children, function(w){ var n = w.dataset.n, x = ckSt.on[n], v = (!q || n.toLowerCase().indexOf(q) >= 0) && !(ckO && (x ? (ckSk() || ckHas(x)) && !ckBad(x) : ckDnD(n))); w.style.display = v ? '' : 'none'; if (v) k++; }); var one = ckSk() && !q; if (one && l._b !== ckGp) k = 0; l.style.display = k ? '' : 'none'; l.previousSibling.style.display = k && !one ? '' : 'none'; any += k; }); none.textContent = any ? '' : !all.length ? 'Ilovada qoldig‘i yo‘q' : q ? 'Topilmadi' : 'Hammasi sanaldi'; }
+  function filt(){ var q = ckF.trim().toLowerCase(), any = 0; ls.querySelectorAll('.lst').forEach(function(l){ var k = 0; [].forEach.call(l.children, function(w){ var n = w.dataset.n, x = ckSt.on[n], v = (!q || n.toLowerCase().indexOf(q) >= 0) && !(ckO && (x ? (ckSk() || ckHas(x)) && !ckBad(x) && !ckOb(x) : ckDnD(n))); w.style.display = v ? '' : 'none'; if (v) k++; }); var one = ckSk() && !q; if (one && l._b !== ckGp) k = 0; l.style.display = k ? '' : 'none'; l.previousSibling.style.display = k && !one ? '' : 'none'; any += k; }); none.textContent = any ? '' : !all.length ? 'Ilovada qoldig‘i yo‘q' : q ? 'Topilmadi' : 'Hammasi sanaldi'; }
   si.oninput = function(){ ckF = si.value; filt(); }; fl.onclick = function(){ ckO = !ckO; filt(); stat(); };
   var ab = el('button', 'alt ic i-plus', 'Ro‘yxatda yo‘q mahsulot'), gb = el('button', '', 'Yakunlash'); gb.id = 'ckGo'; ab.id = 'ckAdd'; bar.appendChild(ab); bar.appendChild(gb); bar.className = ''; ab.onclick = function(){ ckMore(all); }; gb.onclick = function(){ ckEnd(gb, all); };
   if (d.l.length) { var hb = el('button', 'wide alt', 'Oldingi tekshiruvlar'); hb.style.margin = '12px 0'; hb.onclick = function(){ ckHist(d.l); }; box.appendChild(hb); }
@@ -4890,16 +4954,61 @@ function ckMore(all){
 function ckRowsD(b, f, fn){ f.forEach(function(x){ var r = el('div', 'ckD'), a = el('div', '', x[0]), d = ckDf([x[1], x[2]]); a.appendChild(el('div', 'muted', 'ilovada ' + svFmt(x[1]) + ', sanaldi ' + svFmt(x[2]))); if (x[3]) a.appendChild(el('div', 'ckC', 'Izoh: ' + x[3])); (x[4] || []).forEach(function(z){ var c = el('div', 'ckC', ckNm(z[0]) + ': '); c.appendChild(el('b', '', svFmt(z[1]))); if (z[2]) c.appendChild(document.createTextNode(' · ' + z[2])); a.appendChild(c); }); r.appendChild(a); r.appendChild(el('b', d < 0 ? 'red' : 'gr', ckDT([x[1], x[2]]))); b.appendChild(r); if (fn) fn(x[0], r, a, x); }); }
 function ckEnd(gb, all){
   var e = all.filter(function(n){ return ckSt.on[n] && ckBad(ckSt.on[n]); })[0], w; if (e) {
-    var bx = ckSt.on[e], bm = ckBad(bx), bk = ckSk() ? null : CK_B.filter(function(k){ return bm.indexOf(k[1] + ':') === 0; })[0]; if (bk) ckSt.pl = bk[0]; ckF = ''; ckO = false; ckOp = e; drawCk(); w = [].filter.call(document.querySelectorAll('.ckW'), function(z){ return z.dataset.n === e; })[0]; w.scrollIntoView({ block: 'center' }); if (ckSk() && !ckDn(bx)) w.querySelector('input').focus(); return alert(e + ': ' + (ckSk() && !ckDn(bx) ? 'nechta sanaganingizni yozing yoki ✗ ni qayta bosing' : bm));
+    var bx = ckSt.on[e], bm = ckBad(bx), bk = ckSk() ? null : CK_B.filter(function(k){ return bm.indexOf(k[1] + ':') === 0; })[0]; if (bk) ckSt.pl = bk[0]; else if (!ckSk() && ckBr(bx) > bx[0]) ckSt.pl = 'd'; ckF = ''; ckO = false; ckOp = e; drawCk(); w = [].filter.call(document.querySelectorAll('.ckW'), function(z){ return z.dataset.n === e; })[0]; w.scrollIntoView({ block: 'center' }); if (ckSk() && !ckDn(bx) && !ckBr(bx)) w.querySelector('input').focus(); return alert(e + ': ' + (ckSk() && !ckDn(bx) && !ckBr(bx) ? 'nechta sanaganingizni yozing yoki ✗ ni qayta bosing' : bm));
   }
-  var it = all.filter(function(n){ return ckSt.on[n] && (ckSk() || ckHas(ckSt.on[n])); }).map(ckItem), f = it.filter(function(x){ return x[1] !== x[2]; }).map(function(x){ return x[4] ? x : x.slice(0, 4); }), lf = all.length - it.length, dj = ckSk() ? all.filter(function(n){ return ckSt.on[n] || ckDnD(n); }).length : 0, s = ckSt.s, b = el('div', 'acCl'); if (!it.length) return;
-  ckRowsD(b, f); var q = sureBox(s + ': tekshiruv yakunlansinmi?', [[dj ? 'Bugun sanaldi' : 'Sanaldi', it.length + (dj ? '' : ' / ' + all.length) + ' xil'], dj > it.length && ['Oldingi kunlar bilan', dj + ' / ' + all.length + ' xil'], ['Farq', f.length ? f.length + ' ta' : 'yo‘q', f.length ? 'red' : '']], 'Natija “Ostatka sverka” va ' + ckGr(s) + 'ga yuboriladi.' + (f.length ? ' Qoldiqni admin tuzatadi.' : ''), '', dj ? (dj < all.length ? all.length - dj + ' xil qoldi: keyingi kuni davom etasiz' : '') : lf ? lf + ' xil mahsulot sanalmagan' : ''); if (f.length) q.insertBefore(b, q.querySelector('.muted:not(.ckD *)'));
-  ask(q, 'Ha, yakunlash', function(){ if (!ckSt.id) ckSave(newId('ck')); ckPost(gb, ckSt.id, it.map(function(y){ var x = ckSt.on[y[0]]; return [y[0], y[1], y[2], x[2], x[4], x[5], y[3], y[4], x[10] || x[5] || x[2]]; })); }); if (f.length) accMore(b);
+  var al = all.filter(function(n){ return ckSt.on[n] && (ckSk() || ckHas(ckSt.on[n])); }).map(ckItem), B = al.filter(function(x){ return x[5]; }), it = al.filter(function(x){ return x[2] !== null; }), f = it.map(function(x){ return [x[0], x[5] ? ckR2(x[1] - x[5][0]) : x[1], x[2], x[3]].concat(x[4] ? [x[4]] : []); }).filter(function(x){ return x[1] !== x[2]; }), lf = all.length - it.length, dj = ckSk() ? all.filter(function(n){ return ckSt.on[n] && ckDn(ckSt.on[n]) || ckDnD(n); }).length : 0, s = ckSt.s, b = el('div', 'acCl'), bb = el('div', 'brE'); if (!al.length) return;
+  if (B.length) { bb.appendChild(el('b', '', 'Darrov brak skladga o‘tadi')); B.forEach(function(x){ bb.appendChild(accLine(x[0], svFmt(x[5][0]) + ' ta', x[5][1])); }); var ob = B.filter(function(x){ return x[2] === null; }).length; if (ob && it.length) bb.appendChild(el('div', 'orgT', B.length === 1 || ob === B.length ? 'Yaxshilari sanalmadi, farqi hisoblanmaydi' : ob + ' tasining yaxshilari sanalmadi, farqi hisoblanmaydi')); }
+  function send(){ if (!ckSt.id) ckSave(newId('ck')); ckPost(gb, ckSt.id, al.map(function(y){ var x = ckSt.on[y[0]]; return [y[0], y[1], y[2], x[2], x[4], x[5], y[3], y[4], x[10] || x[5] || x[2], y[5]]; })); }
+  if (!it.length) { var qb = sureBox('Brak skladga o‘tkazilsinmi?', [[s === 'Sklad' ? 'Qayerdan' : 'Sotuvchi', s]], 'Darrov ' + (s === 'Sklad' ? 'ombor' : 'sotuvchi') + ' qoldig‘idan chiqadi, xabar boradi.', '', 'Yaxshilari sanalmadi: bu mahsulotning farqi hisoblanmaydi'); qb.insertBefore(bb, qb.querySelector('.muted')); ask(qb, 'Ha, o‘tkazish', send); accMore(qb); return; }
+  ckRowsD(b, f); var q = sureBox(s + ': tekshiruv yakunlansinmi?', [[dj ? 'Bugun sanaldi' : 'Sanaldi', it.length + (dj ? '' : ' / ' + all.length) + ' xil'], dj > it.length && ['Oldingi kunlar bilan', dj + ' / ' + all.length + ' xil'], ['Farq', f.length ? f.length + ' ta' : 'yo‘q', f.length ? 'red' : '']], 'Natija “Ostatka sverka” va ' + ckGr(s) + 'ga yuboriladi.' + (f.length ? ' Qoldiqni admin tuzatadi.' : ''), '', dj ? (dj < all.length ? all.length - dj + ' xil qoldi: keyingi kuni davom etasiz' : '') : lf ? lf + ' xil mahsulot sanalmagan' : ''); if (f.length) q.insertBefore(b, q.querySelector('.muted:not(.ckD *)')); if (B.length) q.insertBefore(bb, f.length ? b : q.querySelector('.muted:not(.ckD *)'));
+  ask(q, 'Ha, yakunlash', send); if (B.length) accMore(q); else if (f.length) accMore(b);
+}
+function ckAgain(b, id, items, m){
+  var k = m.indexOf('brak skladga chiqqan:'), B = items.filter(function(x){ return x[9]; }), hit = {}, rows = [], ls, all; if (k < 0 || !B.length) return false;
+  ls = m.slice(k + 21).split('\n').map(function(z){ return z.trim(); });
+  B.slice().sort(function(a, c){ return c[0].length - a[0].length; }).forEach(function(x){
+    for (var i = 0; i < ls.length; i++) { var r = ls[i].slice(x[0].length); if (ls[i].indexOf(x[0]) === 0 && /^[\s|:]/.test(r)) { hit[x[0]] = r.replace(/^[\s|:]+/, '').split(';').map(function(s){ return s.trim(); }).filter(Boolean); ls[i] = ''; break; } }
+  });
+  all = !Object.keys(hit).length;
+  B.forEach(function(x){ var h = hit[x[0]]; if (!h && !all) return; rows.push([x[0], 'yana ' + svFmt(x[9][0]) + ' ta']); (h || []).forEach(function(s){ rows.push(['oldin', s]); }); });
+  ask(sureBox('Yana brak skladga o‘tkazilsinmi?', rows, all ? m.slice(k + 21).trim() : 'Bu mahsulot shu yerdan yaqinda brak skladga o‘tkazilgan.', '', 'Oldingi yuborishning javobi kelmagan bo‘lsa ham, u bajarilgan: o‘sha donalarni ikkinchi marta o‘tkazmang.'), 'Ha, yana o‘tkazish', function(){
+    items.forEach(function(x){ if (x[9] && (all || hit[x[0]])) x[9] = [x[9][0], x[9][1], 1]; }); ckPost(b, id, items);
+  }); return true;
 }
 function ckPost(b, id, items){
-  var s = ckSt.s, g, lk = [$('acc'), $('ckAdd')]; safeSend({ b: b, t: 'Yuborilmoqda...', lock: function(on){ lk.forEach(function(x){ if (x) x.classList.toggle('frz', on); }); }, edit: function(){}, ok: function(d){
-    if (items.length) { try { localStorage.removeItem(ckKey(s)); } catch (e) {} if (ckSt.s === s) { ckSt = ckNil(s); window.scrollTo(0, 0); } } accGot(d, g); var r = d.l.filter(function(x){ return x.id === id; })[0]; if (r && r.go.indexOf('G') >= 0 && r.go.indexOf('S') >= 0) okT('Natija yuborildi'); else alert('Tekshiruv saqlandi, lekin natija hamma guruhga bormadi. Adminlarga xabar berildi');
-  }, run: function(ok, bad){ g = accN; google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ var m = errT(e), k = m.indexOf('qayta sanang:'); if (k >= 0 && ckSt.s === s) { m.slice(k + 13).split('\n').forEach(function(n){ delete ckSt.on[n.trim()]; }); ckSave(); accNext = 0; drawCk(); setTimeout(function(){ accCheck(false, true); }, 0); } accErr(bad)(e); }).ckSend(code, s, items.map(function(x){ return [x[0], x[1], x[2], Math.max(0, Date.now() - x[3]), x[4], x[5], x[6], x[7], Math.max(0, Date.now() - x[8])]; }), id); } });
+  var s = ckSt.s, g, lk = [$('acc'), $('ckAdd')]; safeSend({ b: b, t: 'Yuborilmoqda...', lock: function(on){ lk.forEach(function(x){ if (x) x.classList.toggle('frz', on); }); }, edit: function(){}, sure: function(e){ return errT(e).indexOf('brak skladga chiqqan:') >= 0; } , err: function(e){ return ckAgain(b, id, items, errT(e)); }, ok: function(d){
+    if (items.length) { try { localStorage.removeItem(ckKey(s)); } catch (e) {} if (ckSt.s === s) { ckSt = ckNil(s); window.scrollTo(0, 0); } } accGot(d, g); var r = d.l.filter(function(x){ return x.id === id; })[0]; if (items.length && items.every(function(x){ return x[2] === null; })) return okT('Brak skladga o‘tkazildi');  if (r && r.go.indexOf('G') >= 0 && r.go.indexOf('S') >= 0) okT('Natija yuborildi'); else alert('Tekshiruv saqlandi, lekin natija hamma guruhga bormadi. Adminlarga xabar berildi');
+  }, run: function(ok, bad){ g = accN; google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ var m = errT(e), k = m.indexOf('qayta sanang:'); if (k >= 0 && ckSt.s === s) { m.slice(k + 13).split('\n').forEach(function(n){ delete ckSt.on[n.trim()]; }); ckSave(); accNext = 0; drawCk(); setTimeout(function(){ accCheck(false, true); }, 0); } accErr(bad)(e); }).ckSend(code, s, items.map(function(x){ return [x[0], x[1], x[2], Math.max(0, Date.now() - x[3]), x[4], x[5], x[6], x[7], Math.max(0, Date.now() - x[8]), x[9] || null]; }), id); } });
+}
+var brOn = false, BR_V = { k: ['Skladga', 'Skladga qaytarish'], s: ['Sotuvchiga', 'Sotuvchiga berish'], x: ['Tashlash', 'Tashlab yuborish'] };
+function brSum(B){ return ckR2(B.l.reduce(function(a, x){ return a + x.q; }, 0)); }
+function brDraw(box, B, set){
+  var h = el('div', 'ckH'); h.appendChild(el('span', '', B.l.length ? B.l.length + ' xil · ' + svFmt(brSum(B)) + ' dona' : 'Brak mahsulot yo‘q')); box.appendChild(h);
+  if (!B.l.length) box.appendChild(el('div', 'muted', 'Sanashda buzuq mahsulot soni “Brak sklad” ga yoziladi, “Yakunlash” bilan shu yerga o‘tadi.'));
+  B.l.forEach(function(x){
+    var c = el('div', 'card brC'), t = el('div', 'brT'), a = el('div', 'acN', x.n), w = el('div', 'b2'); a.appendChild(el('small', '', 'Kimdan: ' + x.s + ' · ' + x.d)); t.appendChild(a); t.appendChild(el('b', '', svFmt(x.q) + ' ta')); c.appendChild(t); if (x.c) c.appendChild(el('div', 'ckC', x.c));
+    ['k', 's', 'x'].forEach(function(v){ var b = el('button', 'alt' + (v === 'x' ? ' brX' : ''), BR_V[v][0]); b.setAttribute('aria-label', x.n + ': ' + BR_V[v][1]); b.onclick = function(){ brForm(x, v, B, set); }; w.appendChild(b); }); c.appendChild(w); box.appendChild(c);
+  });
+  if (B.h.length) { var hb = el('button', 'wide alt', 'Chiqarilganlar'); hb.style.cssText = 'margin:12px 0;flex:none'; hb.onclick = function(){ var s = sheet('Chiqarilganlar', true), l = el('div', 'card acC'); B.h.forEach(function(x){ l.appendChild(accLine(x.n, svFmt(x.q) + ' ta', (x.s ? x.s + ' → ' : '→ ') + x.to + ' · ' + x.d + ' · ' + x.by + (x.c ? ' · ' + x.c : ''))); }); s.body.appendChild(l); }; box.appendChild(hb); }
+}
+function brForm(x, v, B, set){
+  var s = sheet(BR_V[v][1], v === 's' && B.to.length > 6), b = s.body, id = newId('br'), to = '', busy = false, i = selF(el('input', 'qty')), st = el('div', 'stp on'), mi = el('button', 'alt', '\u2212'), pl = el('button', 'alt', '+'), r = el('div', 'brQ'), n = el('input'), w = el('label', 'acF', v === 'x' ? 'Sababi' : 'Izoh (shart emas)'), go = el('button', 'wide' + (v === 'x' ? ' danger' : ''), BR_V[v][1]), L = [];
+  b.appendChild(el('b', '', x.n)); b.appendChild(el('div', 'muted', 'Brakda ' + svFmt(x.q) + ' ta · Kimdan: ' + x.s + (x.c ? ' · ' + x.c : '')));
+  i.type = 'number'; i.min = 0; i.step = 'any'; i.inputMode = 'decimal'; i.value = x.q; i.setAttribute('aria-label', 'Nechta'); mi.setAttribute('aria-label', 'Kamaytirish'); pl.setAttribute('aria-label', 'Ko‘paytirish'); r.appendChild(el('span', '', 'Nechta')); [mi, i, pl].forEach(function(z){ st.appendChild(z); }); r.appendChild(st); b.appendChild(r);
+  function stp(d){ var q = ckR2((Number(i.value) || 0) + d); if (!(q > 0) || q > x.q) { shake(st, 4, 180); buzz([20, 40, 20]); return; } i.value = q; id = newId('br'); pop(i, 1.07, 120); buzz(); } mi.onclick = function(){ stp(-1); }; pl.onclick = function(){ stp(1); }; i.oninput = n.oninput = function(){ id = newId('br'); };
+  if (v === 's') { b.appendChild(el('div', 'muted', 'Kimga')); var c = el('div', 'clB brP'); B.to.forEach(function(m){ var z = el('button', 'alt', m); z.setAttribute('aria-pressed', 'false'); z.onclick = function(){ if (busy) return; to = m; id = newId('br'); L.forEach(function(y){ var on = y === z; y.textContent = (on ? '✓ ' : '') + B.to[L.indexOf(y)]; y.classList.toggle('on', on); y.setAttribute('aria-pressed', on); }); }; L.push(z); c.appendChild(z); }); b.appendChild(c); }
+  n.maxLength = 150; if (v === 'x') n.value = x.c || ''; w.appendChild(n); b.appendChild(w); go.style.flex = 'none'; b.appendChild(go);
+  go.onclick = function(){
+    if (busy) return; var q = i.validity.badInput ? 0 : ckR2(Number(i.value)); if (!(q > 0)) return alert('Nechta ekanini yozing', 1); if (q > x.q) return alert('Brakda ' + svFmt(x.q) + ' ta bor', 1); if (v === 's' && !to) return alert('Kimga berilishini tanlang', 1); if (v === 'x' && !n.value.trim()) return alert('Nega tashlab yuborilishini yozing', 1);
+    ask(sureBox(v === 'x' ? 'Tashlab yuborilsinmi?' : v === 'k' ? 'Skladga qaytarilsinmi?' : 'Sotuvchiga berilsinmi?', [v === 's' && ['Kimga', to], ['Mahsulot', x.n], ['Nechta', svFmt(q) + ' ta']], v === 'x' ? '' : v === 'k' ? 'Ombor qoldig‘iga qo‘shiladi. Omborchiga xabar boradi.' : 'Sotuvchining qoldig‘iga qo‘shiladi, unga xabar boradi.', v === 'x' ? 'Ro‘yxatdan butunlay o‘chadi, qaytarib bo‘lmaydi.' : ''), v === 'x' ? 'Ha, tashlab yuborish' : v === 'k' ? 'Ha, qaytarish' : 'Ha, berish', function(){
+      var g; safeSend({ b: go, lock: function(on){ busy = i.disabled = n.disabled = mi.disabled = pl.disabled = on; }, edit: function(){ id = newId('br'); }, err: function(e){ if (!/ro.yxati o.zgargan/.test(errT(e))) return false; s.close(); alert(errT(e), 1); return true; }, ok: function(d){ s.close(); if (set) set(d); else accGot(d, g); okT(v === 'x' ? 'Tashlab yuborildi' : v === 'k' ? 'Skladga qaytarildi' : 'Berildi: ' + to); },
+        run: function(ok, bad){ g = accN; google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ bad(e); if (netErr(e)) return; if (set) google.script.run.withSuccessHandler(set).withFailureHandler(function(){}).brList(code); else { accNext = 0; setTimeout(function(){ accCheck(false, true); }, 0); } }).brDo(code, x.k, v, to, q, n.value.trim(), id, x.q); } });
+    }, v === 'x');
+  };
+}
+function openBr(){
+  var s = sheet('Brak sklad', true), b = el('div', 'ckWin'), c0 = cId(); s.body.appendChild(b); function set(d){ if (!b.isConnected || c0 !== cId() || !data) return; b.textContent = ''; brDraw(b, d, set); data.brn = brSum(d); stTlF(); }
+  function go(){ b.textContent = ''; b.appendChild(el('div', 'muted', 'Yuklanmoqda...')); google.script.run.withSuccessHandler(set).withFailureHandler(function(e){ if (!b.isConnected) return; b.textContent = ''; b.appendChild(el('div', 'muted', errT(e))); var r = el('button', 'wide alt', 'Qayta urinish'); r.onclick = go; b.appendChild(r); }).brList(code); } go();
 }
 var CK_S = { wait: ['Admin javobi kutilmoqda', 'orgT'], ok: ['✓ Qoldiq tuzatildi', 'gr'], no: ['O‘zgartirilmadi', 'muted'], same: ['✓ Farq yo‘q', 'gr'], 'new': ['Qayta sanalgan', 'muted'] };
 function ckHist(l){
@@ -4913,7 +5022,7 @@ function ckHistL(bd, l){
   bd.textContent = ''; l.forEach(function(r){
     var c = el('div', 'card acC'), h = el('div', 'acH'), z = CK_S[r.st] || CK_S.no, un = {}, nu = 0; (r.un || []).forEach(function(x){ un['#' + x[0]] = x; if (x[1] === 'u') nu++; }); c.style.cssText = 'display:block;margin:0 0 10px;padding:10px 12px'; h.appendChild(el('span', '', r.s + ' · ' + r.d)); h.appendChild(el('small', '', r.n + ' / ' + r.all + ' xil')); c.appendChild(h);
     ckRowsD(c, r.f, function(n, row, a){ var x = un['#' + n]; if (!x) return; if (x[1] === 'u') { row.classList.add('ckU'); return a.appendChild(el('div', 'orgT', 'Qaytarildi · ' + x[2] + ', ' + x[3])); } if (data.admin && typeof x[1] === 'number') row.appendChild(ckUnB(bd, r, x)); else if (data.admin && x[1] === 'l') a.appendChild(el('div', 'muted', 'Keyin qayta sanalgan')); });
-    c.appendChild(el('div', 'muted', 'Tekshirdi: ' + r.by)); c.appendChild(el('div', nu && nu === (r.un || []).length ? 'muted' : z[1], z[0] + (r.ad ? ' · ' + r.ad + ', ' + r.a : '') + (nu ? ' · qaytarildi: ' + nu + ' ta' : ''))); bd.appendChild(c);
+    brInf(r, c); c.appendChild(el('div', 'muted', 'Tekshirdi: ' + r.by)); c.appendChild(el('div', nu && nu === (r.un || []).length ? 'muted' : z[1], z[0] + (r.ad ? ' · ' + r.ad + ', ' + r.a : '') + (nu ? ' · qaytarildi: ' + nu + ' ta' : ''))); bd.appendChild(c);
   });
 }
 function ckUnB(bd, r, x){
@@ -4937,7 +5046,7 @@ function ckInfo(){
   card('Qoldiqni tuzatish', 'Ilovadagi qoldiq o‘zgaradi:', [['Ilovada 0, sanaldi 1', '0 → 1'], ['Ilovada 10, sanaldi 8, ikkalasi “Boshqa”', '10 → 8'], ['Ilovada 10, sanaldi 8: 1 ta “Vitrina”, 1 ta “Boshqa”', '10 → 9']]);
   card('O‘zgartirmaslik', 'Tekshiruv yopiladi, qoldiq o‘sha-o‘sha:', [['Ilovada 0, sanaldi 1', '0 → 0'], ['Ilovada 10, sanaldi 8', '10 → 10']]);
   card('Tushunarli', 'Faqat “Vitrina”, “Kunlik” yoki “Eski qarzga chiqmagan” bo‘lsa shu tugma chiqadi. Qoldiq o‘zgarmaydi.', []);
-  b.appendChild(el('div', 'muted', 'Do‘kon qoldig‘idan faqat “Boshqa” ayriladi. Sklad farqi to‘liq tuzatiladi. Adashsangiz: Sozlamalar > Tarix > “Oldingi tekshiruvlar” > “Qaytarish”.'));
+  b.appendChild(el('div', 'muted', 'Do‘kon qoldig‘idan faqat “Boshqa” ayriladi. Buzuq mahsulotni tekshiruvchi o‘zi brak skladga o‘tkazadi (Bugun > “Brak sklad”). Sklad farqi to‘liq tuzatiladi. Adashsangiz: Sozlamalar > Tarix > “Oldingi tekshiruvlar” > “Qaytarish”.'));
 }
 function openCk(){
   var s = sheet('Qoldiq tekshiruvi', true), b = el('div', 'ckWin'), W = ckWait(), h, i = el('button', 'sq alt', 'i'); i.setAttribute('aria-label', 'Tugmalar nima qiladi?'); i.style.cssText = 'margin:0 0 0 auto;font-weight:700'; i.onclick = ckInfo; s.title.parentNode.insertBefore(i, s.title.nextSibling); b._x = s.close; ckOpA = W.length === 1 ? W[0].id : ''; s.body.appendChild(b); ckWinF(b);
@@ -4950,10 +5059,11 @@ function ckWinF(b){
     var c = ckCard(r), t = c.firstChild, f; if (W.length > 1) { f = el('button', 'ckFd', 'Yig‘ish'); f.onclick = function(){ if (c.querySelector('.snd')) return; ckOpA = ''; ckWinF(b); }; t.classList.add('ckTf'); t.appendChild(f); } b.appendChild(c); }); });
 }
 function ckSet(d){ if (!data || !d || !data.admin) return; data.ck = d; dots(); ckDraw(); }
+function brInf(r, box){ if (r.bk) box.appendChild(el('div', 'muted', 'Brak skladga o‘tkazilgan, qoldiqdan chiqqan: ' + r.bk.map(function(x){ return x[0] + ' × ' + svFmt(x[1]) + (x[2] ? ' (' + x[2] + ')' : ''); }).join(', '))); }
 function ckCard(r){
   var c = el('div', 'card rq og'), b = el('div', 'bd'), w = el('div', 'b2 ckYn'), n = el('button', 'alt', 'O‘zgartirmaslik'), y = el('button', 'w', 'Qoldiqni tuzatish'), k = el('div'), sk = r.s === 'Sklad', nf = r.f.every(function(x){ return !ckFix(x); }); c.dataset.ck = r.id; function fx(nm, row, a, x){ if (x[4]) a.appendChild(el('div', 'orgT', ckFix(x) ? 'Tuzatilsa: −' + svFmt(-ckFix(x)) : 'Qoldiq o‘zgarmaydi')); } c.appendChild(el('div', 't ic i-warn', r.s + ': qoldiqda ' + r.f.length + ' ta farq')); ckRowsD(k, r.f.slice(0, 10), fx); b.appendChild(k);
   if (r.f.length > 10) { var m = el('button', 'moreI', 'Yana ' + (r.f.length - 10) + ' ta'); m.onclick = function(){ k.textContent = ''; ckRowsD(k, r.f, fx); m.remove(); }; b.appendChild(m); }
-  b.appendChild(el('div', 'muted', 'Tekshirdi: ' + r.by + ' · ' + r.d + ' · ' + r.n + (r.n < r.all ? ' / ' + r.all : '') + ' xil sanaldi')); if (sk) b.appendChild(el('div', 'muted', 'Yetkazilmagan buyurtmalardagi mahsulot ham hisobda')); if (nf) n.textContent = 'Tushunarli'; n.appendChild(el('small', '', 'qoldiq o‘zgarmaydi'));
+  b.appendChild(el('div', 'muted', 'Tekshirdi: ' + r.by + ' · ' + r.d + ' · ' + r.n + (r.n < r.all ? ' / ' + r.all : '') + ' xil sanaldi')); brInf(r, b); if (sk) b.appendChild(el('div', 'muted', 'Yetkazilmagan buyurtmalardagi mahsulot ham hisobda')); if (nf) n.textContent = 'Tushunarli'; n.appendChild(el('small', '', 'qoldiq o‘zgarmaydi'));
   var fxs = r.f.map(ckFix).filter(Boolean); y.appendChild(el('small', '', fxs.length === 1 ? 'qoldiq ' + svFmt(Math.abs(fxs[0])) + ' ta ' + (fxs[0] < 0 ? 'kamayadi' : 'ko‘payadi') : fxs.length + ' xil mahsulot qoldig‘i o‘zgaradi')); w.appendChild(n); if (!nf) w.appendChild(y); b.appendChild(w); c.appendChild(b);
   function go(q, v, t){ safeSend({ b: q, lock: function(on){ [n, y].forEach(function(z){ if (z !== q) z.disabled = on; }); }, edit: function(){}, ok: function(d){ ckSet(d); okT(t); if (v === 'ok') refresh(); }, run: function(ok, bad){ google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ bad(e); if (!netErr(e)) google.script.run.withSuccessHandler(ckSet).withFailureHandler(function(){}).ckList(code); }).ckDo(code, r.id, v, r.f); } }); }
   y.onclick = function(){ var bx = el('div', 'acCl'), q = sureBox(r.s + ': qoldiq tuzatilsinmi?', [], sk ? 'Omborchiga xabar boradi. Sanashdan keyin yetkazilganlar ham hisobga olinadi.' : 'Sotuvchiga xabar boradi. Sanashdan keyingi sotuvlar ham hisobga olinadi.'); r.f.forEach(function(x){ var d = ckFix(x); if (d) bx.appendChild(accLine(x[0], (d < 0 ? '−' : '+') + svFmt(Math.abs(d)))); }); q.insertBefore(bx, q.querySelector('.muted')); ask(q, 'Ha, tuzatish', function(){ go(y, 'ok', 'Qoldiq tuzatildi'); }); accMore(bx); };
@@ -4970,7 +5080,7 @@ function accLater(){ setTimeout(function(){ if (!accDr || !data || !data.acc) re
 function accGot(d, g){ if (data.admin) return rsGot(d, g); var st = g !== accN; accN++; accSet(d); if (st) refresh(); }
 function accEnd(){ accOp = null; accDr = false; }
 function openAcc(d){
-  document.body.classList.add('acc'); document.body.classList.toggle('ckr', !!d.ck); tab = 'acc'; accTab = 'h'; accEnd(); ckSt = null; ckF = ''; ckO = false; ckA = null; ckOp = '';
+  document.body.classList.add('acc'); document.body.classList.toggle('ckr', !!d.ck); tab = 'acc'; accTab = 'h'; accEnd(); ckSt = null; ckF = ''; ckO = false; ckA = null; ckOp = ''; brOn = false;
   $('refreshBtn').style.display = ''; fsApply(); accSet(d);
 }
 function accCheck(back, typ){
