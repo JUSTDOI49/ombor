@@ -49,6 +49,10 @@
   #confirm{flex:1 0 auto;margin:0;min-height:52px;padding:0 16px;font-size:calc(17px*var(--fs,1));font-weight:700}#confirm.dim{background:var(--sunk);border-color:var(--sunk);color:var(--muted)}#rvB+.sndBox{margin:0;border-radius:0;padding:10px 12px calc(10px + var(--sb,0px))}
   .step{display:flex;gap:6px;align-items:center}
   .step button{min-width:42px}
+  .edR .edN{flex:1;min-width:0;overflow-wrap:anywhere}.edR .step{gap:0;flex:none}.edR .step button{width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;font-size:24px;line-height:1;border-radius:10px 0 0 10px}.edR .step .qty+button{border-radius:0 10px 10px 0}.edR .step .qty{width:calc(30px + 18px*var(--fs,1));height:44px;min-height:44px;margin:0;padding:2px;border-radius:0;border-left:0;border-right:0;text-align:center;font-weight:700}
+  .edR .edX{flex:none;margin:0;padding:0;border:0;background:none;color:var(--muted);min-width:0;min-height:0;line-height:1}
+  .card.edR{gap:4px}.card.edR .edX{width:34px;height:44px;font-size:17px}
+  body.kp #orders .edR .step button{font-size:26px}body.kp #orders .edR .step .qty{font-size:calc(18px*var(--fk,1))}
   button.danger{background:var(--surf);color:var(--red-t);border:1px solid var(--red-t)}
   #dateBox:not(.hide){position:fixed;left:50%;top:76px;width:min(310px,90vw);z-index:80;max-height:85vh;overflow:auto;border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.5);background:var(--surf);transform:translateX(-50%);transform-origin:top center;animation:calIn .16s ease-out both}
 
@@ -528,7 +532,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 3.11</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 3.12</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -711,7 +715,7 @@ function snapDel(){ try { localStorage.removeItem('snap'); localStorage.removeIt
 function snapPw(c){ var m = /~(\d{13})\./.exec(c), a = m ? Date.now() - Number(m[1]) : -1; return a > -36e5 && a < 7 * 86400000; }
 function snapStPut(){ try { if (data.admin && !data.two && !data.mt && !data.mtA && stD && stYm === stNow && localStorage.getItem('snap')) localStorage.setItem('snapSt', JSON.stringify({ c: code, t: Date.now(), d: stD })); } catch (e) { try { localStorage.removeItem('snapSt'); } catch (e2) {} } }
 function snapSt(){ try { var s = JSON.parse(localStorage.getItem('snapSt') || 'null'); if (s && s.c === code && s.d && s.d.td) { stD = s.d; stTd = s.d.td; stOld = s.t || snapAt; } } catch (e) {} }
-var VER = '3.11', verN = '', verT = 0, verC = 0;
+var VER = '3.12', verN = '', verT = 0, verC = 0;
 function verNum(v){ return String(v || '').split('.').reduce(function(a, x){ return a * 1000 + (parseInt(x, 10) || 0); }, 0); }
 function verIdle(){
   if (!data || !code || $('login').className !== 'hide') return !$('code').value && !dayTyping() && !document.querySelector('.alOv');
@@ -2429,12 +2433,14 @@ function addEdit(card, o){
   function draw(){
     rows.textContent = '';
     items.forEach(function(it, k){
-      var r = el('div', 'card row'), st = el('div', 'step'), inp = el('input', 'qty'), del = el('button', 'alt', '\u2715'); del.setAttribute('aria-label', it.name + ': olib tashlash'); inp.setAttribute('aria-label', it.name + ': soni');
+      var r = el('div', 'card row edR'), st = el('div', 'step'), mi = el('button', 'alt', '\u2212'), inp = el('input', 'qty'), pl = el('button', 'alt', '+'), del = el('button', 'alt edX', '\u2715'); del.setAttribute('aria-label', it.name + ': olib tashlash'); inp.setAttribute('aria-label', it.name + ': soni'); mi.setAttribute('aria-label', it.name + ': kamaytirish'); pl.setAttribute('aria-label', it.name + ': ko‘paytirish');
       inp.type = 'number'; inp.min = 0; inp.step = 'any'; inp.value = it.qty;
       inp.oninput = function(){ it.qty = Number(inp.value); };
+      function stp(d){ var n = Math.round(((Number(it.qty) || 0) + d) * 100) / 100; if (!(n > 0)) { shake(st, 4, 180); buzz([20, 40, 20]); return; } it.qty = n; inp.value = n; pop(inp, 1.07, 120); buzz(); }
+      mi.onclick = function(){ stp(-1); }; pl.onclick = function(){ stp(1); };
       del.onclick = function(){ items.splice(k, 1); draw(); };
-      st.appendChild(inp); st.appendChild(del);
-      r.appendChild(el('div', '', it.name)); r.appendChild(st); rows.appendChild(r);
+      [mi, inp, pl].forEach(function(x){ st.appendChild(x); });
+      r.appendChild(el('div', 'edN', it.name)); r.appendChild(st); r.appendChild(del); rows.appendChild(r);
     });
   }
   var dl = $('plist');
