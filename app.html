@@ -538,7 +538,7 @@ a.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10p
         <button class="alt go" id="pwBtn" onclick="closeSettings(); openPw()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parollar</span></button>
       </div>
       <div class="setL" id="setOut"><button class="alt" id="outBtn" onclick="closeSettings(); askLogout()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Chiqish</span></button></div>
-      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 3.18</div>
+      <div style="text-align:center;color:#888;font-size:calc(13px*var(--fs,1));margin-top:8px">Versiya 3.19</div>
     </div>
   </div>
   <div id="review" class="hide">
@@ -721,7 +721,7 @@ function snapDel(){ try { localStorage.removeItem('snap'); localStorage.removeIt
 function snapPw(c){ var m = /~(\d{13})\./.exec(c), a = m ? Date.now() - Number(m[1]) : -1; return a > -36e5 && a < 7 * 86400000; }
 function snapStPut(){ try { if (data.admin && !data.two && !data.mt && !data.mtA && stD && stYm === stNow && localStorage.getItem('snap')) localStorage.setItem('snapSt', JSON.stringify({ c: code, t: Date.now(), d: stD })); } catch (e) { try { localStorage.removeItem('snapSt'); } catch (e2) {} } }
 function snapSt(){ try { var s = JSON.parse(localStorage.getItem('snapSt') || 'null'); if (s && s.c === code && s.d && s.d.td) { stD = s.d; stTd = s.d.td; stOld = s.t || snapAt; } } catch (e) {} }
-var VER = '3.18', verN = '', verT = 0, verC = 0, verM = false, verA = 0, verW = null, verWt = 0, verQ = 0, verY = 0, verDl = 0, verTm = 0, VER_WAIT = 3e5, VER_FR = 2e4, VER_ASK = 3e4, VER_YES = 12e3;
+var VER = '3.19', verN = '', verT = 0, verC = 0, verM = false, verA = 0, verW = null, verWt = 0, verQ = 0, verY = 0, verDl = 0, verTm = 0, VER_WAIT = 3e5, VER_FR = 2e4, VER_ASK = 3e4, VER_YES = 12e3;
 function verSet(d){ var v = d && d.v; verN = verNum(v) > verNum(VER) ? v : ''; verM = !!verN && verNum(d.vm) > verNum(VER); if (verM) setTimeout(verGo, 0); else if (verW) { verW = null; verDl = 0; verY = 0; var o = document.getElementById('verOv'); if (o) o.remove(); } }
 function verPost(){ verQ = Date.now(); try { for (var p = window; p !== p.parent;) { p = p.parent; p.postMessage({ ombor: 're', v: verN }, CAM_O); } } catch (e) {} }
 function verBusy(){ return !!(Object.keys(sndO).length || document.querySelector('.snd') || sndOpen() || svqWait().length); }
@@ -5339,12 +5339,13 @@ function rsSendGo(s){
 function accGo(t){ accTab = t; drawAcc(); window.scrollTo(0, 0); fxIn($('acc')); }
 var accPk = null;
 function accNqL(b, l){ l.forEach(function(r){ b.appendChild(el('div', 'acNq ic ' + (r.st === 'w' ? 'i-clock' : r.st === 'ok' ? 'g i-check' : 'r i-cross'), r.st === 'w' ? r.n + ': admin javobi kutilmoqda' : r.st === 'ok' ? 'Qo‘shildi: ' + (r.a || r.n) : r.n + ': admin rad etdi')); }); }
+function accIzOk(s){ return (String(s).match(/[0-9A-Za-z\u00C0-\u024F\u0400-\u04FF]/g) || []).length > 1; }
 function accForm(t){
   var s = sheet(ACC_E[t]), id = newId('ac'), cs0 = accCs(), sending = false, cur = '$', KL = (data.admin ? rsD : data).clients, kl = KL.length === 1 ? KL[0] : '', rmbOwn = false, b = s.body, pick = '', pk = el('div', 'acPk'), fl = el('div', 'acFl');
   function fld(lbl, num){ var w = el('label', 'acF', lbl), i = el('input'); if (num) { i.type = 'number'; i.min = 0; i.step = 'any'; i.inputMode = 'decimal'; } else i.maxLength = 60; w.appendChild(i); w.inp = i; return w; }
   function two(x, y){ var r = el('div', 'ac2'); r.appendChild(x); r.appendChild(y); return r; }
   function v(f){ return Number(f.inp.value) || 0; }
-  var sum = fld('Summa, $', true), com = fld('Komissiya, $', true), rt = fld('Kurs (1 $ = ? RMB)', true), rmb = fld('RMB', true), iz = fld('Izoh (shart emas)'), hint = el('div', 'rmB'), pr, cb, sb, r2;
+  var sum = fld('Summa, $', true), com = fld('Komissiya, $', true), rt = fld('Kurs (1 $ = ? RMB)', true), rmb = fld('RMB', true), iz = fld('Izoh'), hint = el('div', 'rmB'), pr, cb, sb, r2;
   iz.inp.maxLength = 80; iz.inp.id = 'accIz'; iz.inp.placeholder = t === 'P' ? 'Kim orqali, necha foiz' : 'Qaysi fura, qanday mol';
   rt.inp.placeholder = '6.7'; com.inp.placeholder = '0';
   if (t === 'K') {
@@ -5379,6 +5380,7 @@ function accForm(t){
     if (!(o.sum > 0)) return alert('Summani yozing', 1);
     if (!o.name) return alert('Nomini tanlang', 1);
     if (t === 'P') { o.cur = cur; o.com = v(com); if (o.com < 0) return alert('Komissiya noto‘g‘ri', 1); if (cur === 'RMB') { if (o.com >= o.sum) return alert('Komissiya summadan kichik bo‘lsin', 1); o.rate = v(rt); o.rmb = v(rmb); if (!(o.rate > 0)) return alert('Kursni yozing: 1 $ necha RMB (masalan 6.7)', 1); if (!(o.rmb > 0)) return alert('RMB summasini yozing', 1); } }
+    if (t !== 'K' && !accIzOk(o.iz || '')) { shake(iz, 5); return alert('Izoh yozing, masalan: ' + (t === 'P' ? 'kim orqali, necha foiz' : 'qaysi fura, qanday mol'), 1); }
     safeSend({ b: sv, lock: function(on){ sending = on; b.querySelectorAll('input,.acP button,.rmB button').forEach(function(i){ i.disabled = on; }); }, edit: function(){ id = newId('ac'); },
       ok: function(d){ s.close(); accGot(d, g); okT('Saqlandi'); }, run: function(ok, bad){ g = accN; google.script.run.withSuccessHandler(ok).withFailureHandler(accErr(bad)).accAdd(code, o, id, cs0); } });
   };
